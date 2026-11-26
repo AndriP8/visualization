@@ -193,14 +193,6 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 					"CSR, SSR, SSG, ISR, Streaming SSR — when HTML is generated, where, and when the page becomes interactive.",
 				tags: ["CSR", "SSR", "SSG", "ISR"],
 			},
-			{
-				to: "/web-components",
-				title: "Web Components & Shadow DOM",
-				icon: "🧩",
-				description:
-					"Build reusable custom elements, scope styles with Shadow DOM, and project caller content through slots.",
-				tags: ["Custom Elements", "Shadow DOM", "Slots", "Encapsulation"],
-			},
 		],
 	},
 	{
@@ -242,12 +234,12 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["Parser", "Planner", "Optimizer", "Executor"],
 			},
 			{
-				to: "/database-exec-plan",
-				title: "Query Execution Plans",
-				icon: "🔬",
+				to: "/join-algorithms",
+				title: "Join Algorithms",
+				icon: "🤝",
 				description:
-					"EXPLAIN ANALYZE turns a query into a measurable pipeline. Read plan nodes, spot bad row estimates, and fix real bottlenecks.",
-				tags: ["EXPLAIN", "Seq Scan", "Hash Join", "Row Estimates"],
+					"Nested loop, hash, and merge join solve the same problem with different costs. See why the planner picks each one.",
+				tags: ["Nested Loop", "Hash Join", "Merge Join", "Cost"],
 			},
 		],
 	},
@@ -286,6 +278,22 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 					"Weighted",
 				],
 			},
+			{
+				to: "/message-queues",
+				title: "Message Queues & Backpressure",
+				icon: "📬",
+				description:
+					"Buffer work between producers and consumers, and see what happens when the queue fills faster than it drains.",
+				tags: ["Producer/Consumer", "Backpressure", "At-least-once", "DLQ"],
+			},
+			{
+				to: "/replication",
+				title: "Replication & Failover",
+				icon: "🪞",
+				description:
+					"Copy data from a leader to followers, see why replicas can be stale, and what happens when the leader dies.",
+				tags: ["Leader/Follower", "Replication Lag", "Failover", "Consistency"],
+			},
 		],
 	},
 	{
@@ -310,6 +318,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 					"Peer-to-peer real-time audio, video, and data communication with ICE, STUN, and TURN fallback traversal.",
 				tags: ["P2P", "ICE", "STUN/TURN", "SDP", "DataChannel"],
 			},
+			{
+				to: "/url-to-page",
+				title: "From URL to First Byte",
+				icon: "🛰️",
+				description:
+					"Trace a page load through DNS, TCP, TLS, and HTTP — and see which steps a warm cache or reused connection removes.",
+				tags: ["DNS", "TCP", "TLS", "RTT"],
+			},
 		],
 	},
 	{
@@ -333,6 +349,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"How cross-site scripting and forged requests exploit browser trust — reflected XSS, stored XSS, CSRF, and how to stop them.",
 				tags: ["XSS", "CSRF", "CSP", "SameSite", "CORS"],
+			},
+			{
+				to: "/cors",
+				title: "CORS & Same-Origin Policy",
+				icon: "🚧",
+				description:
+					"Why the browser blocks cross-origin reads, when it sends a preflight, and why credentials break the wildcard.",
+				tags: ["Origin", "Preflight", "Credentials", "CORS"],
 			},
 		],
 	},

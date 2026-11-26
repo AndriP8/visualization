@@ -127,6 +127,11 @@ const NAV_GROUPS = [
 				label: "Query Engine Flow",
 				icon: "⚙️",
 			},
+			{
+				to: "/join-algorithms" as const,
+				label: "Join Algorithms",
+				icon: "🤝",
+			},
 		],
 	},
 	{
@@ -146,6 +151,16 @@ const NAV_GROUPS = [
 				to: "/load-balancing" as const,
 				label: "Load Balancing",
 				icon: "⚖️",
+			},
+			{
+				to: "/message-queues" as const,
+				label: "Message Queues",
+				icon: "📬",
+			},
+			{
+				to: "/replication" as const,
+				label: "Replication & Failover",
+				icon: "🪞",
 			},
 		],
 	},
@@ -181,6 +196,11 @@ const NAV_GROUPS = [
 				label: "WebRTC",
 				icon: "📡",
 			},
+			{
+				to: "/url-to-page" as const,
+				label: "From URL to First Byte",
+				icon: "🛰️",
+			},
 		],
 	},
 	{
@@ -195,6 +215,11 @@ const NAV_GROUPS = [
 				to: "/xss-csrf" as const,
 				label: "XSS & CSRF",
 				icon: "🛡️",
+			},
+			{
+				to: "/cors" as const,
+				label: "CORS & Same-Origin",
+				icon: "🚧",
 			},
 		],
 	},
