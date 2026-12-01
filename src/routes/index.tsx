@@ -189,7 +189,7 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 	},
 	{
 		title: "Web",
-		description: "Rendering approaches and patterns",
+		description: "Rendering, routing, and build output",
 		hoverBorder: "hover:border-indigo-500/40",
 		hoverText: "group-hover:text-indigo-300",
 		items: [
@@ -208,6 +208,32 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"Server HTML paints before React attaches its event handlers. Hydration makes it interactive; islands hydrate only the interactive parts.",
 				tags: ["Hydration", "TTI", "Mismatch", "Islands"],
+			},
+			{
+				to: "/client-routing",
+				title: "Client-Side Routing",
+				icon: "🗺️",
+				description:
+					"The History API, route matching, nested layouts, and scroll restoration — routing without a new document.",
+				tags: [
+					"History API",
+					"Route Matching",
+					"Nested Routes",
+					"Scroll Restoration",
+				],
+			},
+			{
+				to: "/bundlers",
+				title: "Bundlers & Tree Shaking",
+				icon: "🧰",
+				description:
+					"A bundler turns a module graph into files. See how tree shaking, code splitting, and content hashes change what the browser downloads.",
+				tags: [
+					"Module Graph",
+					"Tree Shaking",
+					"Code Splitting",
+					"Content Hash",
+				],
 			},
 		],
 	},
@@ -256,6 +282,22 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"Nested loop, hash, and merge join solve the same problem with different costs. See why the planner picks each one.",
 				tags: ["Nested Loop", "Hash Join", "Merge Join", "Cost"],
+			},
+			{
+				to: "/n-plus-one",
+				title: "N+1 Queries",
+				icon: "🔂",
+				description:
+					"One list query plus one query per row is the classic N+1 bug. See it in the query log, then fix it with eager loading or batching.",
+				tags: ["N+1", "Eager Loading", "Batching", "DataLoader"],
+			},
+			{
+				to: "/wal-crash-recovery",
+				title: "WAL & Crash Recovery",
+				icon: "🧾",
+				description:
+					"The write-ahead log is how a database keeps its durability promise. See the commit point, replay, checkpoints, and group commit.",
+				tags: ["WAL", "fsync", "Checkpoint", "Recovery"],
 			},
 		],
 	},
@@ -355,6 +397,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"Trace a page load through DNS, TCP, TLS, and HTTP — and see which steps a warm cache or reused connection removes.",
 				tags: ["DNS", "TCP", "TLS", "RTT"],
+			},
+			{
+				to: "/grpc",
+				title: "gRPC & Protobuf",
+				icon: "📦",
+				description:
+					"Binary encoding, field tags, HTTP/2 streaming, and schema evolution — where gRPC fits and where it is harder.",
+				tags: ["Protobuf", "gRPC", "Streaming", "Schema Evolution"],
 			},
 		],
 	},

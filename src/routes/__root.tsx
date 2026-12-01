@@ -112,6 +112,16 @@ const NAV_GROUPS = [
 				label: "Hydration & Islands",
 				icon: "💧",
 			},
+			{
+				to: "/client-routing" as const,
+				label: "Client-Side Routing",
+				icon: "🗺️",
+			},
+			{
+				to: "/bundlers" as const,
+				label: "Bundlers & Tree Shaking",
+				icon: "🧰",
+			},
 		],
 	},
 	{
@@ -141,6 +151,16 @@ const NAV_GROUPS = [
 				to: "/join-algorithms" as const,
 				label: "Join Algorithms",
 				icon: "🤝",
+			},
+			{
+				to: "/n-plus-one" as const,
+				label: "N+1 Queries",
+				icon: "🔂",
+			},
+			{
+				to: "/wal-crash-recovery" as const,
+				label: "WAL & Crash Recovery",
+				icon: "🧾",
 			},
 		],
 	},
@@ -215,6 +235,11 @@ const NAV_GROUPS = [
 				to: "/url-to-page" as const,
 				label: "From URL to First Byte",
 				icon: "🛰️",
+			},
+			{
+				to: "/grpc" as const,
+				label: "gRPC & Protobuf",
+				icon: "📦",
 			},
 		],
 	},

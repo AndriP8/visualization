@@ -13,6 +13,7 @@ import { Route as XssCsrfRouteImport } from './routes/xss-csrf'
 import { Route as WebrtcRouteImport } from './routes/webrtc'
 import { Route as WebWorkersRouteImport } from './routes/web-workers'
 import { Route as WebPerformanceMetricsRouteImport } from './routes/web-performance-metrics'
+import { Route as WalCrashRecoveryRouteImport } from './routes/wal-crash-recovery'
 import { Route as UrlToPageRouteImport } from './routes/url-to-page'
 import { Route as TreesRouteImport } from './routes/trees'
 import { Route as StateMachinesRouteImport } from './routes/state-machines'
@@ -28,6 +29,7 @@ import { Route as ReactServerComponentsRouteImport } from './routes/react-server
 import { Route as ReactConcurrentRouteImport } from './routes/react-concurrent'
 import { Route as RateLimitingRouteImport } from './routes/rate-limiting'
 import { Route as PrototypesThisRouteImport } from './routes/prototypes-this'
+import { Route as NPlusOneRouteImport } from './routes/n-plus-one'
 import { Route as MessageQueuesRouteImport } from './routes/message-queues'
 import { Route as LoadBalancingRouteImport } from './routes/load-balancing'
 import { Route as LinkedListsRouteImport } from './routes/linked-lists'
@@ -37,6 +39,7 @@ import { Route as HydrationRouteImport } from './routes/hydration'
 import { Route as HttpVersionsRouteImport } from './routes/http-versions'
 import { Route as HeapsRouteImport } from './routes/heaps'
 import { Route as HashTablesRouteImport } from './routes/hash-tables'
+import { Route as GrpcRouteImport } from './routes/grpc'
 import { Route as GraphsRouteImport } from './routes/graphs'
 import { Route as EventLoopRouteImport } from './routes/event-loop'
 import { Route as DomEventsRouteImport } from './routes/dom-events'
@@ -46,7 +49,9 @@ import { Route as DatabaseIndexingRouteImport } from './routes/database-indexing
 import { Route as CriticalRenderingPathRouteImport } from './routes/critical-rendering-path'
 import { Route as CorsRouteImport } from './routes/cors'
 import { Route as ClosureScopeRouteImport } from './routes/closure-scope'
+import { Route as ClientRoutingRouteImport } from './routes/client-routing'
 import { Route as CachingStrategiesRouteImport } from './routes/caching-strategies'
+import { Route as BundlersRouteImport } from './routes/bundlers'
 import { Route as BrowserStorageRouteImport } from './routes/browser-storage'
 import { Route as AuthFlowsRouteImport } from './routes/auth-flows'
 import { Route as AsyncPatternsRouteImport } from './routes/async-patterns'
@@ -85,6 +90,11 @@ const WebWorkersRoute = WebWorkersRouteImport.update({
 const WebPerformanceMetricsRoute = WebPerformanceMetricsRouteImport.update({
   id: '/web-performance-metrics',
   path: '/web-performance-metrics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalCrashRecoveryRoute = WalCrashRecoveryRouteImport.update({
+  id: '/wal-crash-recovery',
+  path: '/wal-crash-recovery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UrlToPageRoute = UrlToPageRouteImport.update({
@@ -162,6 +172,11 @@ const PrototypesThisRoute = PrototypesThisRouteImport.update({
   path: '/prototypes-this',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NPlusOneRoute = NPlusOneRouteImport.update({
+  id: '/n-plus-one',
+  path: '/n-plus-one',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessageQueuesRoute = MessageQueuesRouteImport.update({
   id: '/message-queues',
   path: '/message-queues',
@@ -205,6 +220,11 @@ const HeapsRoute = HeapsRouteImport.update({
 const HashTablesRoute = HashTablesRouteImport.update({
   id: '/hash-tables',
   path: '/hash-tables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrpcRoute = GrpcRouteImport.update({
+  id: '/grpc',
+  path: '/grpc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GraphsRoute = GraphsRouteImport.update({
@@ -252,9 +272,19 @@ const ClosureScopeRoute = ClosureScopeRouteImport.update({
   path: '/closure-scope',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientRoutingRoute = ClientRoutingRouteImport.update({
+  id: '/client-routing',
+  path: '/client-routing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CachingStrategiesRoute = CachingStrategiesRouteImport.update({
   id: '/caching-strategies',
   path: '/caching-strategies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BundlersRoute = BundlersRouteImport.update({
+  id: '/bundlers',
+  path: '/bundlers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowserStorageRoute = BrowserStorageRouteImport.update({
@@ -373,7 +403,9 @@ export interface FileRoutesByFullPath {
   '/async-patterns': typeof AsyncPatternsRoute
   '/auth-flows': typeof AuthFlowsRoute
   '/browser-storage': typeof BrowserStorageRoute
+  '/bundlers': typeof BundlersRoute
   '/caching-strategies': typeof CachingStrategiesRoute
+  '/client-routing': typeof ClientRoutingRoute
   '/closure-scope': typeof ClosureScopeRoute
   '/cors': typeof CorsRoute
   '/critical-rendering-path': typeof CriticalRenderingPathRoute
@@ -383,6 +415,7 @@ export interface FileRoutesByFullPath {
   '/dom-events': typeof DomEventsRoute
   '/event-loop': typeof EventLoopRoute
   '/graphs': typeof GraphsRoute
+  '/grpc': typeof GrpcRoute
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
@@ -392,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/n-plus-one': typeof NPlusOneRoute
   '/prototypes-this': typeof PrototypesThisRoute
   '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
@@ -407,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/state-machines': typeof StateMachinesRoute
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
+  '/wal-crash-recovery': typeof WalCrashRecoveryRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -432,7 +467,9 @@ export interface FileRoutesByTo {
   '/async-patterns': typeof AsyncPatternsRoute
   '/auth-flows': typeof AuthFlowsRoute
   '/browser-storage': typeof BrowserStorageRoute
+  '/bundlers': typeof BundlersRoute
   '/caching-strategies': typeof CachingStrategiesRoute
+  '/client-routing': typeof ClientRoutingRoute
   '/closure-scope': typeof ClosureScopeRoute
   '/cors': typeof CorsRoute
   '/critical-rendering-path': typeof CriticalRenderingPathRoute
@@ -442,6 +479,7 @@ export interface FileRoutesByTo {
   '/dom-events': typeof DomEventsRoute
   '/event-loop': typeof EventLoopRoute
   '/graphs': typeof GraphsRoute
+  '/grpc': typeof GrpcRoute
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
@@ -451,6 +489,7 @@ export interface FileRoutesByTo {
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/n-plus-one': typeof NPlusOneRoute
   '/prototypes-this': typeof PrototypesThisRoute
   '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
@@ -466,6 +505,7 @@ export interface FileRoutesByTo {
   '/state-machines': typeof StateMachinesRoute
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
+  '/wal-crash-recovery': typeof WalCrashRecoveryRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -492,7 +532,9 @@ export interface FileRoutesById {
   '/async-patterns': typeof AsyncPatternsRoute
   '/auth-flows': typeof AuthFlowsRoute
   '/browser-storage': typeof BrowserStorageRoute
+  '/bundlers': typeof BundlersRoute
   '/caching-strategies': typeof CachingStrategiesRoute
+  '/client-routing': typeof ClientRoutingRoute
   '/closure-scope': typeof ClosureScopeRoute
   '/cors': typeof CorsRoute
   '/critical-rendering-path': typeof CriticalRenderingPathRoute
@@ -502,6 +544,7 @@ export interface FileRoutesById {
   '/dom-events': typeof DomEventsRoute
   '/event-loop': typeof EventLoopRoute
   '/graphs': typeof GraphsRoute
+  '/grpc': typeof GrpcRoute
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
@@ -511,6 +554,7 @@ export interface FileRoutesById {
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/n-plus-one': typeof NPlusOneRoute
   '/prototypes-this': typeof PrototypesThisRoute
   '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
@@ -526,6 +570,7 @@ export interface FileRoutesById {
   '/state-machines': typeof StateMachinesRoute
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
+  '/wal-crash-recovery': typeof WalCrashRecoveryRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -553,7 +598,9 @@ export interface FileRouteTypes {
     | '/async-patterns'
     | '/auth-flows'
     | '/browser-storage'
+    | '/bundlers'
     | '/caching-strategies'
+    | '/client-routing'
     | '/closure-scope'
     | '/cors'
     | '/critical-rendering-path'
@@ -563,6 +610,7 @@ export interface FileRouteTypes {
     | '/dom-events'
     | '/event-loop'
     | '/graphs'
+    | '/grpc'
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
@@ -572,6 +620,7 @@ export interface FileRouteTypes {
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/n-plus-one'
     | '/prototypes-this'
     | '/rate-limiting'
     | '/react-concurrent'
@@ -587,6 +636,7 @@ export interface FileRouteTypes {
     | '/state-machines'
     | '/trees'
     | '/url-to-page'
+    | '/wal-crash-recovery'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -612,7 +662,9 @@ export interface FileRouteTypes {
     | '/async-patterns'
     | '/auth-flows'
     | '/browser-storage'
+    | '/bundlers'
     | '/caching-strategies'
+    | '/client-routing'
     | '/closure-scope'
     | '/cors'
     | '/critical-rendering-path'
@@ -622,6 +674,7 @@ export interface FileRouteTypes {
     | '/dom-events'
     | '/event-loop'
     | '/graphs'
+    | '/grpc'
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
@@ -631,6 +684,7 @@ export interface FileRouteTypes {
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/n-plus-one'
     | '/prototypes-this'
     | '/rate-limiting'
     | '/react-concurrent'
@@ -646,6 +700,7 @@ export interface FileRouteTypes {
     | '/state-machines'
     | '/trees'
     | '/url-to-page'
+    | '/wal-crash-recovery'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -671,7 +726,9 @@ export interface FileRouteTypes {
     | '/async-patterns'
     | '/auth-flows'
     | '/browser-storage'
+    | '/bundlers'
     | '/caching-strategies'
+    | '/client-routing'
     | '/closure-scope'
     | '/cors'
     | '/critical-rendering-path'
@@ -681,6 +738,7 @@ export interface FileRouteTypes {
     | '/dom-events'
     | '/event-loop'
     | '/graphs'
+    | '/grpc'
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
@@ -690,6 +748,7 @@ export interface FileRouteTypes {
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/n-plus-one'
     | '/prototypes-this'
     | '/rate-limiting'
     | '/react-concurrent'
@@ -705,6 +764,7 @@ export interface FileRouteTypes {
     | '/state-machines'
     | '/trees'
     | '/url-to-page'
+    | '/wal-crash-recovery'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -731,7 +791,9 @@ export interface RootRouteChildren {
   AsyncPatternsRoute: typeof AsyncPatternsRoute
   AuthFlowsRoute: typeof AuthFlowsRoute
   BrowserStorageRoute: typeof BrowserStorageRoute
+  BundlersRoute: typeof BundlersRoute
   CachingStrategiesRoute: typeof CachingStrategiesRoute
+  ClientRoutingRoute: typeof ClientRoutingRoute
   ClosureScopeRoute: typeof ClosureScopeRoute
   CorsRoute: typeof CorsRoute
   CriticalRenderingPathRoute: typeof CriticalRenderingPathRoute
@@ -741,6 +803,7 @@ export interface RootRouteChildren {
   DomEventsRoute: typeof DomEventsRoute
   EventLoopRoute: typeof EventLoopRoute
   GraphsRoute: typeof GraphsRoute
+  GrpcRoute: typeof GrpcRoute
   HashTablesRoute: typeof HashTablesRoute
   HeapsRoute: typeof HeapsRoute
   HttpVersionsRoute: typeof HttpVersionsRoute
@@ -750,6 +813,7 @@ export interface RootRouteChildren {
   LinkedListsRoute: typeof LinkedListsRoute
   LoadBalancingRoute: typeof LoadBalancingRoute
   MessageQueuesRoute: typeof MessageQueuesRoute
+  NPlusOneRoute: typeof NPlusOneRoute
   PrototypesThisRoute: typeof PrototypesThisRoute
   RateLimitingRoute: typeof RateLimitingRoute
   ReactConcurrentRoute: typeof ReactConcurrentRoute
@@ -765,6 +829,7 @@ export interface RootRouteChildren {
   StateMachinesRoute: typeof StateMachinesRoute
   TreesRoute: typeof TreesRoute
   UrlToPageRoute: typeof UrlToPageRoute
+  WalCrashRecoveryRoute: typeof WalCrashRecoveryRoute
   WebPerformanceMetricsRoute: typeof WebPerformanceMetricsRoute
   WebWorkersRoute: typeof WebWorkersRoute
   WebrtcRoute: typeof WebrtcRoute
@@ -799,6 +864,13 @@ declare module '@tanstack/react-router' {
       path: '/web-performance-metrics'
       fullPath: '/web-performance-metrics'
       preLoaderRoute: typeof WebPerformanceMetricsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wal-crash-recovery': {
+      id: '/wal-crash-recovery'
+      path: '/wal-crash-recovery'
+      fullPath: '/wal-crash-recovery'
+      preLoaderRoute: typeof WalCrashRecoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/url-to-page': {
@@ -906,6 +978,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrototypesThisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/n-plus-one': {
+      id: '/n-plus-one'
+      path: '/n-plus-one'
+      fullPath: '/n-plus-one'
+      preLoaderRoute: typeof NPlusOneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/message-queues': {
       id: '/message-queues'
       path: '/message-queues'
@@ -967,6 +1046,13 @@ declare module '@tanstack/react-router' {
       path: '/hash-tables'
       fullPath: '/hash-tables'
       preLoaderRoute: typeof HashTablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grpc': {
+      id: '/grpc'
+      path: '/grpc'
+      fullPath: '/grpc'
+      preLoaderRoute: typeof GrpcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/graphs': {
@@ -1032,11 +1118,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClosureScopeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/client-routing': {
+      id: '/client-routing'
+      path: '/client-routing'
+      fullPath: '/client-routing'
+      preLoaderRoute: typeof ClientRoutingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/caching-strategies': {
       id: '/caching-strategies'
       path: '/caching-strategies'
       fullPath: '/caching-strategies'
       preLoaderRoute: typeof CachingStrategiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bundlers': {
+      id: '/bundlers'
+      path: '/bundlers'
+      fullPath: '/bundlers'
+      preLoaderRoute: typeof BundlersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/browser-storage': {
@@ -1195,7 +1295,9 @@ const rootRouteChildren: RootRouteChildren = {
   AsyncPatternsRoute: AsyncPatternsRoute,
   AuthFlowsRoute: AuthFlowsRoute,
   BrowserStorageRoute: BrowserStorageRoute,
+  BundlersRoute: BundlersRoute,
   CachingStrategiesRoute: CachingStrategiesRoute,
+  ClientRoutingRoute: ClientRoutingRoute,
   ClosureScopeRoute: ClosureScopeRoute,
   CorsRoute: CorsRoute,
   CriticalRenderingPathRoute: CriticalRenderingPathRoute,
@@ -1205,6 +1307,7 @@ const rootRouteChildren: RootRouteChildren = {
   DomEventsRoute: DomEventsRoute,
   EventLoopRoute: EventLoopRoute,
   GraphsRoute: GraphsRoute,
+  GrpcRoute: GrpcRoute,
   HashTablesRoute: HashTablesRoute,
   HeapsRoute: HeapsRoute,
   HttpVersionsRoute: HttpVersionsRoute,
@@ -1214,6 +1317,7 @@ const rootRouteChildren: RootRouteChildren = {
   LinkedListsRoute: LinkedListsRoute,
   LoadBalancingRoute: LoadBalancingRoute,
   MessageQueuesRoute: MessageQueuesRoute,
+  NPlusOneRoute: NPlusOneRoute,
   PrototypesThisRoute: PrototypesThisRoute,
   RateLimitingRoute: RateLimitingRoute,
   ReactConcurrentRoute: ReactConcurrentRoute,
@@ -1229,6 +1333,7 @@ const rootRouteChildren: RootRouteChildren = {
   StateMachinesRoute: StateMachinesRoute,
   TreesRoute: TreesRoute,
   UrlToPageRoute: UrlToPageRoute,
+  WalCrashRecoveryRoute: WalCrashRecoveryRoute,
   WebPerformanceMetricsRoute: WebPerformanceMetricsRoute,
   WebWorkersRoute: WebWorkersRoute,
   WebrtcRoute: WebrtcRoute,
