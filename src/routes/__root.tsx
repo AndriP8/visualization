@@ -57,6 +57,11 @@ const NAV_GROUPS = [
 				label: "Async Patterns",
 				icon: "⏳",
 			},
+			{
+				to: "/prototypes-this" as const,
+				label: "Prototypes & this",
+				icon: "🧬",
+			},
 		],
 	},
 	{
@@ -101,6 +106,11 @@ const NAV_GROUPS = [
 				to: "/rendering-strategies" as const,
 				label: "Rendering Strategies",
 				icon: "🌍",
+			},
+			{
+				to: "/hydration" as const,
+				label: "Hydration & Islands",
+				icon: "💧",
 			},
 		],
 	},
@@ -161,6 +171,11 @@ const NAV_GROUPS = [
 				to: "/replication" as const,
 				label: "Replication & Failover",
 				icon: "🪞",
+			},
+			{
+				to: "/rate-limiting" as const,
+				label: "Rate Limiting",
+				icon: "⏱️",
 			},
 		],
 	},

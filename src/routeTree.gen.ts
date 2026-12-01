@@ -26,11 +26,14 @@ import { Route as ReconciliationRouteImport } from './routes/reconciliation'
 import { Route as ReactStateRouteImport } from './routes/react-state'
 import { Route as ReactServerComponentsRouteImport } from './routes/react-server-components'
 import { Route as ReactConcurrentRouteImport } from './routes/react-concurrent'
+import { Route as RateLimitingRouteImport } from './routes/rate-limiting'
+import { Route as PrototypesThisRouteImport } from './routes/prototypes-this'
 import { Route as MessageQueuesRouteImport } from './routes/message-queues'
 import { Route as LoadBalancingRouteImport } from './routes/load-balancing'
 import { Route as LinkedListsRouteImport } from './routes/linked-lists'
 import { Route as JsMemoryRouteImport } from './routes/js-memory'
 import { Route as JoinAlgorithmsRouteImport } from './routes/join-algorithms'
+import { Route as HydrationRouteImport } from './routes/hydration'
 import { Route as HttpVersionsRouteImport } from './routes/http-versions'
 import { Route as HeapsRouteImport } from './routes/heaps'
 import { Route as HashTablesRouteImport } from './routes/hash-tables'
@@ -149,6 +152,16 @@ const ReactConcurrentRoute = ReactConcurrentRouteImport.update({
   path: '/react-concurrent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RateLimitingRoute = RateLimitingRouteImport.update({
+  id: '/rate-limiting',
+  path: '/rate-limiting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrototypesThisRoute = PrototypesThisRouteImport.update({
+  id: '/prototypes-this',
+  path: '/prototypes-this',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessageQueuesRoute = MessageQueuesRouteImport.update({
   id: '/message-queues',
   path: '/message-queues',
@@ -172,6 +185,11 @@ const JsMemoryRoute = JsMemoryRouteImport.update({
 const JoinAlgorithmsRoute = JoinAlgorithmsRouteImport.update({
   id: '/join-algorithms',
   path: '/join-algorithms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HydrationRoute = HydrationRouteImport.update({
+  id: '/hydration',
+  path: '/hydration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HttpVersionsRoute = HttpVersionsRouteImport.update({
@@ -368,11 +386,14 @@ export interface FileRoutesByFullPath {
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
+  '/hydration': typeof HydrationRoute
   '/join-algorithms': typeof JoinAlgorithmsRoute
   '/js-memory': typeof JsMemoryRoute
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/prototypes-this': typeof PrototypesThisRoute
+  '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
   '/react-server-components': typeof ReactServerComponentsRoute
   '/react-state': typeof ReactStateRoute
@@ -424,11 +445,14 @@ export interface FileRoutesByTo {
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
+  '/hydration': typeof HydrationRoute
   '/join-algorithms': typeof JoinAlgorithmsRoute
   '/js-memory': typeof JsMemoryRoute
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/prototypes-this': typeof PrototypesThisRoute
+  '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
   '/react-server-components': typeof ReactServerComponentsRoute
   '/react-state': typeof ReactStateRoute
@@ -481,11 +505,14 @@ export interface FileRoutesById {
   '/hash-tables': typeof HashTablesRoute
   '/heaps': typeof HeapsRoute
   '/http-versions': typeof HttpVersionsRoute
+  '/hydration': typeof HydrationRoute
   '/join-algorithms': typeof JoinAlgorithmsRoute
   '/js-memory': typeof JsMemoryRoute
   '/linked-lists': typeof LinkedListsRoute
   '/load-balancing': typeof LoadBalancingRoute
   '/message-queues': typeof MessageQueuesRoute
+  '/prototypes-this': typeof PrototypesThisRoute
+  '/rate-limiting': typeof RateLimitingRoute
   '/react-concurrent': typeof ReactConcurrentRoute
   '/react-server-components': typeof ReactServerComponentsRoute
   '/react-state': typeof ReactStateRoute
@@ -539,11 +566,14 @@ export interface FileRouteTypes {
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
+    | '/hydration'
     | '/join-algorithms'
     | '/js-memory'
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/prototypes-this'
+    | '/rate-limiting'
     | '/react-concurrent'
     | '/react-server-components'
     | '/react-state'
@@ -595,11 +625,14 @@ export interface FileRouteTypes {
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
+    | '/hydration'
     | '/join-algorithms'
     | '/js-memory'
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/prototypes-this'
+    | '/rate-limiting'
     | '/react-concurrent'
     | '/react-server-components'
     | '/react-state'
@@ -651,11 +684,14 @@ export interface FileRouteTypes {
     | '/hash-tables'
     | '/heaps'
     | '/http-versions'
+    | '/hydration'
     | '/join-algorithms'
     | '/js-memory'
     | '/linked-lists'
     | '/load-balancing'
     | '/message-queues'
+    | '/prototypes-this'
+    | '/rate-limiting'
     | '/react-concurrent'
     | '/react-server-components'
     | '/react-state'
@@ -708,11 +744,14 @@ export interface RootRouteChildren {
   HashTablesRoute: typeof HashTablesRoute
   HeapsRoute: typeof HeapsRoute
   HttpVersionsRoute: typeof HttpVersionsRoute
+  HydrationRoute: typeof HydrationRoute
   JoinAlgorithmsRoute: typeof JoinAlgorithmsRoute
   JsMemoryRoute: typeof JsMemoryRoute
   LinkedListsRoute: typeof LinkedListsRoute
   LoadBalancingRoute: typeof LoadBalancingRoute
   MessageQueuesRoute: typeof MessageQueuesRoute
+  PrototypesThisRoute: typeof PrototypesThisRoute
+  RateLimitingRoute: typeof RateLimitingRoute
   ReactConcurrentRoute: typeof ReactConcurrentRoute
   ReactServerComponentsRoute: typeof ReactServerComponentsRoute
   ReactStateRoute: typeof ReactStateRoute
@@ -853,6 +892,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReactConcurrentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rate-limiting': {
+      id: '/rate-limiting'
+      path: '/rate-limiting'
+      fullPath: '/rate-limiting'
+      preLoaderRoute: typeof RateLimitingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prototypes-this': {
+      id: '/prototypes-this'
+      path: '/prototypes-this'
+      fullPath: '/prototypes-this'
+      preLoaderRoute: typeof PrototypesThisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/message-queues': {
       id: '/message-queues'
       path: '/message-queues'
@@ -886,6 +939,13 @@ declare module '@tanstack/react-router' {
       path: '/join-algorithms'
       fullPath: '/join-algorithms'
       preLoaderRoute: typeof JoinAlgorithmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hydration': {
+      id: '/hydration'
+      path: '/hydration'
+      fullPath: '/hydration'
+      preLoaderRoute: typeof HydrationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/http-versions': {
@@ -1148,11 +1208,14 @@ const rootRouteChildren: RootRouteChildren = {
   HashTablesRoute: HashTablesRoute,
   HeapsRoute: HeapsRoute,
   HttpVersionsRoute: HttpVersionsRoute,
+  HydrationRoute: HydrationRoute,
   JoinAlgorithmsRoute: JoinAlgorithmsRoute,
   JsMemoryRoute: JsMemoryRoute,
   LinkedListsRoute: LinkedListsRoute,
   LoadBalancingRoute: LoadBalancingRoute,
   MessageQueuesRoute: MessageQueuesRoute,
+  PrototypesThisRoute: PrototypesThisRoute,
+  RateLimitingRoute: RateLimitingRoute,
   ReactConcurrentRoute: ReactConcurrentRoute,
   ReactServerComponentsRoute: ReactServerComponentsRoute,
   ReactStateRoute: ReactStateRoute,

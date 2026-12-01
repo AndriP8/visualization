@@ -121,6 +121,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 					"Error Handling",
 				],
 			},
+			{
+				to: "/prototypes-this",
+				title: "Prototypes & this",
+				icon: "🧬",
+				description:
+					"Property lookup walks the prototype chain, and an ordinary function's this is decided by the call site. See both rules step by step.",
+				tags: ["Prototype Chain", "new", "call/apply", "Arrow Functions"],
+			},
 		],
 	},
 	{
@@ -192,6 +200,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"CSR, SSR, SSG, ISR, Streaming SSR — when HTML is generated, where, and when the page becomes interactive.",
 				tags: ["CSR", "SSR", "SSG", "ISR"],
+			},
+			{
+				to: "/hydration",
+				title: "Hydration & Islands",
+				icon: "💧",
+				description:
+					"Server HTML paints before React attaches its event handlers. Hydration makes it interactive; islands hydrate only the interactive parts.",
+				tags: ["Hydration", "TTI", "Mismatch", "Islands"],
 			},
 		],
 	},
@@ -293,6 +309,20 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"Copy data from a leader to followers, see why replicas can be stale, and what happens when the leader dies.",
 				tags: ["Leader/Follower", "Replication Lag", "Failover", "Consistency"],
+			},
+			{
+				to: "/rate-limiting",
+				title: "Rate Limiting Algorithms",
+				icon: "⏱️",
+				description:
+					"Token bucket, leaky bucket, and fixed vs sliding windows cap traffic differently. Compare burst tolerance and smoothing.",
+				tags: [
+					"Token Bucket",
+					"Leaky Bucket",
+					"Sliding Window",
+					"Fixed Window",
+					"Burst",
+				],
 			},
 		],
 	},
