@@ -42,7 +42,7 @@ export function SelectiveHydrationDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							Search interactive at
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{plan.searchInteractiveAtMs} ms
 						</p>
 					</div>
@@ -50,7 +50,7 @@ export function SelectiveHydrationDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							Comments interactive at
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{plan.commentsInteractiveAtMs} ms
 						</p>
 					</div>
@@ -58,7 +58,7 @@ export function SelectiveHydrationDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							Total hydration work
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{plan.totalMs} ms
 						</p>
 					</div>
@@ -79,7 +79,7 @@ export function SelectiveHydrationDemo() {
 										{index + 1}
 									</span>
 									<div>
-										<p className="text-sm font-semibold text-white">
+										<p className="text-sm font-semibold text-zinc-50">
 											{boundary.label}
 										</p>
 										<p className="text-xs text-zinc-500">

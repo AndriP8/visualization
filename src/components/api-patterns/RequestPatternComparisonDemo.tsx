@@ -78,7 +78,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 0,
 			delay: 0,
 			bytes: 3,
-			color: "#fb7185",
+			color: "var(--color-rose-400)",
 			status: "pending",
 		},
 		{
@@ -87,7 +87,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 1,
 			delay: 500,
 			bytes: 4,
-			color: "#fbbf24",
+			color: "var(--color-amber-400)",
 			status: "pending",
 		},
 		{
@@ -96,7 +96,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 2,
 			delay: 1000,
 			bytes: 3,
-			color: "#60a5fa",
+			color: "var(--color-blue-400)",
 			status: "pending",
 		},
 		{
@@ -105,7 +105,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 3,
 			delay: 1500,
 			bytes: 2,
-			color: "#a78bfa",
+			color: "var(--color-violet-400)",
 			status: "pending",
 		},
 	],
@@ -116,7 +116,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 0,
 			delay: 0,
 			bytes: 45,
-			color: "#fbbf24",
+			color: "var(--color-amber-400)",
 			status: "pending",
 		},
 	],
@@ -127,7 +127,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 0,
 			delay: 0,
 			bytes: 12,
-			color: "#22d3ee",
+			color: "var(--color-cyan-400)",
 			status: "pending",
 		},
 	],
@@ -138,7 +138,7 @@ const REQUEST_CONFIGS: Record<Pattern, Request[]> = {
 			depth: 0,
 			delay: 0,
 			bytes: 12,
-			color: "#a78bfa",
+			color: "var(--color-violet-400)",
 			status: "pending",
 		},
 	],
@@ -267,13 +267,13 @@ export function RequestPatternComparisonDemo() {
 						<div className="grid grid-cols-3 gap-3">
 							<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 								<div className="text-xs text-zinc-500 mb-1">Requests</div>
-								<div className="text-2xl font-bold text-white">
+								<div className="text-2xl font-bold text-zinc-50">
 									{pattern.requestCount}
 								</div>
 							</div>
 							<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 								<div className="text-xs text-zinc-500 mb-1">Data (KB)</div>
-								<div className="text-2xl font-bold text-white">
+								<div className="text-2xl font-bold text-zinc-50">
 									{pattern.totalBytes}
 								</div>
 							</div>
@@ -284,7 +284,7 @@ export function RequestPatternComparisonDemo() {
 								>
 									Waterfall Depth
 								</div>
-								<div className="text-2xl font-bold text-white">
+								<div className="text-2xl font-bold text-zinc-50">
 									{pattern.waterfallDepth}
 								</div>
 							</div>
@@ -334,7 +334,7 @@ export function RequestPatternComparisonDemo() {
 
 											{req.status === "in-flight" && (
 												<motion.div
-													className="absolute inset-y-0 right-0 w-2 bg-white"
+													className="absolute inset-y-0 right-0 w-2 bg-cyan-400 text-on-accent"
 													animate={{ opacity: [1, 0.3, 1] }}
 													transition={{
 														duration: 0.8,
@@ -374,7 +374,7 @@ export function RequestPatternComparisonDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								running
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-violet-600 hover:bg-violet-500 text-white"
+									: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 							}`}
 						>
 							{running

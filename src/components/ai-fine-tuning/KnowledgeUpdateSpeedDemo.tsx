@@ -116,7 +116,7 @@ export function KnowledgeUpdateSpeedDemo() {
 									className="flex items-center gap-2 text-xs text-zinc-400"
 								>
 									<span
-										className={`h-1.5 w-1.5 rounded-full ${index === 0 && status === "processing" ? "bg-cyan-400 animate-pulse" : status === "complete" ? "bg-emerald-400" : "bg-zinc-700"}`}
+										className={`h-1.5 w-1.5 rounded-full ${index === 0 && status === "processing" ? "bg-cyan-400 animate-pulse text-on-accent" : status === "complete" ? "bg-emerald-400 text-on-accent" : "bg-zinc-700"}`}
 									/>
 									{detail}
 								</motion.div>

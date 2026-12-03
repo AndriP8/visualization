@@ -2,7 +2,12 @@ import { useMemo, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 import { buildHnsw, generatePoints, HEIGHT, WIDTH } from "./hnsw";
 
-const LAYER_COLORS = ["#22d3ee", "#a78bfa", "#f472b6", "#fbbf24"];
+const LAYER_COLORS = [
+	"var(--color-cyan-400)",
+	"var(--color-violet-400)",
+	"var(--color-pink-400)",
+	"var(--color-amber-400)",
+];
 
 export function HnswGraphBuildDemo() {
 	const points = useMemo(generatePoints, []);
@@ -111,7 +116,7 @@ export function HnswGraphBuildDemo() {
 									cx={node.point.x}
 									cy={node.point.y}
 									r={2}
-									fill="#27272a"
+									fill="var(--color-zinc-800)"
 								/>
 							);
 						}

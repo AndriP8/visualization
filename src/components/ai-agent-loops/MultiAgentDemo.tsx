@@ -25,7 +25,7 @@ export function MultiAgentDemo() {
 						type="button"
 						onClick={() => setStep(1)}
 						disabled={step > 0 && step < 5}
-						className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-md disabled:opacity-50 text-sm cursor-pointer"
+						className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-on-accent rounded-md disabled:opacity-50 text-sm cursor-pointer"
 					>
 						{step === 5
 							? "Restart Workflow"
@@ -51,7 +51,10 @@ export function MultiAgentDemo() {
 								refY="3.5"
 								orient="auto"
 							>
-								<polygon points="0 0, 10 3.5, 0 7" fill="#52525b" />
+								<polygon
+									points="0 0, 10 3.5, 0 7"
+									fill="var(--color-zinc-600)"
+								/>
 							</marker>
 							<marker
 								id="arrowhead-active"
@@ -61,7 +64,10 @@ export function MultiAgentDemo() {
 								refY="3.5"
 								orient="auto"
 							>
-								<polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa" />
+								<polygon
+									points="0 0, 10 3.5, 0 7"
+									fill="var(--color-violet-400)"
+								/>
 							</marker>
 						</defs>
 
@@ -69,7 +75,9 @@ export function MultiAgentDemo() {
 						<motion.path
 							d="M 320 80 Q 200 120 180 180"
 							fill="none"
-							stroke={step === 1 ? "#a78bfa" : "#3f3f46"}
+							stroke={
+								step === 1 ? "var(--color-violet-400)" : "var(--color-zinc-700)"
+							}
 							strokeWidth="2"
 							markerEnd={
 								step === 1 ? "url(#arrowhead-active)" : "url(#arrowhead)"
@@ -79,7 +87,7 @@ export function MultiAgentDemo() {
 						<motion.path
 							d="M 180 180 Q 200 140 320 80"
 							fill="none"
-							stroke={step === 2 ? "#a78bfa" : "transparent"}
+							stroke={step === 2 ? "var(--color-violet-400)" : "transparent"}
 							strokeWidth="2"
 							markerEnd={step === 2 ? "url(#arrowhead-active)" : ""}
 							strokeDasharray="4 4"
@@ -89,7 +97,9 @@ export function MultiAgentDemo() {
 						<motion.path
 							d="M 330 80 Q 460 120 480 180"
 							fill="none"
-							stroke={step === 3 ? "#a78bfa" : "#3f3f46"}
+							stroke={
+								step === 3 ? "var(--color-violet-400)" : "var(--color-zinc-700)"
+							}
 							strokeWidth="2"
 							markerEnd={
 								step === 3 ? "url(#arrowhead-active)" : "url(#arrowhead)"
@@ -99,7 +109,7 @@ export function MultiAgentDemo() {
 						<motion.path
 							d="M 480 180 Q 460 140 330 80"
 							fill="none"
-							stroke={step === 4 ? "#a78bfa" : "transparent"}
+							stroke={step === 4 ? "var(--color-violet-400)" : "transparent"}
 							strokeWidth="2"
 							markerEnd={step === 4 ? "url(#arrowhead-active)" : ""}
 							strokeDasharray="4 4"

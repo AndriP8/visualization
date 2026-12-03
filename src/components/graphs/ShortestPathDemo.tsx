@@ -126,7 +126,11 @@ export function ShortestPathDemo() {
 									y1={from.y}
 									x2={to.x}
 									y2={to.y}
-									stroke={active ? "#047857" : "#52525b"}
+									stroke={
+										active
+											? "var(--color-emerald-700)"
+											: "var(--color-zinc-600)"
+									}
 									strokeWidth={active ? "3.5" : "3"}
 									className="transition-[stroke] duration-300"
 								/>
@@ -138,7 +142,7 @@ export function ShortestPathDemo() {
 								cy={targetNode.y}
 								r="30"
 								fill="none"
-								stroke="#d4d4d8"
+								stroke="var(--color-zinc-300)"
 								strokeWidth="1.5"
 								strokeDasharray="4 4"
 							/>
@@ -149,20 +153,20 @@ export function ShortestPathDemo() {
 							const isStart = id === start;
 							const isFrontier = hop >= 0 && hop === revealed - 1 && !done;
 							const fill = inPath
-								? "#047857"
+								? "var(--color-emerald-700)"
 								: isStart
-									? "#065f46"
+									? "var(--color-emerald-800)"
 									: hop >= 0
-										? "#064e3b"
-										: "#27272a";
+										? "var(--color-emerald-900)"
+										: "var(--color-zinc-800)";
 							const stroke =
 								inPath || isStart
-									? "#6ee7b7"
+									? "var(--color-emerald-300)"
 									: isFrontier
-										? "#2dd4bf"
+										? "var(--color-teal-400)"
 										: hop >= 0
-											? "#0f766e"
-											: "#71717a";
+											? "var(--color-teal-700)"
+											: "var(--color-zinc-500)";
 							return (
 								<g key={id}>
 									<circle
@@ -178,7 +182,7 @@ export function ShortestPathDemo() {
 										x={x}
 										y={y + 5}
 										textAnchor="middle"
-										fill="#f4f4f5"
+										fill="var(--color-zinc-100)"
 										fontSize="14"
 										fontFamily="monospace"
 									>
@@ -189,7 +193,11 @@ export function ShortestPathDemo() {
 											x={x}
 											y={y + 38}
 											textAnchor="middle"
-											fill={inPath ? "#6ee7b7" : "#a1a1aa"}
+											fill={
+												inPath
+													? "var(--color-emerald-300)"
+													: "var(--color-zinc-400)"
+											}
 											fontSize="9"
 											fontFamily="monospace"
 										>

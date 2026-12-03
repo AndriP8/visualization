@@ -317,7 +317,11 @@ export function GraphPlaygroundDemo() {
 										y1={from.y}
 										x2={to.x}
 										y2={to.y}
-										stroke={active ? "#059669" : "#52525b"}
+										stroke={
+											active
+												? "var(--color-emerald-600)"
+												: "var(--color-zinc-600)"
+										}
 										strokeWidth={active ? 3.5 : 3}
 									/>
 								) : null;
@@ -326,12 +330,16 @@ export function GraphPlaygroundDemo() {
 								const point = positions[id];
 								const isFrom = scan?.from === id;
 								const isHit = scanFound && scan?.to === id;
-								const fill = isFrom ? "#854d0e" : isHit ? "#065f46" : "#27272a";
-								const stroke = isFrom
-									? "#fcd34d"
+								const fill = isFrom
+									? "var(--color-yellow-800)"
 									: isHit
-										? "#6ee7b7"
-										: "#71717a";
+										? "var(--color-emerald-800)"
+										: "var(--color-zinc-800)";
+								const stroke = isFrom
+									? "var(--color-amber-300)"
+									: isHit
+										? "var(--color-emerald-300)"
+										: "var(--color-zinc-500)";
 								return point ? (
 									<g key={id}>
 										<circle
@@ -346,7 +354,7 @@ export function GraphPlaygroundDemo() {
 											x={point.x}
 											y={point.y + 5}
 											textAnchor="middle"
-											fill="#f4f4f5"
+											fill="var(--color-zinc-100)"
 											fontSize="14"
 											fontFamily="monospace"
 										>

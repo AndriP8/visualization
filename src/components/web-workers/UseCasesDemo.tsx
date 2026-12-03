@@ -352,7 +352,7 @@ function ImageProcessingDemo() {
 								type="button"
 								onClick={applyFilter}
 								disabled={processing}
-								className="flex-1 px-4 py-2 bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+								className="flex-1 px-4 py-2 bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-on-accent"
 							>
 								{processing ? "Processing..." : "Apply Filter"}
 							</button>
@@ -360,7 +360,7 @@ function ImageProcessingDemo() {
 								type="button"
 								onClick={resetImage}
 								disabled={processing}
-								className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+								className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-zinc-50"
 							>
 								Reset
 							</button>
@@ -374,7 +374,7 @@ function ImageProcessingDemo() {
 								</div>
 								<div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
 									<motion.div
-										className="h-full bg-violet-500"
+										className="h-full bg-violet-500 text-on-accent"
 										initial={{ width: 0 }}
 										animate={{ width: `${progress}%` }}
 									/>
@@ -500,7 +500,7 @@ function CSVParsingDemo() {
 							type="button"
 							onClick={parseCSV}
 							disabled={parsing}
-							className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+							className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-on-accent"
 						>
 							{parsing ? "Parsing..." : "Parse CSV"}
 						</button>
@@ -514,7 +514,7 @@ function CSVParsingDemo() {
 							</div>
 							<div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
 								<motion.div
-									className="h-full bg-emerald-500"
+									className="h-full bg-emerald-500 text-on-accent"
 									initial={{ width: 0 }}
 									animate={{ width: `${progress}%` }}
 								/>
@@ -656,7 +656,7 @@ function CryptoDemo() {
 						type="button"
 						onClick={handleHash}
 						disabled={hashing || !password}
-						className="w-full px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+						className="w-full px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-on-accent"
 					>
 						{hashing ? "Hashing (10,000 iterations)..." : "Hash Password"}
 					</button>

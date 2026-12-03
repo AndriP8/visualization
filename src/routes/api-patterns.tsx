@@ -68,7 +68,7 @@ function ApiPatternsPage() {
 
 				{/* Key Takeaways */}
 				<div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
-					<h3 className="text-lg font-semibold text-white mb-4">
+					<h3 className="text-lg font-semibold text-zinc-50 mb-4">
 						Key Takeaways
 					</h3>
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-zinc-300">
@@ -76,7 +76,7 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-rose-400 shrink-0">📦</span>
 								<div>
-									<strong className="text-white">REST:</strong> Good for CRUD,
+									<strong className="text-zinc-50">REST:</strong> Good for CRUD,
 									cache-friendly, but over-fetches. Waterfall risk with N+1
 									queries.
 								</div>
@@ -84,7 +84,7 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-cyan-400 shrink-0">◈</span>
 								<div>
-									<strong className="text-white">GraphQL:</strong> Solves
+									<strong className="text-zinc-50">GraphQL:</strong> Solves
 									over/under-fetching, single endpoint. Trade-off: backend
 									complexity, no HTTP caching.
 								</div>
@@ -92,7 +92,7 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-violet-400 shrink-0">⚡</span>
 								<div>
-									<strong className="text-white">tRPC:</strong> Perfect for
+									<strong className="text-zinc-50">tRPC:</strong> Perfect for
 									TypeScript monorepos. Type-safe, no schema/codegen. Like REST
 									but with full inference.
 								</div>
@@ -102,7 +102,7 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-green-400 shrink-0">⚡</span>
 								<div>
-									<strong className="text-white">WebSocket:</strong>{" "}
+									<strong className="text-zinc-50">WebSocket:</strong>{" "}
 									Bidirectional, &lt;50ms latency. Use for chat, gaming,
 									collaborative editing. Connection overhead.
 								</div>
@@ -110,7 +110,7 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-cyan-400 shrink-0">📡</span>
 								<div>
-									<strong className="text-white">SSE:</strong> Simpler than
+									<strong className="text-zinc-50">SSE:</strong> Simpler than
 									WebSocket if unidirectional (server → client).
 									Auto-reconnects. Perfect for logs, notifications.
 								</div>
@@ -118,8 +118,8 @@ function ApiPatternsPage() {
 							<div className="flex gap-2">
 								<span className="text-amber-400 shrink-0">🔄</span>
 								<div>
-									<strong className="text-white">Polling:</strong> Acceptable if
-									updates &lt;1/min. Simple, works everywhere. High bandwidth
+									<strong className="text-zinc-50">Polling:</strong> Acceptable
+									if updates &lt;1/min. Simple, works everywhere. High bandwidth
 									waste for frequent updates.
 								</div>
 							</div>

@@ -65,7 +65,7 @@ function TabButton({ active, onClick, children }: TabButtonProps) {
 			className={clsx(
 				"px-4 py-2 rounded-md text-sm font-semibold transition-all",
 				active
-					? "bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)] border border-emerald-500"
+					? "bg-emerald-600 text-on-accent shadow-[0_0_15px_rgba(16,185,129,0.3)] border border-emerald-500"
 					: "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800",
 			)}
 		>
@@ -150,8 +150,12 @@ function TraditionalKey() {
 					<span className="text-xs text-zinc-500">Row 1</span>
 					<motion.span
 						key={step >= 4 ? "v2" : "v1"}
-						initial={{ scale: 1.2, color: "#fff" }}
-						animate={{ scale: 1, color: step >= 4 ? "#4ade80" : "#a1a1aa" }}
+						initial={{ scale: 1.2, color: "var(--color-zinc-50)" }}
+						animate={{
+							scale: 1,
+							color:
+								step >= 4 ? "var(--color-green-400)" : "var(--color-zinc-400)",
+						}}
 						className="font-mono"
 					>
 						{step >= 4 ? "$150" : "$100"}
@@ -289,7 +293,7 @@ function MVCCDemo() {
 									<motion.div
 										initial={{ width: 0 }}
 										animate={{ width: "100%" }}
-										className="h-0.5 bg-cyan-500 mt-2"
+										className="h-0.5 bg-cyan-500 mt-2 text-on-accent"
 									/>
 								</motion.div>
 							)}
@@ -434,7 +438,7 @@ function DeadlockDemo() {
 							refY="3"
 							orient="auto"
 						>
-							<path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6" />
+							<path d="M0,0 L0,6 L9,3 z" fill="var(--color-violet-500)" />
 						</marker>
 						<marker
 							id="arrowHead-c"
@@ -444,7 +448,7 @@ function DeadlockDemo() {
 							refY="3"
 							orient="auto"
 						>
-							<path d="M0,0 L0,6 L9,3 z" fill="#06b6d4" />
+							<path d="M0,0 L0,6 L9,3 z" fill="var(--color-cyan-500)" />
 						</marker>
 						<marker
 							id="arrowHead-c-wait"
@@ -454,7 +458,7 @@ function DeadlockDemo() {
 							refY="3"
 							orient="auto"
 						>
-							<path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+							<path d="M0,0 L0,6 L9,3 z" fill="var(--color-red-500)" />
 						</marker>
 						<marker
 							id="arrowHead-v-wait"
@@ -464,7 +468,7 @@ function DeadlockDemo() {
 							refY="3"
 							orient="auto"
 						>
-							<path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+							<path d="M0,0 L0,6 L9,3 z" fill="var(--color-red-500)" />
 						</marker>
 					</defs>
 
@@ -473,7 +477,7 @@ function DeadlockDemo() {
 						<path
 							d="M110,120 C110,80 150,40 170,40"
 							fill="none"
-							stroke="#8b5cf6"
+							stroke="var(--color-violet-500)"
 							strokeWidth="2"
 							strokeDasharray="4 4"
 							markerEnd="url(#arrowHead-v)"
@@ -485,7 +489,7 @@ function DeadlockDemo() {
 						<path
 							d="M270,140 C270,180 230,220 210,220"
 							fill="none"
-							stroke="#06b6d4"
+							stroke="var(--color-cyan-500)"
 							strokeWidth="2"
 							strokeDasharray="4 4"
 							markerEnd="url(#arrowHead-c)"
@@ -498,11 +502,11 @@ function DeadlockDemo() {
 							<path
 								d="M110,140 C110,180 150,220 170,220"
 								fill="none"
-								stroke="#ef4444"
+								stroke="var(--color-red-500)"
 								strokeWidth="3"
 								markerEnd="url(#arrowHead-v-wait)"
 							/>
-							<circle cx="140" cy="180" r="4" fill="#ef4444">
+							<circle cx="140" cy="180" r="4" fill="var(--color-red-500)">
 								<animate
 									attributeName="opacity"
 									values="1;0.2;1"
@@ -516,7 +520,7 @@ function DeadlockDemo() {
 						<path
 							d="M110,140 C110,180 150,220 170,220"
 							fill="none"
-							stroke="#8b5cf6"
+							stroke="var(--color-violet-500)"
 							strokeWidth="2"
 							strokeDasharray="4 4"
 							markerEnd="url(#arrowHead-v)"
@@ -529,11 +533,11 @@ function DeadlockDemo() {
 							<path
 								d="M270,120 C270,80 230,40 210,40"
 								fill="none"
-								stroke="#ef4444"
+								stroke="var(--color-red-500)"
 								strokeWidth="3"
 								markerEnd="url(#arrowHead-c-wait)"
 							/>
-							<circle cx="240" cy="80" r="4" fill="#ef4444">
+							<circle cx="240" cy="80" r="4" fill="var(--color-red-500)">
 								<animate
 									attributeName="opacity"
 									values="1;0.2;1"
@@ -552,7 +556,7 @@ function DeadlockDemo() {
 							initial={{ scale: 0.8, opacity: 0 }}
 							animate={{ scale: 1, opacity: 1 }}
 							exit={{ scale: 0.8, opacity: 0 }}
-							className="absolute top-1/2 left-1/2 -mt-10 -ml-24 w-48 bg-red-500/90 text-white p-2 rounded shadow-2xl text-center border-2 border-red-300 z-50"
+							className="absolute top-1/2 left-1/2 -mt-10 -ml-24 w-48 bg-red-500/90 text-on-accent p-2 rounded shadow-2xl text-center border-2 border-red-300 z-50"
 						>
 							<div className="font-bold text-sm">⚠️ DEADLOCK</div>
 							<div className="text-[10px] opacity-80 mt-1">

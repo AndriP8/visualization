@@ -36,33 +36,33 @@ const PHASE_COLORS: Record<
 		bg: "rgba(167, 139, 250, 0.2)",
 		bgActive: "rgba(167, 139, 250, 0.3)",
 		border: "rgba(167, 139, 250, 0.5)",
-		borderActive: "#a78bfa",
-		text: "#c4b5fd",
-		textActive: "#ddd6fe",
+		borderActive: "var(--color-violet-400)",
+		text: "var(--color-violet-300)",
+		textActive: "var(--color-violet-200)",
 	},
 	rose: {
 		bg: "rgba(251, 113, 133, 0.2)",
 		bgActive: "rgba(251, 113, 133, 0.3)",
 		border: "rgba(251, 113, 133, 0.5)",
-		borderActive: "#fb7185",
-		text: "#fda4af",
-		textActive: "#fecdd3",
+		borderActive: "var(--color-rose-400)",
+		text: "var(--color-rose-300)",
+		textActive: "var(--color-rose-200)",
 	},
 	cyan: {
 		bg: "rgba(34, 211, 238, 0.2)",
 		bgActive: "rgba(34, 211, 238, 0.3)",
 		border: "rgba(34, 211, 238, 0.5)",
-		borderActive: "#22d3ee",
-		text: "#67e8f9",
-		textActive: "#a5f3fc",
+		borderActive: "var(--color-cyan-400)",
+		text: "var(--color-cyan-300)",
+		textActive: "var(--color-cyan-200)",
 	},
 	emerald: {
 		bg: "rgba(52, 211, 153, 0.2)",
 		bgActive: "rgba(52, 211, 153, 0.3)",
 		border: "rgba(52, 211, 153, 0.5)",
-		borderActive: "#34d399",
-		text: "#6ee7b7",
-		textActive: "#a7f3d0",
+		borderActive: "var(--color-emerald-400)",
+		text: "var(--color-emerald-300)",
+		textActive: "var(--color-emerald-200)",
 	},
 };
 
@@ -319,7 +319,7 @@ export function OAuth2PKCEDemo() {
 						<button
 							type="button"
 							onClick={handleStart}
-							className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-medium transition-colors flex items-center gap-2"
+							className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-on-accent font-medium transition-colors flex items-center gap-2"
 						>
 							<span className="text-lg">🔐</span>
 							<span>Login with Google</span>
@@ -329,7 +329,7 @@ export function OAuth2PKCEDemo() {
 						<button
 							type="button"
 							onClick={handleReset}
-							className="px-6 py-2.5 rounded-lg bg-violet-500 hover:bg-violet-600 text-white font-medium transition-colors"
+							className="px-6 py-2.5 rounded-lg bg-violet-500 hover:bg-violet-600 text-on-accent font-medium transition-colors"
 						>
 							Reset Demo
 						</button>
@@ -345,9 +345,9 @@ export function OAuth2PKCEDemo() {
 					>
 						<div className="flex items-center gap-3">
 							<div className="flex items-center gap-1.5">
-								<div className="w-3 h-3 rounded-full bg-rose-500" />
-								<div className="w-3 h-3 rounded-full bg-amber-500" />
-								<div className="w-3 h-3 rounded-full bg-emerald-500" />
+								<div className="w-3 h-3 rounded-full bg-rose-500 text-on-accent" />
+								<div className="w-3 h-3 rounded-full bg-amber-500 text-on-accent" />
+								<div className="w-3 h-3 rounded-full bg-emerald-500 text-on-accent" />
 							</div>
 							<div className="flex-1 bg-zinc-800 rounded px-3 py-2">
 								<div className="font-mono text-xs text-zinc-300 truncate">
@@ -411,19 +411,19 @@ export function OAuth2PKCEDemo() {
 												? isCurrent
 													? colors.bgActive
 													: colors.bg
-												: "#27272a",
+												: "var(--color-zinc-800)",
 										borderColor:
 											isPast || isCurrent
 												? isCurrent
 													? colors.borderActive
 													: colors.border
-												: "#3f3f46",
+												: "var(--color-zinc-700)",
 										color:
 											isPast || isCurrent
 												? isCurrent
 													? colors.textActive
 													: colors.text
-												: "#71717a",
+												: "var(--color-zinc-500)",
 									}}
 								>
 									{step.label}
@@ -485,7 +485,7 @@ export function OAuth2PKCEDemo() {
 					>
 						<div className="text-center mb-4">
 							<div className="text-4xl mb-2">G</div>
-							<h3 className="text-lg font-semibold text-white">
+							<h3 className="text-lg font-semibold text-zinc-50">
 								Sign in with Google
 							</h3>
 						</div>
@@ -514,7 +514,7 @@ export function OAuth2PKCEDemo() {
 							</button>
 							<button
 								type="button"
-								className="flex-1 px-4 py-2 rounded bg-rose-500 text-white text-sm font-medium animate-pulse"
+								className="flex-1 px-4 py-2 rounded bg-rose-500 text-on-accent text-sm font-medium animate-pulse"
 								disabled
 							>
 								Allow
@@ -590,7 +590,7 @@ export function OAuth2PKCEDemo() {
 
 				{/* Code Example */}
 				<div>
-					<h4 className="text-sm font-semibold text-white mb-3">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 						OAuth 2.0 + PKCE Implementation
 					</h4>
 					<ShikiCode

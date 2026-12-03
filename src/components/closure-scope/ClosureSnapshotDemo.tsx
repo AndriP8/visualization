@@ -38,7 +38,11 @@ c1(); // 2   ← c1 increments again`;
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
-const COLORS = ["#8b5cf6", "#22d3ee", "#f59e0b"] as const;
+const COLORS = [
+	"var(--color-violet-500)",
+	"var(--color-cyan-400)",
+	"var(--color-amber-500)",
+] as const;
 type ColorTuple = typeof COLORS;
 type ClosureColor = ColorTuple[number];
 
@@ -236,7 +240,7 @@ export function ClosureSnapshotDemo() {
 												<motion.span
 													key={inst.count}
 													initial={{ scale: 1.4, color }}
-													animate={{ scale: 1, color: "#e4e4e7" }}
+													animate={{ scale: 1, color: "var(--color-zinc-200)" }}
 													transition={{ duration: 0.3 }}
 													className="font-bold"
 												>

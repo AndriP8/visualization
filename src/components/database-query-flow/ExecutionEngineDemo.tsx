@@ -82,7 +82,7 @@ export function ExecutionEngineDemo() {
 			<div className="space-y-6">
 				<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col md:flex-row gap-6 items-center justify-between">
 					<div>
-						<h4 className="text-white font-semibold flex items-center gap-2">
+						<h4 className="text-zinc-50 font-semibold flex items-center gap-2">
 							<span>🏃</span> Execution Strategies
 						</h4>
 						<p className="text-sm text-zinc-400 mt-1 max-w-lg">
@@ -98,7 +98,7 @@ export function ExecutionEngineDemo() {
 							type="button"
 							onClick={() => handlePlay("seq")}
 							disabled={isPlaying}
-							className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed border border-zinc-700 rounded-lg text-sm font-medium transition-colors text-white"
+							className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed border border-zinc-700 rounded-lg text-sm font-medium transition-colors text-zinc-50"
 						>
 							▶ Play Seq Scan
 						</button>
@@ -106,7 +106,7 @@ export function ExecutionEngineDemo() {
 							type="button"
 							onClick={() => handlePlay("index")}
 							disabled={isPlaying}
-							className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-500 rounded-lg text-sm font-medium transition-colors text-white"
+							className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-500 rounded-lg text-sm font-medium transition-colors text-on-accent"
 						>
 							▶ Play Index Scan
 						</button>
@@ -200,7 +200,7 @@ export function ExecutionEngineDemo() {
 											<motion.div
 												initial={{ scale: 0, y: 10 }}
 												animate={{ scale: 1, y: 0 }}
-												className="absolute -bottom-6 bg-violet-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shadow-md z-10"
+												className="absolute -bottom-6 bg-violet-500 text-on-accent text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shadow-md z-10"
 											>
 												Target Row
 											</motion.div>
@@ -240,7 +240,7 @@ export function ExecutionEngineDemo() {
 										className="flex flex-col items-center gap-8 w-full"
 									>
 										<div className="bg-zinc-800/50 border border-zinc-700 px-6 py-3 rounded-xl flex flex-col items-center">
-											<span className="font-bold text-white mb-2">
+											<span className="font-bold text-zinc-50 mb-2">
 												Seq Scan Node
 											</span>
 											<div className="text-xs text-zinc-400 bg-zinc-950 p-2 rounded border border-zinc-800 font-mono">
@@ -250,7 +250,7 @@ export function ExecutionEngineDemo() {
 
 										<div className="w-0.5 h-16 bg-zinc-700 relative">
 											<motion.div
-												className="absolute top-0 left-1/2 w-4 h-4 -translate-x-1/2 -translate-y-1/2 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+												className="absolute top-0 left-1/2 w-4 h-4 -translate-x-1/2 -translate-y-1/2 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] text-on-accent"
 												animate={{ y: [0, 64, 0] }}
 												transition={{
 													duration: 0.8,

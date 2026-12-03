@@ -69,7 +69,7 @@ function StateMachinesPage() {
 				{/* When to Use: Decision Matrix & Guidelines */}
 				<div className="rounded-xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
 					<div className="px-6 py-4 border-b border-zinc-800">
-						<h3 className="text-lg font-semibold text-white">
+						<h3 className="text-lg font-semibold text-zinc-50">
 							When to Use State Machines
 						</h3>
 						<p className="text-sm text-zinc-400 mt-1">
@@ -246,7 +246,7 @@ function StateMachinesPage() {
 
 				{/* Key Takeaways */}
 				<div className="bg-linear-to-r from-cyan-950/40 via-blue-950/40 to-indigo-950/40 border border-cyan-800/40 rounded-xl p-6">
-					<h3 className="text-lg font-semibold text-white mb-4">
+					<h3 className="text-lg font-semibold text-zinc-50 mb-4">
 						Key Takeaways
 					</h3>
 					<div className="grid md:grid-cols-3 gap-6 text-sm text-zinc-300">

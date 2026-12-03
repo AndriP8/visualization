@@ -112,7 +112,7 @@ export function ReflectedXSSDemo() {
 							type="text"
 							value={searchInput}
 							onChange={(e) => setSearchInput(e.target.value)}
-							className="flex-1 bg-zinc-900 border border-zinc-600 rounded px-3 py-2 text-sm text-white font-mono"
+							className="flex-1 bg-zinc-900 border border-zinc-600 rounded px-3 py-2 text-sm text-zinc-50 font-mono"
 							placeholder="Try: <script>alert('xss')</script>"
 						/>
 					</div>

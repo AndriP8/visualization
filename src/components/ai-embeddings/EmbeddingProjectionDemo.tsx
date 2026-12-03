@@ -13,31 +13,31 @@ const CATEGORY_COLORS: Record<
 	{ fill: string; ring: string; chip: string; text: string }
 > = {
 	animals: {
-		fill: "#22d3ee",
+		fill: "var(--color-cyan-400)",
 		ring: "ring-cyan-400/60",
 		chip: "bg-cyan-500/15 border-cyan-500/30 text-cyan-300",
 		text: "text-cyan-300",
 	},
 	foods: {
-		fill: "#fb7185",
+		fill: "var(--color-rose-400)",
 		ring: "ring-rose-400/60",
 		chip: "bg-rose-500/15 border-rose-500/30 text-rose-300",
 		text: "text-rose-300",
 	},
 	programming: {
-		fill: "#a78bfa",
+		fill: "var(--color-violet-400)",
 		ring: "ring-violet-400/60",
 		chip: "bg-violet-500/15 border-violet-500/30 text-violet-300",
 		text: "text-violet-300",
 	},
 	emotions: {
-		fill: "#fbbf24",
+		fill: "var(--color-amber-400)",
 		ring: "ring-amber-400/60",
 		chip: "bg-amber-500/15 border-amber-500/30 text-amber-300",
 		text: "text-amber-300",
 	},
 	countries: {
-		fill: "#34d399",
+		fill: "var(--color-emerald-400)",
 		ring: "ring-emerald-400/60",
 		chip: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
 		text: "text-emerald-300",
@@ -156,7 +156,7 @@ export function EmbeddingProjectionDemo() {
 										x={p.cx + 10}
 										y={p.cy + 4}
 										fontSize={11}
-										fill="rgba(228,228,231,0.85)"
+										fill="color-mix(in oklab, var(--color-zinc-200) 85%, transparent)"
 										className="select-none pointer-events-none"
 									>
 										{concept.text}

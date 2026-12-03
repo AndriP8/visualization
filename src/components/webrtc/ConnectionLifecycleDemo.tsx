@@ -172,7 +172,7 @@ export function ConnectionLifecycleDemo() {
 						<button
 							type="button"
 							onClick={connect}
-							className="px-3 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-xs font-medium transition-colors"
+							className="px-3 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-xs font-medium transition-colors text-on-accent"
 						>
 							Connect
 						</button>

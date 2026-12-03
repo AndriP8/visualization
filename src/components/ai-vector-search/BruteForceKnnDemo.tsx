@@ -113,7 +113,7 @@ export function BruteForceKnnDemo() {
 									y1={query.y}
 									x2={p.x}
 									y2={p.y}
-									stroke="#22d3ee"
+									stroke="var(--color-cyan-400)"
 									strokeOpacity={0.15}
 									strokeWidth={1}
 								/>
@@ -121,7 +121,11 @@ export function BruteForceKnnDemo() {
 					{points.map((p, i) => {
 						const isVisited = i < visitedCount;
 						const isTopK = topK.has(i);
-						const fill = isTopK ? "#22d3ee" : isVisited ? "#475569" : "#27272a";
+						const fill = isTopK
+							? "var(--color-cyan-400)"
+							: isVisited
+								? "var(--color-slate-600)"
+								: "var(--color-zinc-800)";
 						const r = isTopK ? 6 : 4;
 						return (
 							<motion.circle
@@ -130,7 +134,7 @@ export function BruteForceKnnDemo() {
 								cy={p.y}
 								r={r}
 								fill={fill}
-								stroke={isTopK ? "#67e8f9" : "transparent"}
+								stroke={isTopK ? "var(--color-cyan-300)" : "transparent"}
 								strokeWidth={isTopK ? 2 : 0}
 								animate={{ r }}
 							/>
@@ -138,13 +142,18 @@ export function BruteForceKnnDemo() {
 					})}
 					{query && (
 						<>
-							<circle cx={query.x} cy={query.y} r={10} fill="#f59e0b" />
+							<circle
+								cx={query.x}
+								cy={query.y}
+								r={10}
+								fill="var(--color-amber-500)"
+							/>
 							<circle
 								cx={query.x}
 								cy={query.y}
 								r={16}
 								fill="none"
-								stroke="#f59e0b"
+								stroke="var(--color-amber-500)"
 								strokeOpacity={0.4}
 								strokeWidth={2}
 							/>

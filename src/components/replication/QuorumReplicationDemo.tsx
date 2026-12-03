@@ -89,7 +89,7 @@ export function QuorumReplicationDemo() {
 								}`}
 							>
 								<div className="flex items-center justify-between gap-2">
-									<h4 className="font-semibold text-white">
+									<h4 className="font-semibold text-zinc-50">
 										Replica {replica}
 									</h4>
 									{overlap && (
@@ -147,7 +147,7 @@ export function QuorumReplicationDemo() {
 				<div className="grid gap-3 sm:grid-cols-2">
 					<div className="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
 						<p className="text-xs text-zinc-500">Write latency</p>
-						<p className="mt-1 font-mono text-2xl text-white">
+						<p className="mt-1 font-mono text-2xl text-zinc-50">
 							{result.writeLatencyMs} ms
 						</p>
 						<p className="mt-1 text-xs text-zinc-400">
@@ -157,7 +157,7 @@ export function QuorumReplicationDemo() {
 					</div>
 					<div className="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
 						<p className="text-xs text-zinc-500">Read latency</p>
-						<p className="mt-1 font-mono text-2xl text-white">
+						<p className="mt-1 font-mono text-2xl text-zinc-50">
 							{result.readLatencyMs} ms
 						</p>
 						<p className="mt-1 text-xs text-zinc-400">

@@ -51,7 +51,7 @@ export function ModuleGraphDemo() {
 
 				<div className="grid gap-3 sm:grid-cols-3">
 					<div className="rounded-lg border border-zinc-700 bg-zinc-900 p-3">
-						<p className="text-xl font-bold text-white">
+						<p className="text-xl font-bold text-zinc-50">
 							{result.included.length} of {GRAPH_MODULES.length}
 						</p>
 						<p className="text-xs text-zinc-400">modules in the bundle</p>

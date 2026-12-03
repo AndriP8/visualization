@@ -23,7 +23,7 @@ const VARIANTS: Variant[] = [
 		id: "var",
 		label: "var (buggy)",
 		tag: "❌ Bug",
-		tagColor: "#ef4444",
+		tagColor: "var(--color-red-500)",
 		code: `for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i); // always 3
@@ -46,7 +46,7 @@ const VARIANTS: Variant[] = [
 		id: "let",
 		label: "let (fix)",
 		tag: "✅ Fix",
-		tagColor: "#22c55e",
+		tagColor: "var(--color-green-500)",
 		code: `for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i); // 0, 1, 2 ✓
@@ -70,7 +70,7 @@ const VARIANTS: Variant[] = [
 		id: "iife",
 		label: "IIFE (fix)",
 		tag: "✅ Fix",
-		tagColor: "#22c55e",
+		tagColor: "var(--color-green-500)",
 		code: `for (var i = 0; i < 3; i++) {
   (function(capturedValue) {
     setTimeout(() => {
@@ -96,7 +96,7 @@ const VARIANTS: Variant[] = [
 		id: "foreach",
 		label: "forEach (fix)",
 		tag: "✅ Fix",
-		tagColor: "#22c55e",
+		tagColor: "var(--color-green-500)",
 		code: `Array.from({ length: 3 }, (_, i) => i)
   .forEach((i) => {
     setTimeout(() => {
@@ -164,7 +164,7 @@ function ScopeBoxes({ variant, outputs }: ScopeBoxesProps) {
 							</div>
 						))}
 					</div>
-					<p className="text-[10px] text-red-400/70">
+					<p className="text-[10px] text-red-400">
 						↑ All callbacks point to the same <code>i</code> binding
 					</p>
 				</div>
@@ -173,8 +173,12 @@ function ScopeBoxes({ variant, outputs }: ScopeBoxesProps) {
 	}
 
 	// Fix variants: 3 independent scope boxes
-	const colors = ["#8b5cf6", "#22d3ee", "#f59e0b"];
-	const green = "#22c55e";
+	const colors = [
+		"var(--color-violet-500)",
+		"var(--color-cyan-400)",
+		"var(--color-amber-500)",
+	];
+	const green = "var(--color-green-500)";
 	const scopeLabel: Record<FixVariant, string> = {
 		var: "Function scope",
 		let: "Block scope (iteration)",
@@ -228,7 +232,7 @@ function ScopeBoxes({ variant, outputs }: ScopeBoxesProps) {
 					);
 				})}
 			</div>
-			<p className="text-[10px] text-green-400/70">
+			<p className="text-[10px] text-green-400">
 				↑ Each callback has its own independent binding
 			</p>
 		</div>
@@ -301,8 +305,8 @@ export function ForLoopBugDemo() {
 									}
 								: {
 										background: "transparent",
-										borderColor: "#3f3f46",
-										color: "#a1a1aa",
+										borderColor: "var(--color-zinc-700)",
+										color: "var(--color-zinc-400)",
 									}
 						}
 					>
@@ -363,23 +367,22 @@ export function ForLoopBugDemo() {
 											<span
 												className="font-bold text-base"
 												style={{
-													color: isBuggy ? "#ef4444" : "#22c55e",
+													color: isBuggy
+														? "var(--color-red-500)"
+														: "var(--color-green-500)",
 												}}
 											>
 												{val}
 											</span>
 											{isBuggy && (
-												<span className="text-red-400/60 text-xs">
-													{" "}
-													← stale!
-												</span>
+												<span className="text-red-400 text-xs"> ← stale!</span>
 											)}
 										</motion.div>
 									) : null,
 								)}
 							</AnimatePresence>
 							{outputs.every((v) => v === null) && (
-								<span className="text-zinc-700">
+								<span className="text-zinc-500">
 									Click "Run Loop" to see output…
 								</span>
 							)}
@@ -400,7 +403,7 @@ export function ForLoopBugDemo() {
 							style={{
 								background: `${variant.tagColor}08`,
 								borderColor: `${variant.tagColor}30`,
-								color: "#d4d4d8",
+								color: "var(--color-zinc-300)",
 							}}
 						>
 							<p>

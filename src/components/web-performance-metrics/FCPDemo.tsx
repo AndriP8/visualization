@@ -36,15 +36,30 @@ const SCENARIOS: ScenarioConfig[] = [
 		description: "Large CSS file blocks first paint",
 		fcpTime: 2600,
 		resources: [
-			{ name: "HTML", start: 0, duration: 400, color: "bg-blue-500" },
+			{
+				name: "HTML",
+				start: 0,
+				duration: 400,
+				color: "bg-blue-500 text-on-accent",
+			},
 			{
 				name: "styles.css (300KB)",
 				start: 400,
 				duration: 1600,
-				color: "bg-purple-500",
+				color: "bg-purple-500 text-on-accent",
 			},
-			{ name: "Parse CSS", start: 2000, duration: 600, color: "bg-purple-400" },
-			{ name: "app.js", start: 2600, duration: 800, color: "bg-yellow-500" },
+			{
+				name: "Parse CSS",
+				start: 2000,
+				duration: 600,
+				color: "bg-purple-400 text-on-accent",
+			},
+			{
+				name: "app.js",
+				start: 2600,
+				duration: 800,
+				color: "bg-yellow-500 text-on-accent",
+			},
 		],
 	},
 	{
@@ -57,13 +72,13 @@ const SCENARIOS: ScenarioConfig[] = [
 				name: "HTML + Critical CSS",
 				start: 0,
 				duration: 600,
-				color: "bg-blue-500",
+				color: "bg-blue-500 text-on-accent",
 			},
 			{
 				name: "Parse Inline CSS",
 				start: 600,
 				duration: 200,
-				color: "bg-purple-400",
+				color: "bg-purple-400 text-on-accent",
 			},
 			{
 				name: "styles.css (deferred)",
@@ -75,7 +90,7 @@ const SCENARIOS: ScenarioConfig[] = [
 				name: "app.js (async)",
 				start: 800,
 				duration: 600,
-				color: "bg-yellow-400",
+				color: "bg-yellow-400 text-on-accent",
 			},
 		],
 	},
@@ -85,14 +100,24 @@ const SCENARIOS: ScenarioConfig[] = [
 		description: "Async/defer prevents JS from blocking",
 		fcpTime: 1150,
 		resources: [
-			{ name: "HTML", start: 0, duration: 400, color: "bg-blue-500" },
+			{
+				name: "HTML",
+				start: 0,
+				duration: 400,
+				color: "bg-blue-500 text-on-accent",
+			},
 			{
 				name: "critical.css",
 				start: 400,
 				duration: 600,
-				color: "bg-purple-500",
+				color: "bg-purple-500 text-on-accent",
 			},
-			{ name: "Parse CSS", start: 1000, duration: 150, color: "bg-purple-400" },
+			{
+				name: "Parse CSS",
+				start: 1000,
+				duration: 150,
+				color: "bg-purple-400 text-on-accent",
+			},
 			{
 				name: "app.js (defer)",
 				start: 400,
@@ -216,7 +241,7 @@ export function FCPDemo() {
 					type="button"
 					onClick={running ? reset : runScenario}
 					disabled={running}
-					className="px-6 py-2 rounded-lg bg-violet-500 text-white font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
+					className="px-6 py-2 rounded-lg bg-violet-500 text-on-accent font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
 				>
 					{running ? "Running..." : "Run Scenario"}
 				</button>
@@ -261,7 +286,7 @@ export function FCPDemo() {
 														className={`absolute h-full rounded ${resource.color} ${isActive ? "opacity-100" : "opacity-60"}`}
 														style={{ left: `${startPercent}%` }}
 													>
-														<div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
+														<div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-on-accent">
 															{resource.duration}ms
 														</div>
 													</motion.div>
@@ -285,12 +310,12 @@ export function FCPDemo() {
 					<div className="space-y-3">
 						<h4 className="text-sm font-semibold text-zinc-400">Viewport</h4>
 						<div
-							className="relative bg-white rounded-lg overflow-hidden"
+							className="relative bg-white ring-1 ring-black/10 rounded-lg overflow-hidden"
 							style={{ aspectRatio: "16/9", maxWidth: "600px" }}
 						>
 							<AnimatePresence>
 								{phase === "idle" && (
-									<div className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
+									<div className="absolute inset-0 flex items-center justify-center text-zinc-400 text-sm">
 										Waiting for content...
 									</div>
 								)}
@@ -309,7 +334,7 @@ export function FCPDemo() {
 											<h1 className="text-2xl font-bold text-gray-900">
 												First Content!
 											</h1>
-											<p className="text-gray-600 mt-2">
+											<p className="text-zinc-600 mt-2">
 												This text marks the First Contentful Paint
 											</p>
 											<div className="mt-4 space-y-2">
@@ -368,15 +393,15 @@ export function FCPDemo() {
 					{/* Threshold guide */}
 					<div className="flex gap-4 text-xs">
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-green-500" />
+							<div className="w-3 h-3 rounded-full bg-green-500 text-on-accent" />
 							<span className="text-zinc-400">Good: ≤1.8s</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-yellow-500" />
+							<div className="w-3 h-3 rounded-full bg-yellow-500 text-on-accent" />
 							<span className="text-zinc-400">Needs Improvement: 1.8-3s</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-rose-500" />
+							<div className="w-3 h-3 rounded-full bg-rose-500 text-on-accent" />
 							<span className="text-zinc-400">Poor: &gt;3s</span>
 						</div>
 					</div>

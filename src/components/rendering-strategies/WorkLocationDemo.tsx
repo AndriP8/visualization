@@ -34,7 +34,7 @@ const WORK_CONFIGS: WorkConfig[] = [
 	{
 		strategy: "CSR",
 		label: "CSR",
-		color: "#f87171",
+		color: "var(--color-red-400)",
 		workNodes: [
 			{
 				column: "server",
@@ -53,14 +53,14 @@ const WORK_CONFIGS: WorkConfig[] = [
 				from: "client",
 				to: "server",
 				payload: "Request",
-				color: "#f87171",
+				color: "var(--color-red-400)",
 			},
 			{
 				label: "Empty HTML + JS",
 				from: "server",
 				to: "client",
 				payload: "<div id='root'></div> + bundle.js",
-				color: "#f87171",
+				color: "var(--color-red-400)",
 			},
 		],
 		summary:
@@ -69,7 +69,7 @@ const WORK_CONFIGS: WorkConfig[] = [
 	{
 		strategy: "SSR",
 		label: "SSR",
-		color: "#fbbf24",
+		color: "var(--color-amber-400)",
 		workNodes: [
 			{
 				column: "server",
@@ -89,14 +89,14 @@ const WORK_CONFIGS: WorkConfig[] = [
 				from: "client",
 				to: "server",
 				payload: "Request",
-				color: "#fbbf24",
+				color: "var(--color-amber-400)",
 			},
 			{
 				label: "Full HTML",
 				from: "server",
 				to: "client",
 				payload: "Complete HTML + inline data",
-				color: "#fbbf24",
+				color: "var(--color-amber-400)",
 			},
 		],
 		summary:
@@ -105,7 +105,7 @@ const WORK_CONFIGS: WorkConfig[] = [
 	{
 		strategy: "SSG",
 		label: "SSG",
-		color: "#4ade80",
+		color: "var(--color-green-400)",
 		workNodes: [
 			{
 				column: "server",
@@ -131,14 +131,14 @@ const WORK_CONFIGS: WorkConfig[] = [
 				from: "client",
 				to: "edge",
 				payload: "Request",
-				color: "#4ade80",
+				color: "var(--color-green-400)",
 			},
 			{
 				label: "Cached HTML",
 				from: "edge",
 				to: "client",
 				payload: "Pre-built full HTML (from CDN cache)",
-				color: "#4ade80",
+				color: "var(--color-green-400)",
 			},
 		],
 		summary:
@@ -147,7 +147,7 @@ const WORK_CONFIGS: WorkConfig[] = [
 	{
 		strategy: "ISR",
 		label: "ISR",
-		color: "#22d3ee",
+		color: "var(--color-cyan-400)",
 		workNodes: [
 			{
 				column: "edge",
@@ -173,21 +173,21 @@ const WORK_CONFIGS: WorkConfig[] = [
 				from: "client",
 				to: "edge",
 				payload: "Request",
-				color: "#22d3ee",
+				color: "var(--color-cyan-400)",
 			},
 			{
 				label: "Stale HTML (instant)",
 				from: "edge",
 				to: "client",
 				payload: "Cached HTML (may be outdated)",
-				color: "#22d3ee",
+				color: "var(--color-cyan-400)",
 			},
 			{
 				label: "BG Revalidate",
 				from: "edge",
 				to: "server",
 				payload: "Trigger rebuild (async, after TTL)",
-				color: "#22d3ee",
+				color: "var(--color-cyan-400)",
 			},
 		],
 		summary:
@@ -196,7 +196,7 @@ const WORK_CONFIGS: WorkConfig[] = [
 	{
 		strategy: "Streaming SSR",
 		label: "Streaming SSR",
-		color: "#a78bfa",
+		color: "var(--color-violet-400)",
 		workNodes: [
 			{
 				column: "server",
@@ -223,21 +223,21 @@ const WORK_CONFIGS: WorkConfig[] = [
 				from: "client",
 				to: "server",
 				payload: "Request",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 			},
 			{
 				label: "HTML Shell",
 				from: "server",
 				to: "client",
 				payload: "Initial HTML (streamed immediately)",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 			},
 			{
 				label: "Content Chunks",
 				from: "server",
 				to: "client",
 				payload: "Progressive HTML chunks (streaming)",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 			},
 		],
 		summary:

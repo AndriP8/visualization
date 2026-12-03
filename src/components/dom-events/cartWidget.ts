@@ -23,7 +23,7 @@ export class CartWidget extends HTMLElement {
 
 	connectedCallback() {
 		this.innerHTML = `
-			<button type="button" style="width:100%;border:1px solid #f97316;background:rgba(249,115,22,0.1);color:#fdba74;border-radius:6px;padding:10px 12px;font-size:13px;cursor:pointer;">
+			<button type="button" style="width:100%;border:1px solid var(--color-orange-500);background:color-mix(in oklab, var(--color-orange-500) 10%, transparent);color:var(--color-orange-300);border-radius:6px;padding:10px 12px;font-size:13px;cursor:pointer;">
 				Add a latte
 			</button>
 		`;

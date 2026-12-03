@@ -170,7 +170,7 @@ defer cancel()
 					<button
 						type="button"
 						onClick={runCall}
-						className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
+						className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-teal-500"
 					>
 						{running ? "Restart call" : "Run call"}
 					</button>
@@ -185,7 +185,7 @@ defer cancel()
 					<button
 						type="button"
 						onClick={() => selectMode(mode)}
-						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-600"
+						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-50 transition-colors hover:bg-zinc-600"
 					>
 						Reset
 					</button>

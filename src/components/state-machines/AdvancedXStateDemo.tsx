@@ -346,7 +346,7 @@ export function AdvancedXStateDemo() {
 							animate={{ opacity: 1 }}
 							className="space-y-4"
 						>
-							<h3 className="text-lg font-semibold text-white">Login Form</h3>
+							<h3 className="text-lg font-semibold text-zinc-50">Login Form</h3>
 
 							<div className="space-y-2">
 								<label htmlFor="email" className="block text-sm text-zinc-400">
@@ -361,7 +361,7 @@ export function AdvancedXStateDemo() {
 										send({ type: "UPDATE_EMAIL", value: e.target.value })
 									}
 									disabled={isLoading}
-									className="w-full px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
+									className="w-full px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-zinc-50 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
 								/>
 								{email.length > 0 && !email.includes("@") && (
 									<p className="text-xs text-amber-400">Email must contain @</p>
@@ -384,7 +384,7 @@ export function AdvancedXStateDemo() {
 										send({ type: "UPDATE_PASSWORD", value: e.target.value })
 									}
 									disabled={isLoading}
-									className="w-full px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
+									className="w-full px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-zinc-50 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
 								/>
 								{password.length > 0 && password.length < 6 && (
 									<p className="text-xs text-amber-400">
@@ -431,7 +431,7 @@ export function AdvancedXStateDemo() {
 										<button
 											type="button"
 											onClick={() => send({ type: "RESET" })}
-											className="px-4 py-2 bg-zinc-700 text-white rounded-lg hover:bg-zinc-600 transition-colors"
+											className="px-4 py-2 bg-zinc-700 text-zinc-50 rounded-lg hover:bg-zinc-600 transition-colors"
 										>
 											Reset Form
 										</button>

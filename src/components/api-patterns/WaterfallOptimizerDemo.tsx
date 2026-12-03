@@ -67,7 +67,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#fb7185",
+			color: "var(--color-rose-400)",
 		},
 		{
 			id: "posts",
@@ -75,7 +75,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 1,
 			startTime: 600,
 			duration: 600,
-			color: "#fbbf24",
+			color: "var(--color-amber-400)",
 		},
 		{
 			id: "comments",
@@ -83,7 +83,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 2,
 			startTime: 1200,
 			duration: 600,
-			color: "#60a5fa",
+			color: "var(--color-blue-400)",
 		},
 	],
 	parallel: [
@@ -93,7 +93,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#fb7185",
+			color: "var(--color-rose-400)",
 		},
 		{
 			id: "posts",
@@ -101,7 +101,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#fbbf24",
+			color: "var(--color-amber-400)",
 		},
 		{
 			id: "comments",
@@ -109,7 +109,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#60a5fa",
+			color: "var(--color-blue-400)",
 		},
 		{
 			id: "profile",
@@ -117,7 +117,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#a78bfa",
+			color: "var(--color-violet-400)",
 		},
 	],
 	graphql: [
@@ -127,7 +127,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 600,
-			color: "#22d3ee",
+			color: "var(--color-cyan-400)",
 		},
 	],
 	prefetch: [
@@ -137,7 +137,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: -400,
 			duration: 400,
-			color: "#34d399",
+			color: "var(--color-emerald-400)",
 		},
 		{
 			id: "final",
@@ -145,7 +145,7 @@ const REQUEST_CONFIGS: Record<Optimization, Omit<Request, "status">[]> = {
 			depth: 0,
 			startTime: 0,
 			duration: 200,
-			color: "#22d3ee",
+			color: "var(--color-cyan-400)",
 		},
 	],
 };
@@ -287,7 +287,7 @@ export function WaterfallOptimizerDemo() {
 				<div className="grid grid-cols-3 gap-3">
 					<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-4">
 						<div className="text-xs text-zinc-500 mb-1">Waterfall Depth</div>
-						<div className="text-3xl font-bold text-white">
+						<div className="text-3xl font-bold text-zinc-50">
 							{optimization.depth}
 						</div>
 					</div>
@@ -307,7 +307,7 @@ export function WaterfallOptimizerDemo() {
 					</div>
 					<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-4">
 						<div className="text-xs text-zinc-500 mb-1">Requests</div>
-						<div className="text-3xl font-bold text-white">
+						<div className="text-3xl font-bold text-zinc-50">
 							{requests.length}
 						</div>
 					</div>
@@ -347,7 +347,7 @@ export function WaterfallOptimizerDemo() {
 						{/* Current time indicator */}
 						{running && (
 							<motion.div
-								className="absolute top-0 bottom-0 w-0.5 bg-violet-400 z-10"
+								className="absolute top-0 bottom-0 w-0.5 bg-violet-400 z-10 text-on-accent"
 								style={{
 									left:
 										selected === "prefetch"
@@ -355,7 +355,7 @@ export function WaterfallOptimizerDemo() {
 											: `${(currentTime / timeScale) * 100}%`,
 								}}
 							>
-								<div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-violet-400 rounded-full" />
+								<div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-violet-400 rounded-full text-on-accent" />
 							</motion.div>
 						)}
 
@@ -382,7 +382,7 @@ export function WaterfallOptimizerDemo() {
 											>
 												<div className="relative w-full h-8 rounded overflow-hidden bg-zinc-700/50 border border-zinc-600">
 													<div className="absolute inset-0 flex items-center px-2 z-10">
-														<span className="text-xs font-mono text-white truncate">
+														<span className="text-xs font-mono text-zinc-50 truncate">
 															{req.label}
 														</span>
 													</div>
@@ -407,7 +407,7 @@ export function WaterfallOptimizerDemo() {
 
 													{req.status === "loading" && (
 														<motion.div
-															className="absolute inset-y-0 right-0 w-1 bg-white"
+															className="absolute inset-y-0 right-0 w-1 bg-cyan-400 text-on-accent"
 															animate={{ opacity: [1, 0.3, 1] }}
 															transition={{
 																duration: 0.6,
@@ -430,7 +430,7 @@ export function WaterfallOptimizerDemo() {
 						className={`mt-4 w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 							running
 								? "bg-zinc-700 text-zinc-300"
-								: "bg-violet-600 hover:bg-violet-500 text-white"
+								: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 						}`}
 					>
 						{running
@@ -443,7 +443,7 @@ export function WaterfallOptimizerDemo() {
 
 				{/* Key insights */}
 				<div className="bg-zinc-800/30 border border-zinc-700 rounded-lg p-5">
-					<h4 className="text-sm font-semibold text-white mb-3">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 						Optimization Strategy
 					</h4>
 					<div className="space-y-2 text-sm text-zinc-400">

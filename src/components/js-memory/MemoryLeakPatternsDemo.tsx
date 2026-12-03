@@ -208,7 +208,7 @@ function MemoryGraph({ mode }: { mode: LeakMode }) {
 								backgroundColor:
 									mode === "leaking"
 										? `hsl(${Math.max(0, 120 - value * 1.5)}, 80%, 55%)`
-										: "#22c55e",
+										: "var(--color-green-500)",
 								opacity: i < samples.length ? 1 : 0.15,
 							}}
 							animate={{ height: `${barHeight}px` }}
@@ -314,8 +314,8 @@ export function MemoryLeakPatternsDemo() {
 					<div
 						className={`p-4 rounded-lg border text-sm leading-relaxed ${
 							mode === "leaking"
-								? "bg-red-500/5 border-red-500/20 text-red-300/80"
-								: "bg-emerald-500/5 border-emerald-500/20 text-emerald-300/80"
+								? "bg-red-500/5 border-red-500/20 text-red-300"
+								: "bg-emerald-500/5 border-emerald-500/20 text-emerald-300"
 						}`}
 					>
 						<div className="font-semibold mb-1">

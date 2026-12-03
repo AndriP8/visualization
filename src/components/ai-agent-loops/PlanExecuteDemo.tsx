@@ -567,17 +567,17 @@ export function PlanExecuteDemo() {
 							</div>
 							<div className="h-3 w-full bg-zinc-900 rounded-full overflow-hidden flex">
 								<div
-									className="bg-violet-500 h-full"
+									className="bg-violet-500 h-full text-on-accent"
 									style={{ width: "24%" }}
 									title="Planner: 160ms"
 								/>
 								<div
-									className="bg-emerald-500 h-full relative"
+									className="bg-emerald-500 h-full relative text-on-accent"
 									style={{ width: "48%" }}
 									title="Parallel Branches: 320ms (concurrent)"
 								/>
 								<div
-									className="bg-cyan-500 h-full"
+									className="bg-cyan-500 h-full text-on-accent"
 									style={{ width: "28%" }}
 									title="Synthesizer: 180ms"
 								/>
@@ -596,16 +596,25 @@ export function PlanExecuteDemo() {
 							</div>
 							<div className="h-3 w-full bg-zinc-900 rounded-full overflow-hidden flex opacity-75">
 								<div
-									className="bg-violet-500 h-full"
+									className="bg-violet-500 h-full text-on-accent"
 									style={{ width: "15%" }}
 								/>
-								<div className="bg-amber-500 h-full" style={{ width: "29%" }} />
 								<div
-									className="bg-violet-500 h-full"
+									className="bg-amber-500 h-full text-on-accent"
+									style={{ width: "29%" }}
+								/>
+								<div
+									className="bg-violet-500 h-full text-on-accent"
 									style={{ width: "15%" }}
 								/>
-								<div className="bg-amber-500 h-full" style={{ width: "25%" }} />
-								<div className="bg-cyan-500 h-full" style={{ width: "16%" }} />
+								<div
+									className="bg-amber-500 h-full text-on-accent"
+									style={{ width: "25%" }}
+								/>
+								<div
+									className="bg-cyan-500 h-full text-on-accent"
+									style={{ width: "16%" }}
+								/>
 							</div>
 						</div>
 					</div>
@@ -613,19 +622,19 @@ export function PlanExecuteDemo() {
 					{/* Latency Color Legend */}
 					<div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-zinc-900 text-[11px] text-zinc-400">
 						<span className="flex items-center gap-1.5">
-							<span className="h-2.5 w-2.5 rounded-sm bg-violet-500" />
+							<span className="h-2.5 w-2.5 rounded-sm bg-violet-500 text-on-accent" />
 							LLM Planning / Turn (160ms)
 						</span>
 						<span className="flex items-center gap-1.5">
-							<span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+							<span className="h-2.5 w-2.5 rounded-sm bg-emerald-500 text-on-accent" />
 							Parallel Tool Execution (Concurrent max: 320ms)
 						</span>
 						<span className="flex items-center gap-1.5">
-							<span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+							<span className="h-2.5 w-2.5 rounded-sm bg-amber-500 text-on-accent" />
 							Serial Tool Execution (Sequential IO: 320ms / 280ms)
 						</span>
 						<span className="flex items-center gap-1.5">
-							<span className="h-2.5 w-2.5 rounded-sm bg-cyan-500" />
+							<span className="h-2.5 w-2.5 rounded-sm bg-cyan-500 text-on-accent" />
 							Final Synthesis LLM (180ms)
 						</span>
 					</div>

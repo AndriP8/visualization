@@ -125,7 +125,7 @@ export function AbortCleanupDemo() {
 							className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors disabled:opacity-50 ${
 								withAbort === opt.value
 									? "bg-violet-500/20 text-violet-300"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							{opt.label}
@@ -217,7 +217,7 @@ export function AbortCleanupDemo() {
 						type="button"
 						onClick={start}
 						disabled={serverState === "generating"}
-						className="px-4 py-2 rounded-lg bg-violet-700 hover:bg-violet-600 disabled:opacity-40 text-white text-sm font-medium transition-colors"
+						className="px-4 py-2 rounded-lg bg-violet-700 hover:bg-violet-600 disabled:opacity-40 text-on-accent text-sm font-medium transition-colors"
 					>
 						{serverState === "generating" ? "Streaming…" : "Start stream"}
 					</button>
@@ -225,7 +225,7 @@ export function AbortCleanupDemo() {
 						type="button"
 						onClick={clientStop}
 						disabled={serverState !== "generating"}
-						className="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 disabled:opacity-30 text-white text-sm font-medium transition-colors"
+						className="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 disabled:opacity-30 text-on-accent text-sm font-medium transition-colors"
 					>
 						{withAbort ? "Abort fetch" : "Hide UI"}
 					</button>

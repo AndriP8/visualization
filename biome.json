@@ -7,7 +7,13 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!src/routeTree.gen.ts"]
+		"includes": [
+			"**",
+			"!src/routeTree.gen.ts",
+			"!test-results",
+			"!playwright-report",
+			"!e2e/baselines"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -22,6 +28,11 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "double"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	},
 	"assist": {

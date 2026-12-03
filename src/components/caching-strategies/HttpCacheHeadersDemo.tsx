@@ -240,8 +240,12 @@ function NetworkDiagram({
 						<motion.div
 							key={nodeId}
 							animate={{
-								borderColor: isActive ? "#a78bfa" : "#3f3f46",
-								backgroundColor: isActive ? "#a78bfa15" : "#27272a99",
+								borderColor: isActive
+									? "var(--color-violet-400)"
+									: "var(--color-zinc-700)",
+								backgroundColor: isActive
+									? "color-mix(in oklab, var(--color-violet-400) 8%, transparent)"
+									: "color-mix(in oklab, var(--color-zinc-800) 60%, transparent)",
 							}}
 							transition={{ duration: 0.3 }}
 							className="flex flex-col items-center gap-1.5 p-3 rounded-xl border"
@@ -405,7 +409,7 @@ export function HttpCacheHeadersDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								running
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-violet-600 hover:bg-violet-500 text-white"
+									: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 							}`}
 						>
 							{match({ running, hasPlayed: activeStep >= 0 })

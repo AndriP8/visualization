@@ -70,10 +70,10 @@ const AFTER_TREE: FiberNodeData = {
 };
 
 const STATUS_LEGEND = [
-	{ status: "unchanged", color: "#3f3f46", label: "Unchanged" },
-	{ status: "updated", color: "#ca8a04", label: "Updated" },
-	{ status: "added", color: "#16a34a", label: "Added" },
-	{ status: "removed", color: "#dc2626", label: "Removed" },
+	{ status: "unchanged", color: "var(--color-zinc-700)", label: "Unchanged" },
+	{ status: "updated", color: "var(--color-yellow-600)", label: "Updated" },
+	{ status: "added", color: "var(--color-green-600)", label: "Added" },
+	{ status: "removed", color: "var(--color-red-600)", label: "Removed" },
 ];
 
 export function TreeDiffDemo() {

@@ -28,7 +28,7 @@ const EDGES = [
 function Edge({ from, to }: { from: Pos; to: Pos }) {
 	return (
 		<motion.div
-			className="absolute h-px bg-zinc-600"
+			className="absolute h-px bg-zinc-600 text-on-accent"
 			style={{ transformOrigin: "0 0" }}
 			animate={{
 				left: from.x,

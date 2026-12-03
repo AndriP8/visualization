@@ -104,7 +104,7 @@ export function HighDimensionalityDemo() {
 							className={`px-3 py-1.5 text-xs rounded-md border transition-colors ${
 								dimension === value
 									? "bg-violet-950/40 border-violet-600/60 text-violet-200"
-									: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+									: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							{value}
@@ -127,7 +127,7 @@ export function HighDimensionalityDemo() {
 						{stats.histogram.map((bin) => (
 							<div
 								key={bin.id}
-								className="flex-1 rounded-t-sm bg-violet-500/70"
+								className="flex-1 rounded-t-sm bg-violet-500/70 text-on-accent"
 								style={{
 									height: `${maxBin === 0 ? 0 : (bin.count / maxBin) * 100}%`,
 									minHeight: bin.count > 0 ? 2 : 0,

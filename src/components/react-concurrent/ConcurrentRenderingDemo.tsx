@@ -85,7 +85,7 @@ export function ConcurrentRenderingDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "synchronous"
 									? "bg-red-500/20 text-red-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							Synchronous
@@ -96,7 +96,7 @@ export function ConcurrentRenderingDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "transition"
 									? "bg-emerald-500/20 text-emerald-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							Transition
@@ -128,7 +128,7 @@ export function ConcurrentRenderingDemo() {
 							}`}
 						>
 							{isPending && mode === "transition" && pendingTarget === key && (
-								<span className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+								<span className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full animate-pulse text-on-accent" />
 							)}
 							{label}
 							<span className="ml-2 text-xs text-zinc-500">({count})</span>
@@ -153,10 +153,10 @@ export function ConcurrentRenderingDemo() {
 									<div className="bg-violet-500/30 border border-violet-500/50 flex items-center justify-center text-[10px] text-violet-300 w-[10%]">
 										click
 									</div>
-									<div className="bg-red-500/40 border border-red-500/50 flex items-center justify-center text-[10px] text-red-300 w-[80%]">
+									<div className="bg-red-500/20 border border-red-500/50 flex items-center justify-center text-[10px] text-red-300 w-[80%]">
 										Render 10k items (~200ms) — UI frozen ⛔
 									</div>
-									<div className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-400 w-[10%]">
+									<div className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-50 w-[10%]">
 										done
 									</div>
 								</div>
@@ -176,13 +176,13 @@ export function ConcurrentRenderingDemo() {
 									<div className="bg-violet-500/30 border border-violet-500/50 flex items-center justify-center text-[10px] text-violet-300 w-[10%]">
 										click
 									</div>
-									<div className="bg-emerald-500/30 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[25%]">
+									<div className="bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[25%]">
 										isPending = true ✓
 									</div>
 									<div className="bg-zinc-700/30 border border-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-500 w-[55%]">
 										responsive — new clicks land here
 									</div>
-									<div className="bg-emerald-500/30 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[10%]">
+									<div className="bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[10%]">
 										done
 									</div>
 								</div>

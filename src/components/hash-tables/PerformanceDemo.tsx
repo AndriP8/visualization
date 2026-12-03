@@ -35,11 +35,11 @@ function BarChart() {
 		<div className="space-y-2">
 			<div className="flex gap-4 text-xs mb-3">
 				<div className="flex items-center gap-1.5">
-					<div className="w-3 h-3 rounded bg-purple-400/70" />
+					<div className="w-3 h-3 rounded bg-purple-400/70 text-on-accent" />
 					<span className="text-zinc-400">Chaining avg probes</span>
 				</div>
 				<div className="flex items-center gap-1.5">
-					<div className="w-3 h-3 rounded bg-red-400/70" />
+					<div className="w-3 h-3 rounded bg-red-400/70 text-on-accent" />
 					<span className="text-zinc-400">
 						Open addressing (linear) avg probes
 					</span>
@@ -59,7 +59,7 @@ function BarChart() {
 									initial={{ height: 0 }}
 									animate={{ height: `${chainH}%` }}
 									transition={{ duration: 0.6, delay: pt.loadFactor * 0.3 }}
-									className="flex-1 rounded-t bg-purple-400/60 min-h-[2px]"
+									className="flex-1 rounded-t bg-purple-400/60 min-h-[2px] text-on-accent"
 									title={`Chaining: ${pt.chainingAvg.toFixed(2)}`}
 								/>
 								<motion.div
@@ -69,7 +69,7 @@ function BarChart() {
 										duration: 0.6,
 										delay: pt.loadFactor * 0.3 + 0.1,
 									}}
-									className="flex-1 rounded-t bg-red-400/60 min-h-[2px]"
+									className="flex-1 rounded-t bg-red-400/60 min-h-[2px] text-on-accent"
 									title={`Open: ${pt.openLinearAvg.toFixed(2)}`}
 								/>
 							</div>

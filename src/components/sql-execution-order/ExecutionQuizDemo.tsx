@@ -100,14 +100,14 @@ export function ExecutionQuizDemo() {
 									<div className="text-emerald-300 font-bold mb-2 uppercase text-[10px] tracking-wider shrink-0">
 										Answer
 									</div>
-									<h4 className="font-semibold text-white text-[15px] leading-tight mb-2 shrink-0">
+									<h4 className="font-semibold text-zinc-50 text-[15px] leading-tight mb-2 shrink-0">
 										{q.answer}
 									</h4>
 									<p className="text-zinc-300 text-[13px] leading-relaxed overflow-y-auto pr-2 custom-scrollbar min-h-0">
 										{q.explanation}
 									</p>
 									{q.codeSnippet && (
-										<div className="mt-3 bg-black/40 border border-white/10 rounded text-[11px] overflow-hidden shrink-0">
+										<div className="mt-3 bg-zinc-950 border border-zinc-700 rounded text-[11px] overflow-hidden shrink-0">
 											<pre className="p-2.5 overflow-x-auto text-emerald-300 font-mono leading-relaxed">
 												{q.codeSnippet}
 											</pre>

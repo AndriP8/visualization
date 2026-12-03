@@ -25,7 +25,7 @@ const Button = ({
 		className={clsx(
 			"px-3 py-1.5 rounded-md text-sm font-medium transition-colors z-10",
 			disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-zinc-700",
-			active ? "bg-emerald-600 text-white" : "bg-zinc-800 text-zinc-300",
+			active ? "bg-emerald-600 text-on-accent" : "bg-zinc-800 text-zinc-300",
 			className,
 		)}
 	>
@@ -56,7 +56,7 @@ const Card = ({ title, description, children, tooltip }: CardProps) => (
 			)}
 		</div>
 		<p className="text-sm text-zinc-400 mb-4 flex-1">{description}</p>
-		<div className="mt-auto bg-black/40 rounded border border-zinc-800/50 p-4 min-h-40 flex flex-col justify-center relative overflow-hidden">
+		<div className="mt-auto bg-zinc-950 rounded border border-zinc-800/50 p-4 min-h-40 flex flex-col justify-center relative overflow-hidden">
 			{children}
 		</div>
 	</div>
@@ -98,8 +98,14 @@ function AtomicityDemo() {
 					<div className="text-xs text-zinc-500 mb-1">Alice</div>
 					<motion.div
 						key={`alice-${alice}`}
-						initial={{ scale: 1.2, color: "#fff" }}
-						animate={{ scale: 1, color: alice === 100 ? "#a1a1aa" : "#f87171" }}
+						initial={{ scale: 1.2, color: "var(--color-zinc-50)" }}
+						animate={{
+							scale: 1,
+							color:
+								alice === 100
+									? "var(--color-zinc-400)"
+									: "var(--color-red-400)",
+						}}
 						className="text-2xl font-mono"
 					>
 						${alice}
@@ -110,8 +116,12 @@ function AtomicityDemo() {
 					<div className="text-xs text-zinc-500 mb-1">Bob</div>
 					<motion.div
 						key={`bob-${bob}`}
-						initial={{ scale: 1.2, color: "#fff" }}
-						animate={{ scale: 1, color: bob === 50 ? "#4ade80" : "#a1a1aa" }}
+						initial={{ scale: 1.2, color: "var(--color-zinc-50)" }}
+						animate={{
+							scale: 1,
+							color:
+								bob === 50 ? "var(--color-green-400)" : "var(--color-zinc-400)",
+						}}
 						className="text-2xl font-mono"
 					>
 						${bob}
@@ -180,8 +190,13 @@ function ConsistencyDemo() {
 				<span className="text-xs text-zinc-400">Balance</span>
 				<motion.span
 					key={status}
-					initial={{ color: "#fff" }}
-					animate={{ color: status === "rejected" ? "#f87171" : "#a1a1aa" }}
+					initial={{ color: "var(--color-zinc-50)" }}
+					animate={{
+						color:
+							status === "rejected"
+								? "var(--color-red-400)"
+								: "var(--color-zinc-400)",
+					}}
 					className="font-mono text-xl"
 				>
 					$100
@@ -264,7 +279,7 @@ function IsolationDemo() {
 					<span className="text-xs font-bold text-violet-400 w-6">T1</span>
 					<div className="h-2 flex-1 bg-zinc-900 rounded overflow-hidden">
 						<motion.div
-							className="h-full bg-violet-500"
+							className="h-full bg-violet-500 text-on-accent"
 							initial={{ width: "0%" }}
 							animate={{
 								width:
@@ -282,7 +297,7 @@ function IsolationDemo() {
 					<span className="text-xs font-bold text-cyan-400 w-6">T2</span>
 					<div className="h-2 flex-1 bg-zinc-900 rounded overflow-hidden">
 						<motion.div
-							className="h-full bg-cyan-500"
+							className="h-full bg-cyan-500 text-on-accent"
 							initial={{ width: "0%" }}
 							animate={{ width: ticks >= 3 ? "100%" : "0%" }}
 							transition={{ duration: 0.3 }}
@@ -301,7 +316,7 @@ function IsolationDemo() {
 								initial={{ opacity: 0, scale: 0.8 }}
 								animate={{ opacity: 1, scale: 1 }}
 								exit={{ opacity: 0 }}
-								className="bg-black/80 px-2 py-1 rounded text-[10px] text-yellow-400 border border-yellow-500/30 font-mono shadow-lg"
+								className="bg-zinc-950 px-2 py-1 rounded text-[10px] text-yellow-400 border border-yellow-500/30 font-mono shadow-lg"
 							>
 								Concurrent Read/Write!
 							</motion.div>

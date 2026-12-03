@@ -22,13 +22,13 @@ const CONNECTION_OPTIONS: Array<{
 ];
 
 const SEGMENT_COLORS: Record<WaterfallSegment["id"], string> = {
-	dns: "bg-teal-500",
-	tcp: "bg-cyan-500",
-	tls: "bg-blue-500",
-	redirects: "bg-rose-500",
-	request: "bg-amber-500",
-	server: "bg-orange-500",
-	"first-byte": "bg-emerald-500",
+	dns: "bg-teal-500 text-on-accent",
+	tcp: "bg-cyan-500 text-on-accent",
+	tls: "bg-blue-500 text-on-accent",
+	redirects: "bg-rose-500 text-on-accent",
+	request: "bg-amber-500 text-on-accent",
+	server: "bg-orange-500 text-on-accent",
+	"first-byte": "bg-emerald-500 text-on-accent",
 };
 
 const SHORT_LABELS: Record<WaterfallSegment["id"], string> = {

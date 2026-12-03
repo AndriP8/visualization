@@ -108,21 +108,21 @@ export function RoundRobinDemo() {
 					<button
 						type="button"
 						onClick={sendRequest}
-						className="px-4 py-2 bg-violet-600 hover:bg-violet-700 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-violet-600 hover:bg-violet-700 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send Request
 					</button>
 					<button
 						type="button"
 						onClick={sendBatchRequests}
-						className="px-4 py-2 bg-violet-600/80 hover:bg-violet-700/80 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-violet-600/80 hover:bg-violet-700/80 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send 10 Requests
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors text-zinc-50"
 					>
 						Reset
 					</button>
@@ -150,14 +150,16 @@ export function RoundRobinDemo() {
 										}}
 									>
 										<div className="flex items-center justify-between mb-3">
-											<h4 className="font-semibold text-white">
+											<h4 className="font-semibold text-zinc-50">
 												{server.name}
 											</h4>
 											<button
 												type="button"
 												onClick={() => toggleHealth(server.id)}
 												className={`w-3 h-3 rounded-full transition-colors ${
-													server.healthy ? "bg-emerald-400" : "bg-red-400"
+													server.healthy
+														? "bg-emerald-400 text-on-accent"
+														: "bg-red-400 text-on-accent"
 												}`}
 												title={
 													server.healthy
@@ -170,7 +172,7 @@ export function RoundRobinDemo() {
 										<div className="space-y-2 text-sm text-zinc-400">
 											<div className="flex justify-between">
 												<span>Requests:</span>
-												<span className="text-white font-mono">
+												<span className="text-zinc-50 font-mono">
 													{server.requestCount}
 												</span>
 											</div>
@@ -200,7 +202,7 @@ export function RoundRobinDemo() {
 										{activeRequests.map((req) => (
 											<motion.div
 												key={req.id}
-												className="absolute -top-8 left-1/2 -translate-x-1/2 w-8 h-8 bg-violet-500 rounded-full shadow-lg shadow-violet-500/50"
+												className="absolute -top-8 left-1/2 -translate-x-1/2 w-8 h-8 bg-violet-500 rounded-full shadow-lg shadow-violet-500/50 text-on-accent"
 												initial={{ y: -60, opacity: 0, scale: 0 }}
 												animate={{ y: 0, opacity: 1, scale: 1 }}
 												exit={{ opacity: 0, scale: 0.5 }}
@@ -219,7 +221,7 @@ export function RoundRobinDemo() {
 							<span className="font-medium text-violet-400">
 								Current Index:
 							</span>
-							<span className="font-mono text-white">{currentIndex}</span>
+							<span className="font-mono text-zinc-50">{currentIndex}</span>
 							<span className="mx-2">→</span>
 							<span>
 								{servers[currentIndex]?.healthy

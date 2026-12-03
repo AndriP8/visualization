@@ -152,7 +152,7 @@ export function RetryDlqDemo() {
 												</span>
 											</div>
 											{isPoison && (
-												<div className="mt-1 text-[11px] text-rose-300/80">
+												<div className="mt-1 text-[11px] text-rose-300">
 													{message.attempts === 0
 														? "Ready for its first attempt."
 														: wait === 0

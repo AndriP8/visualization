@@ -192,7 +192,11 @@ export function TraversalDemo() {
 									x2={to.x}
 									y2={to.y}
 									stroke={
-										closesLoop ? "#fb7185" : active ? "#a855f7" : "#52525b"
+										closesLoop
+											? "var(--color-rose-400)"
+											: active
+												? "var(--color-purple-500)"
+												: "var(--color-zinc-600)"
 									}
 									strokeWidth={closesLoop ? 4 : 3}
 									className="transition-[stroke] duration-300"
@@ -207,8 +211,16 @@ export function TraversalDemo() {
 										cx={x}
 										cy={y}
 										r="23"
-										fill={isVisited ? "#7e22ce" : "#27272a"}
-										stroke={isVisited ? "#d8b4fe" : "#71717a"}
+										fill={
+											isVisited
+												? "var(--color-purple-700)"
+												: "var(--color-zinc-800)"
+										}
+										stroke={
+											isVisited
+												? "var(--color-purple-300)"
+												: "var(--color-zinc-500)"
+										}
 										strokeWidth="2"
 										className="transition-[fill,stroke] duration-300"
 									/>
@@ -216,7 +228,7 @@ export function TraversalDemo() {
 										x={x}
 										y={y + 5}
 										textAnchor="middle"
-										fill="#f4f4f5"
+										fill="var(--color-zinc-100)"
 										fontSize="14"
 										fontFamily="monospace"
 									>

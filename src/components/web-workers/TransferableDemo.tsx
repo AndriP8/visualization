@@ -111,7 +111,7 @@ export function TransferableDemo() {
 						{/* Main Thread */}
 						<div className="bg-zinc-900 border border-violet-500 rounded-lg p-6">
 							<div className="flex items-center gap-3 mb-6">
-								<div className="w-3 h-3 rounded-full bg-violet-500 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-violet-500 animate-pulse text-on-accent" />
 								<h3 className="text-lg font-semibold text-violet-300">
 									Main Thread
 								</h3>
@@ -128,7 +128,7 @@ export function TransferableDemo() {
 									>
 										<div className="w-32 h-32 bg-linear-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-500/50">
 											<div className="text-center">
-												<div className="text-2xl font-bold text-white">
+												<div className="text-2xl font-bold text-zinc-50">
 													{bufferSize}MB
 												</div>
 												<div className="text-xs text-violet-200">
@@ -136,7 +136,7 @@ export function TransferableDemo() {
 												</div>
 											</div>
 										</div>
-										<div className="absolute -top-2 -right-2 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center">
+										<div className="absolute -top-2 -right-2 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center text-on-accent">
 											<span className="text-xs">✓</span>
 										</div>
 									</motion.div>
@@ -174,7 +174,7 @@ export function TransferableDemo() {
 						{/* Worker Thread */}
 						<div className="bg-zinc-900 border border-emerald-500 rounded-lg p-6">
 							<div className="flex items-center gap-3 mb-6">
-								<div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse text-on-accent" />
 								<h3 className="text-lg font-semibold text-emerald-300">
 									Worker Thread
 								</h3>
@@ -190,7 +190,7 @@ export function TransferableDemo() {
 									>
 										<div className="w-32 h-32 bg-linear-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/50">
 											<div className="text-center">
-												<div className="text-2xl font-bold text-white">
+												<div className="text-2xl font-bold text-zinc-50">
 													{bufferSize}MB
 												</div>
 												<div className="text-xs text-emerald-200">
@@ -301,7 +301,7 @@ export function TransferableDemo() {
 						type="button"
 						onClick={handleTransfer}
 						disabled={isTransferring}
-						className="w-full px-4 py-3 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded-lg text-sm font-semibold transition-colors"
+						className="w-full px-4 py-3 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded-lg text-sm font-semibold transition-colors text-on-accent"
 					>
 						{isTransferring ? "Transferring..." : "Transfer to Worker"}
 					</button>

@@ -182,7 +182,7 @@ export function PlannerOptimizerDemo() {
 			<div className="space-y-6">
 				<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col md:flex-row gap-6 items-center justify-between">
 					<div>
-						<h4 className="text-white font-semibold flex items-center gap-2">
+						<h4 className="text-zinc-50 font-semibold flex items-center gap-2">
 							<span>📊</span> Index on{" "}
 							<code className="font-mono text-cyan-400 bg-cyan-500/10 px-1 rounded">
 								orders.user_id
@@ -196,7 +196,7 @@ export function PlannerOptimizerDemo() {
 
 					<div className="flex items-center gap-3 bg-zinc-950 p-2 rounded-lg border border-zinc-800">
 						<span
-							className={`text-sm ${!hasIndexes ? "text-white font-medium" : "text-zinc-500"}`}
+							className={`text-sm ${!hasIndexes ? "text-zinc-50 font-medium" : "text-zinc-500"}`}
 						>
 							No Index
 						</span>
@@ -204,7 +204,9 @@ export function PlannerOptimizerDemo() {
 							type="button"
 							onClick={handleToggleIndexes}
 							className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-zinc-900 ${
-								hasIndexes ? "bg-emerald-500" : "bg-zinc-600"
+								hasIndexes
+									? "bg-emerald-500 text-on-accent"
+									: "bg-zinc-600 text-on-accent"
 							}`}
 						>
 							<span
@@ -248,7 +250,7 @@ export function PlannerOptimizerDemo() {
 								<div className="flex justify-between items-start mb-6">
 									<div className="flex-1 mr-4">
 										<h5
-											className={`font-semibold ${isOptimal ? "text-emerald-400" : "text-white"}`}
+											className={`font-semibold ${isOptimal ? "text-emerald-400" : "text-zinc-50"}`}
 										>
 											{plan.name}
 										</h5>
@@ -269,7 +271,7 @@ export function PlannerOptimizerDemo() {
 										<motion.div
 											initial={{ scale: 0, rotate: -180 }}
 											animate={{ scale: 1, rotate: 0 }}
-											className="bg-emerald-500 text-white text-[10px] uppercase font-bold px-2 py-1 rounded-full flex items-center gap-1 shadow-lg"
+											className="bg-emerald-500 text-on-accent text-[10px] uppercase font-bold px-2 py-1 rounded-full flex items-center gap-1 shadow-lg"
 										>
 											<span>Winner</span>
 											<span>🏆</span>
@@ -292,7 +294,7 @@ export function PlannerOptimizerDemo() {
 												Index eliminates full table scan
 											</div>
 											<div className="font-mono">O(n × m) → O(n × log m)</div>
-											<div className="text-emerald-400/70">
+											<div className="text-emerald-400">
 												Each user lookup = 1 B-Tree traversal instead of
 												scanning all orders
 											</div>

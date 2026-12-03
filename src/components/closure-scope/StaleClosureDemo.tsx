@@ -47,7 +47,7 @@ interface PanelProps {
 
 function StaleClosurePanel({ variant }: PanelProps) {
 	const isBuggy = variant === "buggy";
-	const color = isBuggy ? "#ef4444" : "#22c55e";
+	const color = isBuggy ? "var(--color-red-500)" : "var(--color-green-500)";
 	const label = isBuggy ? "❌ Buggy" : "✅ Fixed";
 
 	// The "real" count that the button increments
@@ -186,9 +186,11 @@ function StaleClosurePanel({ variant }: PanelProps) {
 							exit={{ opacity: 0, y: -4, scale: 0.95 }}
 							className="absolute top-2 right-2 px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-lg"
 							style={{
-								background: "#22c55e22",
-								borderColor: "#22c55e66",
-								color: "#22c55e",
+								background:
+									"color-mix(in oklab, var(--color-green-500) 13%, transparent)",
+								borderColor:
+									"color-mix(in oklab, var(--color-green-500) 40%, transparent)",
+								color: "var(--color-green-500)",
 							}}
 						>
 							⚡ Effect re-ran → new closure created
@@ -250,7 +252,7 @@ function StaleClosurePanel({ variant }: PanelProps) {
 							initial={{ scale: 1.2 }}
 							animate={{ scale: 1 }}
 							className="text-xl font-bold font-mono"
-							style={{ color: stale ? "#ef4444" : color }}
+							style={{ color: stale ? "var(--color-red-500)" : color }}
 						>
 							{tick === 0 ? "-" : intervalCount}
 							{stale && " ⚠️"}
@@ -282,8 +284,10 @@ function StaleClosurePanel({ variant }: PanelProps) {
 						animate={{ opacity: 1, y: 0 }}
 						className="text-xs rounded-lg p-3 border"
 						style={{
-							background: "#22c55e0a",
-							borderColor: "#22c55e22",
+							background:
+								"color-mix(in oklab, var(--color-green-500) 4%, transparent)",
+							borderColor:
+								"color-mix(in oklab, var(--color-green-500) 13%, transparent)",
 						}}
 					>
 						<div className="flex items-center justify-between">

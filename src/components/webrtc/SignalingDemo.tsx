@@ -139,14 +139,14 @@ export function SignalingDemo() {
 							type="button"
 							onClick={nextStep}
 							disabled={step === "done"}
-							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-on-accent"
 						>
 							Step →
 						</button>
 						<button
 							type="button"
 							onClick={reset}
-							className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded text-sm font-medium transition-colors"
+							className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded text-sm font-medium transition-colors text-zinc-50"
 						>
 							Reset
 						</button>
@@ -157,7 +157,7 @@ export function SignalingDemo() {
 					<div className="grid grid-cols-2 gap-12">
 						<div className="bg-zinc-900 border border-sky-500/40 rounded-lg p-5">
 							<div className="flex items-center gap-3 mb-3">
-								<div className="w-3 h-3 rounded-full bg-sky-400 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-sky-400 animate-pulse text-on-accent" />
 								<h4 className="text-base font-semibold text-sky-300">Peer A</h4>
 								<span className="ml-auto text-[10px] uppercase tracking-wide text-zinc-500">
 									signalingState
@@ -173,7 +173,7 @@ export function SignalingDemo() {
 
 						<div className="bg-zinc-900 border border-teal-500/40 rounded-lg p-5">
 							<div className="flex items-center gap-3 mb-3">
-								<div className="w-3 h-3 rounded-full bg-teal-400 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-teal-400 animate-pulse text-on-accent" />
 								<h4 className="text-base font-semibold text-teal-300">
 									Peer B
 								</h4>
@@ -194,7 +194,7 @@ export function SignalingDemo() {
 						<span className="text-[10px] text-zinc-500 whitespace-nowrap mb-1">
 							signaling channel
 						</span>
-						<span className="text-[10px] text-amber-400/80 whitespace-nowrap">
+						<span className="text-[10px] text-amber-400 whitespace-nowrap">
 							(your problem, not WebRTC's)
 						</span>
 					</div>
@@ -269,7 +269,7 @@ export function SignalingDemo() {
 					</div>
 				</div>
 
-				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100/90">
+				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100">
 					<strong className="text-amber-300">Key insight:</strong> the signaling
 					channel is not part of WebRTC. The spec defines what to exchange (SDP,
 					ICE), not how. You build it with WebSocket, HTTP long-polling, or even

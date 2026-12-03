@@ -63,7 +63,7 @@ export function ExplainAnalyzeDemo() {
 			<div className="space-y-6">
 				<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col md:flex-row gap-6 items-center justify-between">
 					<div>
-						<h4 className="text-white font-semibold flex items-center gap-2">
+						<h4 className="text-zinc-50 font-semibold flex items-center gap-2">
 							<span>🕵️‍♂️</span> EXPLAIN ANALYZE Output
 						</h4>
 						<p className="text-sm text-zinc-400 mt-1 max-w-xl">
@@ -123,11 +123,11 @@ export function ExplainAnalyzeDemo() {
 												</>
 											)}
 											<span className="text-zinc-500">{"  (cost="}</span>
-											<span className="text-emerald-400/70">{n.cost}</span>
+											<span className="text-emerald-400">{n.cost}</span>
 											<span className="text-zinc-500">{" rows="}</span>
 											<span className="text-emerald-400">{n.estRows}</span>
 											<span className="text-zinc-500">{") (actual time="}</span>
-											<span className="text-emerald-400/70">{n.time}</span>
+											<span className="text-emerald-400">{n.time}</span>
 											<span className="text-zinc-500">{" rows="}</span>
 											<span
 												className={
@@ -156,7 +156,7 @@ export function ExplainAnalyzeDemo() {
 					{/* Node Inspector */}
 					<div className="bg-zinc-900 border border-zinc-800 p-6 rounded-xl flex flex-col gap-4">
 						<div>
-							<h4 className="text-white font-semibold">Node Inspector</h4>
+							<h4 className="text-zinc-50 font-semibold">Node Inspector</h4>
 							<p className="text-xs text-zinc-400 mt-0.5">
 								Hover a node to inspect its planner estimates vs. actual
 								execution.
@@ -165,12 +165,14 @@ export function ExplainAnalyzeDemo() {
 
 						<div className="bg-zinc-950 border border-zinc-700 rounded-xl p-5 shadow-2xl relative overflow-hidden">
 							<div
-								className={`absolute top-0 left-0 w-full h-1 ${isBadEstimate ? "bg-orange-500" : "bg-emerald-500"}`}
+								className={`absolute top-0 left-0 w-full h-1 ${isBadEstimate ? "bg-orange-500 text-on-accent" : "bg-emerald-500 text-on-accent"}`}
 							/>
 
 							<div className="flex justify-between items-start mb-4 border-b border-zinc-800 pb-4">
 								<div>
-									<h5 className="font-bold text-lg text-white">{node.type}</h5>
+									<h5 className="font-bold text-lg text-zinc-50">
+										{node.type}
+									</h5>
 									{node.relation && (
 										<div className="text-sm font-mono text-cyan-400">
 											{node.relation}
@@ -181,7 +183,7 @@ export function ExplainAnalyzeDemo() {
 									<div className="text-[10px] text-zinc-500 uppercase tracking-wider">
 										Node Cost
 									</div>
-									<div className="text-sm font-mono text-emerald-400/80">
+									<div className="text-sm font-mono text-emerald-400">
 										{node.cost.split("..")[1]}
 									</div>
 								</div>
@@ -199,7 +201,7 @@ export function ExplainAnalyzeDemo() {
 									</div>
 									<div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
 										<div
-											className="h-full bg-emerald-500 transition-all duration-200"
+											className="h-full bg-emerald-500 transition-all duration-200 text-on-accent"
 											style={{
 												width: `${Math.min(100, (node.estRows / Math.max(node.estRows, node.actRows)) * 100)}%`,
 											}}
@@ -226,7 +228,7 @@ export function ExplainAnalyzeDemo() {
 									</div>
 									<div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
 										<div
-											className={`h-full transition-all duration-200 ${isBadEstimate ? "bg-orange-500" : "bg-emerald-500"}`}
+											className={`h-full transition-all duration-200 ${isBadEstimate ? "bg-orange-500 text-on-accent" : "bg-emerald-500 text-on-accent"}`}
 											style={{
 												width: `${Math.min(100, (node.actRows / Math.max(node.estRows, node.actRows)) * 100)}%`,
 											}}
@@ -238,7 +240,7 @@ export function ExplainAnalyzeDemo() {
 									<motion.div
 										initial={{ opacity: 0, y: 10 }}
 										animate={{ opacity: 1, y: 0 }}
-										className="bg-orange-500/10 border border-orange-500/20 rounded p-3 text-xs text-orange-400/90 leading-relaxed"
+										className="bg-orange-500/10 border border-orange-500/20 rounded p-3 text-xs text-orange-400 leading-relaxed"
 									>
 										<strong>Bad Estimate Detected!</strong> The planner expected{" "}
 										{node.estRows} rows but received {node.actRows}. This causes

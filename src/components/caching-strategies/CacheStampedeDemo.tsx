@@ -21,21 +21,21 @@ interface RequestDot {
 }
 
 const COLORS = [
-	"#a78bfa",
-	"#67e8f9",
-	"#fbbf24",
-	"#fb7185",
-	"#4ade80",
-	"#f472b6",
-	"#38bdf8",
-	"#fb923c",
-	"#a3e635",
-	"#e879f9",
-	"#34d399",
-	"#f87171",
-	"#60a5fa",
-	"#facc15",
-	"#c084fc",
+	"var(--color-violet-400)",
+	"var(--color-cyan-300)",
+	"var(--color-amber-400)",
+	"var(--color-rose-400)",
+	"var(--color-green-400)",
+	"var(--color-pink-400)",
+	"var(--color-sky-400)",
+	"var(--color-orange-400)",
+	"var(--color-lime-400)",
+	"var(--color-fuchsia-400)",
+	"var(--color-emerald-400)",
+	"var(--color-red-400)",
+	"var(--color-blue-400)",
+	"var(--color-yellow-400)",
+	"var(--color-purple-400)",
 ];
 
 function generateDots(count: number): RequestDot[] {
@@ -206,17 +206,17 @@ export function CacheStampedeDemo() {
 	const dbLoadColor = match(dbLoad)
 		.when(
 			(load) => load >= 90,
-			() => "bg-rose-500",
+			() => "bg-rose-500 text-on-accent",
 		)
 		.when(
 			(load) => load >= 60,
-			() => "bg-amber-500",
+			() => "bg-amber-500 text-on-accent",
 		)
 		.when(
 			(load) => load >= 30,
-			() => "bg-yellow-500",
+			() => "bg-yellow-500 text-on-accent",
 		)
-		.otherwise(() => "bg-green-500");
+		.otherwise(() => "bg-green-500 text-on-accent");
 
 	return (
 		<DemoSection
@@ -262,7 +262,7 @@ export function CacheStampedeDemo() {
 				</div>
 
 				<div>
-					<h4 className="text-base font-semibold text-white mb-1">
+					<h4 className="text-base font-semibold text-zinc-50 mb-1">
 						{scenario.heading}
 					</h4>
 					<p className="text-sm text-zinc-400">{scenario.description}</p>
@@ -387,9 +387,11 @@ export function CacheStampedeDemo() {
 										<div
 											className="w-3 h-3 rounded-full shadow-lg"
 											style={{
-												backgroundColor: isLocked ? "#4ade80" : dot.color,
+												backgroundColor: isLocked
+													? "var(--color-green-400)"
+													: dot.color,
 												boxShadow: isLocked
-													? `0 0 8px #4ade80`
+													? `0 0 8px var(--color-green-400)`
 													: `0 0 6px ${dot.color}60`,
 											}}
 										/>
@@ -484,7 +486,7 @@ export function CacheStampedeDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								running
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-violet-600 hover:bg-violet-500 text-white"
+									: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 							}`}
 						>
 							{running ? "⏹ Stop" : phase !== "idle" ? "↺ Replay" : "▶ Animate"}

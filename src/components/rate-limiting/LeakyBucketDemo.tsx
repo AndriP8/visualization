@@ -129,7 +129,7 @@ export function LeakyBucketDemo() {
 					<button
 						type="button"
 						onClick={() => send(10)}
-						className="rounded-lg bg-blue-500/70 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+						className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-blue-400"
 					>
 						Send 10 requests
 					</button>

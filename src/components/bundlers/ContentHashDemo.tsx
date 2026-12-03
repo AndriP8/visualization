@@ -45,7 +45,7 @@ export function ContentHashDemo() {
 						<p className="text-xs text-zinc-400">served from cache</p>
 					</div>
 					<div className="rounded-lg border border-zinc-700 bg-zinc-900 p-3">
-						<p className="text-xl font-bold text-white">
+						<p className="text-xl font-bold text-zinc-50">
 							{manifest.totalKb} KB
 						</p>
 						<p className="text-xs text-zinc-400">total JavaScript</p>
@@ -59,7 +59,7 @@ export function ContentHashDemo() {
 					</div>
 					<div className="mt-2 flex h-4 overflow-hidden rounded-full border border-zinc-700 bg-zinc-800">
 						<div
-							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-white transition-all duration-300"
+							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-on-accent transition-all duration-300"
 							style={{ width: `${cachedPercent}%` }}
 						>
 							{cachedPercent > 30 ? "cached" : ""}

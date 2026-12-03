@@ -286,9 +286,9 @@ export function CombinatorsDemo() {
 										className={`h-full rounded-full ${
 											result.settled[i]
 												? promises[i].succeeds
-													? "bg-emerald-500"
-													: "bg-rose-500"
-												: "bg-zinc-600"
+													? "bg-emerald-500 text-on-accent"
+													: "bg-rose-500 text-on-accent"
+												: "bg-zinc-600 text-on-accent"
 										}`}
 										initial={{ width: 0 }}
 										animate={{ width: result.settled[i] ? "100%" : "0%" }}

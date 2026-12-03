@@ -199,9 +199,9 @@ function RankColumn({
 		amber: "text-amber-300 border-amber-500/30",
 	}[accent];
 	const barColor = {
-		violet: "bg-violet-500",
-		cyan: "bg-cyan-500",
-		amber: "bg-amber-500",
+		violet: "bg-violet-500 text-on-accent",
+		cyan: "bg-cyan-500 text-on-accent",
+		amber: "bg-amber-500 text-on-accent",
 	}[accent];
 
 	return (

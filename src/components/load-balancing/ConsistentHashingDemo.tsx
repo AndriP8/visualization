@@ -145,44 +145,44 @@ export function ConsistentHashingDemo() {
 		const colors: Record<string, { bg: string; border: string; text: string }> =
 			{
 				emerald: {
-					bg: "bg-emerald-500",
+					bg: "bg-emerald-500 text-on-accent",
 					border: "border-emerald-500",
 					text: "text-emerald-400",
 				},
 				cyan: {
-					bg: "bg-cyan-500",
+					bg: "bg-cyan-500 text-on-accent",
 					border: "border-cyan-500",
 					text: "text-cyan-400",
 				},
 				violet: {
-					bg: "bg-violet-500",
+					bg: "bg-violet-500 text-on-accent",
 					border: "border-violet-500",
 					text: "text-violet-400",
 				},
 				amber: {
-					bg: "bg-amber-500",
+					bg: "bg-amber-500 text-on-accent",
 					border: "border-amber-500",
 					text: "text-amber-400",
 				},
 				rose: {
-					bg: "bg-rose-500",
+					bg: "bg-rose-500 text-on-accent",
 					border: "border-rose-500",
 					text: "text-rose-400",
 				},
 				indigo: {
-					bg: "bg-indigo-500",
+					bg: "bg-indigo-500 text-on-accent",
 					border: "border-indigo-500",
 					text: "text-indigo-400",
 				},
 				pink: {
-					bg: "bg-pink-500",
+					bg: "bg-pink-500 text-on-accent",
 					border: "border-pink-500",
 					text: "text-pink-400",
 				},
 			};
 		return (
 			colors[color] || {
-				bg: "bg-zinc-500",
+				bg: "bg-zinc-500 text-on-accent",
 				border: "border-zinc-500",
 				text: "text-zinc-400",
 			}
@@ -203,19 +203,19 @@ export function ConsistentHashingDemo() {
 							value={requestKey}
 							onChange={(e) => setRequestKey(e.target.value)}
 							placeholder="Enter request key (e.g., user-123)"
-							className="px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none flex-1 max-w-xs"
+							className="px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-zinc-50 placeholder-zinc-500 focus:border-amber-500 focus:outline-none flex-1 max-w-xs"
 						/>
 						<button
 							type="button"
 							onClick={handleLookup}
-							className="px-4 py-2 bg-amber-600 hover:bg-amber-700 rounded-lg font-medium transition-colors"
+							className="px-4 py-2 bg-amber-600 hover:bg-amber-700 rounded-lg font-medium transition-colors text-on-accent"
 						>
 							Lookup Server
 						</button>
 						<button
 							type="button"
 							onClick={addServer}
-							className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 rounded-lg font-medium transition-colors"
+							className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 rounded-lg font-medium transition-colors text-on-accent"
 						>
 							Add Server
 						</button>
@@ -237,7 +237,7 @@ export function ConsistentHashingDemo() {
 							onChange={(e) => setVirtualNodeCount(Number(e.target.value))}
 							className="w-32 accent-amber-500"
 						/>
-						<span className="text-white font-mono">{virtualNodeCount}</span>
+						<span className="text-zinc-50 font-mono">{virtualNodeCount}</span>
 					</div>
 				</div>
 
@@ -291,8 +291,8 @@ export function ConsistentHashingDemo() {
 									animate={{ scale: 1, opacity: 1 }}
 									exit={{ scale: 0, opacity: 0 }}
 								>
-									<div className="w-5 h-5 bg-white rounded-full shadow-lg shadow-white/50 ring-2 ring-amber-400" />
-									<div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-white font-mono bg-zinc-900 px-2 py-1 rounded border border-amber-400">
+									<div className="w-5 h-5 bg-amber-400 rounded-full shadow-lg shadow-amber-500/50 ring-2 ring-amber-300 text-on-accent" />
+									<div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-zinc-50 font-mono bg-zinc-900 px-2 py-1 rounded border border-amber-400">
 										{requestKey}
 									</div>
 								</motion.div>
@@ -320,7 +320,7 @@ export function ConsistentHashingDemo() {
 									className={`flex items-center gap-2 px-3 py-2 bg-zinc-800 border ${colorClass.border} rounded-lg`}
 								>
 									<div className={`w-3 h-3 rounded-full ${colorClass.bg}`} />
-									<span className="text-sm font-medium text-white">
+									<span className="text-sm font-medium text-zinc-50">
 										{server.name}
 									</span>
 									{servers.length > 2 && (
@@ -341,7 +341,7 @@ export function ConsistentHashingDemo() {
 				{/* Request History with Cache Hits */}
 				{requestHistory.length > 0 && (
 					<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-						<h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+						<h4 className="font-semibold text-zinc-50 mb-4 flex items-center gap-2">
 							<span>📊</span>
 							Request History (Cache Affinity)
 						</h4>

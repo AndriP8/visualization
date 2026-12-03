@@ -240,7 +240,9 @@ export function JoinCostComparisonDemo() {
 									}}
 									transition={{ duration: 0.2 }}
 									className={`h-full rounded-full ${
-										winner ? "bg-emerald-400" : "bg-zinc-600"
+										winner
+											? "bg-emerald-400 text-on-accent"
+											: "bg-zinc-600 text-on-accent"
 									}`}
 								/>
 							</div>

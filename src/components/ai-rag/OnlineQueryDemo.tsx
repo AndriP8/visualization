@@ -181,7 +181,7 @@ export function OnlineQueryDemo() {
 								<motion.div
 									initial={{ opacity: 0 }}
 									animate={{ opacity: 1 }}
-									className="text-cyan-400/70 font-mono mt-2 text-[10px]"
+									className="text-cyan-400 font-mono mt-2 text-[10px]"
 								>
 									[{QUERY_VECTOR.map((v) => v.toFixed(2)).join(", ")}, …]
 								</motion.div>
@@ -304,7 +304,7 @@ Question: ${USER_QUERY}`}
 						type="button"
 						onClick={run}
 						disabled={stage !== "idle" && stage !== "done"}
-						className="px-4 py-2 rounded-lg bg-violet-700 hover:bg-violet-600 disabled:opacity-40 text-white text-sm font-medium transition-colors"
+						className="px-4 py-2 rounded-lg bg-violet-700 hover:bg-violet-600 disabled:opacity-40 text-on-accent text-sm font-medium transition-colors"
 					>
 						{stage === "idle"
 							? "Run query"

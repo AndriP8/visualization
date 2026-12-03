@@ -17,42 +17,42 @@ const RESOURCES: Resource[] = [
 		label: "HTML",
 		size: 1,
 		color: "text-blue-300",
-		bgColor: "bg-blue-500",
+		bgColor: "bg-blue-500 text-on-accent",
 	},
 	{
 		id: "css",
 		label: "CSS",
 		size: 2,
 		color: "text-orange-300",
-		bgColor: "bg-orange-500",
+		bgColor: "bg-orange-500 text-on-accent",
 	},
 	{
 		id: "img1",
 		label: "img1",
 		size: 1,
 		color: "text-emerald-300",
-		bgColor: "bg-emerald-500",
+		bgColor: "bg-emerald-500 text-on-accent",
 	},
 	{
 		id: "img2",
 		label: "img2",
 		size: 1,
 		color: "text-violet-300",
-		bgColor: "bg-violet-500",
+		bgColor: "bg-violet-500 text-on-accent",
 	},
 	{
 		id: "img3",
 		label: "img3",
 		size: 1,
 		color: "text-rose-300",
-		bgColor: "bg-rose-500",
+		bgColor: "bg-rose-500 text-on-accent",
 	},
 	{
 		id: "img4",
 		label: "img4",
 		size: 1,
 		color: "text-amber-300",
-		bgColor: "bg-amber-500",
+		bgColor: "bg-amber-500 text-on-accent",
 	},
 ];
 
@@ -303,7 +303,7 @@ export function HeadOfLineDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								animating
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-teal-600 hover:bg-teal-500 text-white"
+									: "bg-teal-600 hover:bg-teal-500 text-on-accent"
 							}`}
 						>
 							{animating ? "Stop" : progress > 0 ? "Replay" : "Animate"}

@@ -147,7 +147,7 @@ export function BlockingDemo() {
 								<p className="text-xs text-zinc-500">Blocks UI rendering</p>
 							</div>
 							<div className="text-right">
-								<div className="text-2xl font-mono font-bold text-white">
+								<div className="text-2xl font-mono font-bold text-zinc-50">
 									{mainThreadFPS}
 								</div>
 								<div
@@ -180,7 +180,7 @@ export function BlockingDemo() {
 								animate={{ opacity: 1 }}
 							>
 								<motion.div
-									className="h-full bg-violet-500"
+									className="h-full bg-violet-500 text-on-accent"
 									animate={{
 										x: ["-100%", "100%"],
 									}}
@@ -198,7 +198,7 @@ export function BlockingDemo() {
 								type="button"
 								onClick={runMainThread}
 								disabled={mainThreadRunning}
-								className="w-full px-4 py-2 bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:pointer-events-none rounded text-sm font-medium transition-colors"
+								className="w-full px-4 py-2 bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:pointer-events-none rounded text-sm font-medium transition-colors text-on-accent"
 							>
 								{mainThreadRunning ? "Computing..." : "Calculate Fibonacci(40)"}
 							</button>
@@ -227,7 +227,7 @@ export function BlockingDemo() {
 								<p className="text-xs text-zinc-500">UI stays responsive</p>
 							</div>
 							<div className="text-right">
-								<div className="text-2xl font-mono font-bold text-white">
+								<div className="text-2xl font-mono font-bold text-zinc-50">
 									{workerThreadFPS}
 								</div>
 								<div
@@ -263,7 +263,7 @@ export function BlockingDemo() {
 								animate={{ opacity: 1 }}
 							>
 								<motion.div
-									className="h-full bg-emerald-500"
+									className="h-full bg-emerald-500 text-on-accent"
 									animate={{
 										x: ["-100%", "100%"],
 									}}
@@ -281,7 +281,7 @@ export function BlockingDemo() {
 								type="button"
 								onClick={runWorkerThread}
 								disabled={workerThreadRunning}
-								className="w-full px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:pointer-events-none rounded text-sm font-medium transition-colors"
+								className="w-full px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:pointer-events-none rounded text-sm font-medium transition-colors text-on-accent"
 							>
 								{workerThreadRunning
 									? "Computing..."

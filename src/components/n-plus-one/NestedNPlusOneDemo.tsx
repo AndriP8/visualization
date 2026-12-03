@@ -166,7 +166,7 @@ export function NestedNPlusOneDemo() {
 							<p className="text-[11px] uppercase tracking-wider text-zinc-500">
 								Total
 							</p>
-							<p className="mt-1 text-3xl font-bold text-white">
+							<p className="mt-1 text-3xl font-bold text-zinc-50">
 								{total} {total === 1 ? "query" : "queries"}
 							</p>
 							<p className="mt-1 text-[11px] text-zinc-500">

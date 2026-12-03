@@ -98,7 +98,7 @@ export function StackLayoutDemo() {
 												? isTop
 													? "border-amber-500/40 bg-amber-500/15 text-amber-200"
 													: "border-purple-500/30 bg-purple-500/10 text-purple-200"
-												: "border-zinc-800 text-zinc-700"
+												: "border-zinc-800 text-zinc-500"
 										}`}
 									>
 										{value ?? "·"}

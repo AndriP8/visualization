@@ -160,7 +160,7 @@ export function FetchingTradeoffsDemo() {
 									</div>
 									<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 										<div className="text-xs text-zinc-500 mb-1">Efficiency</div>
-										<div className="text-xl font-bold text-white">
+										<div className="text-xl font-bold text-zinc-50">
 											{efficiency}%
 										</div>
 									</div>
@@ -366,14 +366,14 @@ const post = await fetch('/api/posts/123');
 
 				{/* Key insights */}
 				<div className="bg-zinc-800/30 border border-zinc-700 rounded-lg p-5">
-					<h4 className="text-sm font-semibold text-white mb-3">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 						Key Insights
 					</h4>
 					<div className="space-y-2 text-sm text-zinc-400">
 						<div className="flex gap-2">
 							<span className="text-amber-300">•</span>
 							<span>
-								<strong className="text-white">REST over-fetches</strong> -
+								<strong className="text-zinc-50">REST over-fetches</strong> -
 								wastes bandwidth but future-proof (new UI needs might already be
 								satisfied)
 							</span>
@@ -381,14 +381,14 @@ const post = await fetch('/api/posts/123');
 						<div className="flex gap-2">
 							<span className="text-cyan-300">•</span>
 							<span>
-								<strong className="text-white">GraphQL optimal</strong> - zero
+								<strong className="text-zinc-50">GraphQL optimal</strong> - zero
 								waste but requires query updates for new fields
 							</span>
 						</div>
 						<div className="flex gap-2">
 							<span className="text-violet-300">•</span>
 							<span>
-								<strong className="text-white">Trade-off</strong> - REST:
+								<strong className="text-zinc-50">Trade-off</strong> - REST:
 								bandwidth vs flexibility. GraphQL: efficiency vs maintenance.
 							</span>
 						</div>

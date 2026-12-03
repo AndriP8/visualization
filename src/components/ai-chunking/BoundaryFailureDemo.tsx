@@ -27,7 +27,7 @@ function highlightPhrase(text: string, phrase: string): React.ReactNode {
 					<span className="bg-rose-500/30 text-rose-200 px-0.5 rounded">
 						{partial}
 					</span>
-					<span className="text-rose-500/70 italic">…cut here</span>
+					<span className="text-rose-500 italic">…cut here</span>
 					{text.slice(idx + partial.length)}
 				</>
 			);

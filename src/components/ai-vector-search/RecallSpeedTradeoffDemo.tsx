@@ -113,7 +113,7 @@ export function RecallSpeedTradeoffDemo() {
 								y1={chartH - 20 - 0.95 * (chartH - 40)}
 								x2={chartW - 20}
 								y2={chartH - 20 - 0.95 * (chartH - 40)}
-								stroke="#10b981"
+								stroke="var(--color-emerald-500)"
 								strokeOpacity={0.3}
 								strokeDasharray="4 3"
 							/>
@@ -122,14 +122,14 @@ export function RecallSpeedTradeoffDemo() {
 								y={chartH - 20 - 0.95 * (chartH - 40) - 4}
 								textAnchor="end"
 								fontSize={9}
-								fill="#10b981"
+								fill="var(--color-emerald-500)"
 							>
 								95% target
 							</text>
 							<path
 								d={recallPath()}
 								fill="none"
-								stroke="#22d3ee"
+								stroke="var(--color-cyan-400)"
 								strokeWidth={2}
 							/>
 							{curve.map((c, i) => (
@@ -138,7 +138,11 @@ export function RecallSpeedTradeoffDemo() {
 									cx={xPos(i)}
 									cy={chartH - 20 - (c.recall / 100) * (chartH - 40)}
 									r={i === efIdx ? 5 : 2.5}
-									fill={i === efIdx ? "#67e8f9" : "#22d3ee"}
+									fill={
+										i === efIdx
+											? "var(--color-cyan-300)"
+											: "var(--color-cyan-400)"
+									}
 								/>
 							))}
 							<line
@@ -146,14 +150,24 @@ export function RecallSpeedTradeoffDemo() {
 								y1={10}
 								x2={xPos(efIdx)}
 								y2={chartH - 20}
-								stroke="#f59e0b"
+								stroke="var(--color-amber-500)"
 								strokeOpacity={0.5}
 								strokeWidth={1}
 							/>
-							<text x={20} y={chartH - 6} fontSize={9} fill="#71717a">
+							<text
+								x={20}
+								y={chartH - 6}
+								fontSize={9}
+								fill="var(--color-zinc-500)"
+							>
 								ef=1
 							</text>
-							<text x={chartW - 28} y={chartH - 6} fontSize={9} fill="#71717a">
+							<text
+								x={chartW - 28}
+								y={chartH - 6}
+								fontSize={9}
+								fill="var(--color-zinc-500)"
+							>
 								ef=128
 							</text>
 						</svg>
@@ -177,7 +191,7 @@ export function RecallSpeedTradeoffDemo() {
 								y1={chartH - 20 - (N / maxCost) * (chartH - 40)}
 								x2={chartW - 20}
 								y2={chartH - 20 - (N / maxCost) * (chartH - 40)}
-								stroke="#f43f5e"
+								stroke="var(--color-rose-500)"
 								strokeOpacity={0.3}
 								strokeDasharray="4 3"
 							/>
@@ -186,14 +200,14 @@ export function RecallSpeedTradeoffDemo() {
 								y={chartH - 20 - (N / maxCost) * (chartH - 40) - 4}
 								textAnchor="end"
 								fontSize={9}
-								fill="#f43f5e"
+								fill="var(--color-rose-500)"
 							>
 								brute force (n={N})
 							</text>
 							<path
 								d={costPath()}
 								fill="none"
-								stroke="#a78bfa"
+								stroke="var(--color-violet-400)"
 								strokeWidth={2}
 							/>
 							{curve.map((c, i) => (
@@ -202,7 +216,11 @@ export function RecallSpeedTradeoffDemo() {
 									cx={xPos(i)}
 									cy={chartH - 20 - (c.cost / maxCost) * (chartH - 40)}
 									r={i === efIdx ? 5 : 2.5}
-									fill={i === efIdx ? "#c4b5fd" : "#a78bfa"}
+									fill={
+										i === efIdx
+											? "var(--color-violet-300)"
+											: "var(--color-violet-400)"
+									}
 								/>
 							))}
 							<line
@@ -210,7 +228,7 @@ export function RecallSpeedTradeoffDemo() {
 								y1={10}
 								x2={xPos(efIdx)}
 								y2={chartH - 20}
-								stroke="#f59e0b"
+								stroke="var(--color-amber-500)"
 								strokeOpacity={0.5}
 								strokeWidth={1}
 							/>

@@ -241,7 +241,7 @@ export function IceNatDemo() {
 						type="button"
 						onClick={start}
 						disabled={running}
-						className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors"
+						className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 rounded text-sm font-medium transition-colors text-on-accent"
 					>
 						{running ? "Gathering…" : "Start ICE"}
 					</button>
@@ -265,11 +265,11 @@ export function IceNatDemo() {
 							<div className="mx-auto w-12 h-12 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300">
 								STUN
 							</div>
-							<p className="mt-1 text-amber-300/70">"What's my public IP?"</p>
+							<p className="mt-1 text-amber-300">"What's my public IP?"</p>
 							<div className="mx-auto mt-3 w-12 h-12 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-300">
 								TURN
 							</div>
-							<p className="mt-1 text-rose-300/70">Relay (fallback)</p>
+							<p className="mt-1 text-rose-300">Relay (fallback)</p>
 						</div>
 						<div className="text-center">
 							<div className="mx-auto w-12 h-12 rounded bg-zinc-800 border border-zinc-700 flex items-center justify-center">
@@ -378,7 +378,7 @@ export function IceNatDemo() {
 							);
 						})}
 					</div>
-					<p className="text-[11px] text-amber-300/80 pt-1">
+					<p className="text-[11px] text-amber-300 pt-1">
 						Note: in this loopback demo both peers run in your browser, so all
 						real candidates are <code>host</code>. In production you'd see{" "}
 						<code>srflx</code> (your public IP from STUN) and, when symmetric

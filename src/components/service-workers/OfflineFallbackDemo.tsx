@@ -51,7 +51,7 @@ export function OfflineFallbackDemo() {
 						onClick={navigate}
 						className="rounded-lg border border-zinc-700 bg-zinc-900 p-4 text-left hover:border-orange-500/40"
 					>
-						<span className="block font-mono text-sm text-white">
+						<span className="block font-mono text-sm text-zinc-50">
 							GET /account
 						</span>
 						<span className="mt-1 block text-xs text-zinc-500">
@@ -63,7 +63,7 @@ export function OfflineFallbackDemo() {
 						onClick={requestImage}
 						className="rounded-lg border border-zinc-700 bg-zinc-900 p-4 text-left hover:border-orange-500/40"
 					>
-						<span className="block font-mono text-sm text-white">
+						<span className="block font-mono text-sm text-zinc-50">
 							GET /avatar.png
 						</span>
 						<span className="mt-1 block text-xs text-zinc-500">

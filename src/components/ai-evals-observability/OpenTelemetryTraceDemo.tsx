@@ -417,10 +417,10 @@ export function OpenTelemetryTraceDemo() {
 										<span
 											className={`inline-block w-1.5 h-1.5 rounded-full ${
 												span.status === "error"
-													? "bg-rose-400"
+													? "bg-rose-400 text-on-accent"
 													: span.status === "cached"
-														? "bg-emerald-400"
-														: "bg-blue-400"
+														? "bg-emerald-400 text-on-accent"
+														: "bg-blue-400 text-on-accent"
 											}`}
 										/>
 										<span className="font-mono text-xs">{span.name}</span>
@@ -433,7 +433,9 @@ export function OpenTelemetryTraceDemo() {
 											transition={{ duration: 0.35 }}
 											style={{ left: `${leftPercent}%` }}
 											className={`absolute top-0.5 bottom-0.5 rounded border flex items-center px-2 text-[10px] whitespace-nowrap overflow-hidden transition-all ${barColors} ${
-												isSelected ? "ring-1 ring-white/30 font-semibold" : ""
+												isSelected
+													? "ring-1 ring-zinc-500/50 font-semibold"
+													: ""
 											}`}
 										>
 											<span>{span.durationMs}ms</span>

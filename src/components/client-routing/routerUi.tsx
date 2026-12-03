@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 type Tone = "indigo" | "sky" | "rose" | "emerald" | "zinc";
 
 const BUTTON_TONES: Record<Tone, string> = {
-	indigo: "bg-indigo-600 text-white hover:bg-indigo-500",
-	sky: "bg-sky-600 text-white hover:bg-sky-500",
-	rose: "bg-rose-600 text-white hover:bg-rose-500",
-	emerald: "bg-emerald-600 text-white hover:bg-emerald-500",
-	zinc: "bg-zinc-700 text-white hover:bg-zinc-600",
+	indigo: "bg-indigo-600 text-on-accent hover:bg-indigo-500",
+	sky: "bg-sky-600 text-on-accent hover:bg-sky-500",
+	rose: "bg-rose-600 text-on-accent hover:bg-rose-500",
+	emerald: "bg-emerald-600 text-on-accent hover:bg-emerald-500",
+	zinc: "bg-zinc-700 text-zinc-50 hover:bg-zinc-600",
 };
 
 interface DemoButtonProps
@@ -85,7 +85,7 @@ export function Stat({ label, value, detail }: StatProps) {
 	return (
 		<div className="rounded-lg border border-zinc-800 bg-zinc-950/50 p-3">
 			<p className="text-xs text-zinc-500">{label}</p>
-			<p className="mt-1 break-words font-mono text-lg font-semibold text-white">
+			<p className="mt-1 break-words font-mono text-lg font-semibold text-zinc-50">
 				{value}
 			</p>
 			{detail && <p className="mt-1 text-xs text-zinc-500">{detail}</p>}

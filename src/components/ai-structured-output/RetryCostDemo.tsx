@@ -248,7 +248,7 @@ export function RetryCostDemo() {
 							<button
 								type="button"
 								onClick={() => setSeed((s) => s + 1)}
-								className="text-[10px] px-2 py-0.5 rounded border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+								className="text-[10px] px-2 py-0.5 rounded border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-zinc-50 hover:border-zinc-500 transition-colors"
 							>
 								Re-roll seed
 							</button>
@@ -333,7 +333,7 @@ export function RetryCostDemo() {
 								style={{
 									width: `${(results.naive.attemptCounts[0] / totalRequests) * 100}%`,
 								}}
-								className="bg-emerald-500/80 h-full"
+								className="bg-emerald-500/80 h-full text-on-accent"
 								title={`1st Try: ${results.naive.attemptCounts[0]} (${((results.naive.attemptCounts[0] / totalRequests) * 100).toFixed(1)}%)`}
 							/>
 						)}
@@ -342,7 +342,7 @@ export function RetryCostDemo() {
 								style={{
 									width: `${(results.naive.attemptCounts[1] / totalRequests) * 100}%`,
 								}}
-								className="bg-amber-400/80 h-full"
+								className="bg-amber-400/80 h-full text-on-accent"
 								title={`Retry #1: ${results.naive.attemptCounts[1]} (${((results.naive.attemptCounts[1] / totalRequests) * 100).toFixed(1)}%)`}
 							/>
 						)}
@@ -351,7 +351,7 @@ export function RetryCostDemo() {
 								style={{
 									width: `${(results.naive.attemptCounts[2] / totalRequests) * 100}%`,
 								}}
-								className="bg-orange-500/80 h-full"
+								className="bg-orange-500/80 h-full text-on-accent"
 								title={`Retry #2: ${results.naive.attemptCounts[2]} (${((results.naive.attemptCounts[2] / totalRequests) * 100).toFixed(1)}%)`}
 							/>
 						)}
@@ -360,7 +360,7 @@ export function RetryCostDemo() {
 								style={{
 									width: `${(results.naive.attemptCounts[3] / totalRequests) * 100}%`,
 								}}
-								className="bg-rose-500/80 h-full"
+								className="bg-rose-500/80 h-full text-on-accent"
 								title={`Retry #3: ${results.naive.attemptCounts[3]} (${((results.naive.attemptCounts[3] / totalRequests) * 100).toFixed(1)}%)`}
 							/>
 						)}
@@ -369,7 +369,7 @@ export function RetryCostDemo() {
 								style={{
 									width: `${(results.naive.attemptCounts[4] / totalRequests) * 100}%`,
 								}}
-								className="bg-red-700 h-full"
+								className="bg-red-700 h-full text-on-accent"
 								title={`Unrecoverable: ${results.naive.attemptCounts[4]} (${((results.naive.attemptCounts[4] / totalRequests) * 100).toFixed(1)}%)`}
 							/>
 						)}
@@ -377,24 +377,24 @@ export function RetryCostDemo() {
 
 					<div className="flex flex-wrap gap-4 text-[11px] text-zinc-400">
 						<span className="inline-flex items-center gap-1.5">
-							<span className="w-2.5 h-2.5 rounded-sm bg-emerald-500/80" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-emerald-500/80 text-on-accent" />
 							1st Try ({results.naive.attemptCounts[0].toLocaleString()})
 						</span>
 						<span className="inline-flex items-center gap-1.5">
-							<span className="w-2.5 h-2.5 rounded-sm bg-amber-400/80" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-amber-400/80 text-on-accent" />
 							Retry #1 ({results.naive.attemptCounts[1].toLocaleString()})
 						</span>
 						<span className="inline-flex items-center gap-1.5">
-							<span className="w-2.5 h-2.5 rounded-sm bg-orange-500/80" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-orange-500/80 text-on-accent" />
 							Retry #2 ({results.naive.attemptCounts[2].toLocaleString()})
 						</span>
 						<span className="inline-flex items-center gap-1.5">
-							<span className="w-2.5 h-2.5 rounded-sm bg-rose-500/80" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-rose-500/80 text-on-accent" />
 							Retry #3 ({results.naive.attemptCounts[3].toLocaleString()})
 						</span>
 						{results.naive.unrecoverable > 0 && (
 							<span className="inline-flex items-center gap-1.5 text-rose-300 font-semibold">
-								<span className="w-2.5 h-2.5 rounded-sm bg-red-700" />
+								<span className="w-2.5 h-2.5 rounded-sm bg-red-700 text-on-accent" />
 								Failed completely (
 								{results.naive.unrecoverable.toLocaleString()})
 							</span>
@@ -521,7 +521,7 @@ function MetricBars({
 					</div>
 					<div className="h-2 bg-zinc-900 rounded overflow-hidden">
 						<motion.div
-							className="h-full bg-rose-500/70"
+							className="h-full bg-rose-500/70 text-on-accent"
 							initial={false}
 							animate={{ width: `${naivePct}%` }}
 							transition={{ duration: 0.35 }}
@@ -537,7 +537,7 @@ function MetricBars({
 					</div>
 					<div className="h-2 bg-zinc-900 rounded overflow-hidden">
 						<motion.div
-							className="h-full bg-emerald-500/70"
+							className="h-full bg-emerald-500/70 text-on-accent"
 							initial={false}
 							animate={{ width: `${conPct}%` }}
 							transition={{ duration: 0.35 }}

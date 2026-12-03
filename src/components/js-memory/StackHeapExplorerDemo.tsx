@@ -70,7 +70,7 @@ const STEPS: Step[] = [
 			{
 				id: "global",
 				label: "global",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				values: [
 					{ label: "user", value: "ref →", kind: "ref", refTo: "user_obj" },
 				],
@@ -80,7 +80,7 @@ const STEPS: Step[] = [
 			{
 				id: "user_obj",
 				label: "{ name: 'Alice' }",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				x: 0.25,
 				y: 0.25,
 				properties: ["name: 'Alice'"],
@@ -95,7 +95,7 @@ const STEPS: Step[] = [
 			{
 				id: "global",
 				label: "global",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				values: [
 					{ label: "user", value: "ref →", kind: "ref", refTo: "user_obj" },
 				],
@@ -103,7 +103,7 @@ const STEPS: Step[] = [
 			{
 				id: "greet",
 				label: "greet()",
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				values: [
 					{ label: "name", value: "ref →", kind: "ref", refTo: "str_alice" },
 					{ label: "prefix", value: "ref →", kind: "ref", refTo: "str_hello" },
@@ -114,7 +114,7 @@ const STEPS: Step[] = [
 			{
 				id: "user_obj",
 				label: "{ name: 'Alice' }",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				x: 0.25,
 				y: 0.2,
 				properties: ["name: 'Alice'"],
@@ -122,7 +122,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_alice",
 				label: '"Alice"',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.72,
 				y: 0.2,
 				properties: [],
@@ -130,7 +130,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_hello",
 				label: '"Hello, "',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.72,
 				y: 0.6,
 				properties: [],
@@ -145,7 +145,7 @@ const STEPS: Step[] = [
 			{
 				id: "global",
 				label: "global",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				values: [
 					{ label: "user", value: "ref →", kind: "ref", refTo: "user_obj" },
 				],
@@ -153,7 +153,7 @@ const STEPS: Step[] = [
 			{
 				id: "greet",
 				label: "greet()",
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				values: [
 					{ label: "name", value: "ref →", kind: "ref", refTo: "str_alice" },
 					{ label: "prefix", value: "ref →", kind: "ref", refTo: "str_hello" },
@@ -162,7 +162,7 @@ const STEPS: Step[] = [
 			{
 				id: "buildMsg",
 				label: "buildMsg()",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 				values: [
 					{ label: "result", value: "ref →", kind: "ref", refTo: "result_obj" },
 					{ label: "len", value: "13", kind: "primitive" },
@@ -173,7 +173,7 @@ const STEPS: Step[] = [
 			{
 				id: "user_obj",
 				label: "{ name: 'Alice' }",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				x: 0.2,
 				y: 0.15,
 				properties: ["name: 'Alice'"],
@@ -181,7 +181,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_alice",
 				label: '"Alice"',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.65,
 				y: 0.15,
 				properties: [],
@@ -189,7 +189,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_hello",
 				label: '"Hello, "',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.65,
 				y: 0.5,
 				properties: [],
@@ -197,7 +197,7 @@ const STEPS: Step[] = [
 			{
 				id: "result_obj",
 				label: "{ text: … }",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 				x: 0.2,
 				y: 0.65,
 				properties: ["text: 'Hello, Alice'"],
@@ -212,7 +212,7 @@ const STEPS: Step[] = [
 			{
 				id: "global",
 				label: "global",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				values: [
 					{ label: "user", value: "ref →", kind: "ref", refTo: "user_obj" },
 				],
@@ -220,7 +220,7 @@ const STEPS: Step[] = [
 			{
 				id: "greet",
 				label: "greet()",
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				values: [
 					{ label: "name", value: "ref →", kind: "ref", refTo: "str_alice" },
 					{ label: "prefix", value: "ref →", kind: "ref", refTo: "str_hello" },
@@ -232,7 +232,7 @@ const STEPS: Step[] = [
 			{
 				id: "user_obj",
 				label: "{ name: 'Alice' }",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				x: 0.2,
 				y: 0.15,
 				properties: ["name: 'Alice'"],
@@ -240,7 +240,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_alice",
 				label: '"Alice"',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.65,
 				y: 0.15,
 				properties: [],
@@ -248,7 +248,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_hello",
 				label: '"Hello, "',
-				color: "#8b5cf6",
+				color: "var(--color-violet-500)",
 				x: 0.65,
 				y: 0.5,
 				properties: [],
@@ -256,7 +256,7 @@ const STEPS: Step[] = [
 			{
 				id: "result_obj",
 				label: "{ text: … }",
-				color: "#a78bfa",
+				color: "var(--color-violet-400)",
 				x: 0.2,
 				y: 0.65,
 				properties: ["text: 'Hello, Alice'"],
@@ -271,7 +271,7 @@ const STEPS: Step[] = [
 			{
 				id: "global",
 				label: "global",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				values: [
 					{ label: "user", value: "ref →", kind: "ref", refTo: "user_obj" },
 				],
@@ -281,7 +281,7 @@ const STEPS: Step[] = [
 			{
 				id: "user_obj",
 				label: "{ name: 'Alice' }",
-				color: "#6366f1",
+				color: "var(--color-indigo-500)",
 				x: 0.2,
 				y: 0.15,
 				properties: ["name: 'Alice'"],
@@ -289,7 +289,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_alice",
 				label: '"Alice" ☠️',
-				color: "#52525b",
+				color: "var(--color-zinc-600)",
 				x: 0.65,
 				y: 0.15,
 				properties: [],
@@ -297,7 +297,7 @@ const STEPS: Step[] = [
 			{
 				id: "str_hello",
 				label: '"Hello, " ☠️',
-				color: "#52525b",
+				color: "var(--color-zinc-600)",
 				x: 0.65,
 				y: 0.5,
 				properties: [],
@@ -305,7 +305,7 @@ const STEPS: Step[] = [
 			{
 				id: "result_obj",
 				label: "{ text: … } ☠️",
-				color: "#52525b",
+				color: "var(--color-zinc-600)",
 				x: 0.2,
 				y: 0.65,
 				properties: [],
@@ -354,7 +354,7 @@ function HeapPanel({
 					<path
 						d="M 20 0 L 0 0 0 20"
 						fill="none"
-						stroke="#27272a"
+						stroke="var(--color-zinc-800)"
 						strokeWidth="0.5"
 					/>
 				</pattern>
@@ -455,7 +455,7 @@ function HeapPanel({
 				y={H - 6}
 				textAnchor="middle"
 				fontSize={9}
-				fill="#52525b"
+				fill="var(--color-zinc-600)"
 				fontFamily="monospace"
 			>
 				HEAP
@@ -499,7 +499,10 @@ function StackPanel({ stack }: { stack: StackFrame[] }) {
 									<span
 										className="font-semibold"
 										style={{
-											color: v.kind === "ref" ? frame.color : "#d4d4d8",
+											color:
+												v.kind === "ref"
+													? frame.color
+													: "var(--color-zinc-300)",
 										}}
 									>
 										{v.value}
@@ -587,7 +590,7 @@ export function StackHeapExplorerDemo() {
 					<div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
 						Key Insight
 					</div>
-					<div className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20 text-xs text-amber-300/80 leading-relaxed">
+					<div className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20 text-xs text-amber-300 leading-relaxed">
 						⚠️ In V8, <strong>strings are heap-allocated</strong> even though
 						they behave as primitives. The stack holds a{" "}
 						<em>value reference</em> (tagged pointer). Numbers (Smi) and

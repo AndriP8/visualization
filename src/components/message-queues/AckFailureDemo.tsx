@@ -154,7 +154,7 @@ export function AckFailureDemo() {
 							<div className="text-xs uppercase tracking-wider text-zinc-500">
 								Step {safeStep + 1} of {stages.length}
 							</div>
-							<h4 className="mt-1 text-base font-semibold text-white">
+							<h4 className="mt-1 text-base font-semibold text-zinc-50">
 								{current.title}
 							</h4>
 						</div>

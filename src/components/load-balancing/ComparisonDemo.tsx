@@ -286,7 +286,7 @@ export function ComparisonDemo() {
 								disabled={running}
 								className={`px-4 py-2 rounded-lg font-medium transition-colors ${
 									selectedScenario.name === scenario.name
-										? "bg-violet-600 text-white"
+										? "bg-violet-600 text-on-accent"
 										: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 								} disabled:opacity-50 disabled:cursor-not-allowed`}
 							>
@@ -305,7 +305,7 @@ export function ComparisonDemo() {
 						type="button"
 						onClick={runScenario}
 						disabled={running}
-						className="px-6 py-3 bg-violet-600 hover:bg-violet-500 disabled:bg-violet-600/50 disabled:cursor-not-allowed rounded-lg font-medium transition-colors text-white"
+						className="px-6 py-3 bg-violet-600 hover:bg-violet-500 disabled:bg-violet-600/50 disabled:cursor-not-allowed rounded-lg font-medium transition-colors text-on-accent"
 					>
 						{running ? "Running..." : "Run Scenario"}
 					</button>
@@ -337,17 +337,17 @@ export function ComparisonDemo() {
 						> = {
 							"round-robin": {
 								title: "Round-Robin",
-								barBg: "bg-violet-500",
+								barBg: "bg-violet-500 text-on-accent",
 								metricBox: "bg-violet-500/20 border-violet-500/30",
 							},
 							"least-connections": {
 								title: "Least Connections",
-								barBg: "bg-cyan-500",
+								barBg: "bg-cyan-500 text-on-accent",
 								metricBox: "bg-cyan-500/20 border-cyan-500/30",
 							},
 							"consistent-hashing": {
 								title: "Consistent Hashing",
-								barBg: "bg-amber-500",
+								barBg: "bg-amber-500 text-on-accent",
 								metricBox: "bg-amber-500/20 border-amber-500/30",
 							},
 						};
@@ -359,7 +359,7 @@ export function ComparisonDemo() {
 								key={algorithm}
 								className="bg-zinc-900 border border-zinc-800 rounded-xl p-6"
 							>
-								<h3 className="font-semibold text-white mb-4">
+								<h3 className="font-semibold text-zinc-50 mb-4">
 									{config.title}
 								</h3>
 
@@ -369,7 +369,7 @@ export function ComparisonDemo() {
 										<div key={server.id} className="space-y-2">
 											<div className="flex justify-between text-sm">
 												<span className="text-zinc-400">{server.name}</span>
-												<span className="text-white font-mono">
+												<span className="text-zinc-50 font-mono">
 													{server.totalProcessed}
 												</span>
 											</div>
@@ -396,13 +396,13 @@ export function ComparisonDemo() {
 								>
 									<div className="flex justify-between text-sm">
 										<span className="text-zinc-400">Total Requests:</span>
-										<span className="text-white font-mono">
+										<span className="text-zinc-50 font-mono">
 											{state.requestCount}
 										</span>
 									</div>
 									<div className="flex justify-between text-sm">
 										<span className="text-zinc-400">Variance:</span>
-										<span className="text-white font-mono">
+										<span className="text-zinc-50 font-mono">
 											{variance.toFixed(2)}
 										</span>
 									</div>
@@ -423,7 +423,7 @@ export function ComparisonDemo() {
 
 				{/* Trade-off Matrix */}
 				<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-					<h3 className="font-semibold text-white mb-4">
+					<h3 className="font-semibold text-zinc-50 mb-4">
 						Algorithm Trade-offs Matrix
 					</h3>
 					<div className="overflow-x-auto">
@@ -449,28 +449,30 @@ export function ComparisonDemo() {
 							</thead>
 							<tbody>
 								<tr className="border-b border-zinc-800">
-									<td className="py-3 px-4 text-white">Round-Robin</td>
+									<td className="py-3 px-4 text-zinc-50">Round-Robin</td>
 									<td className="text-center py-3 px-4">⭐⭐⭐</td>
 									<td className="text-center py-3 px-4">❌</td>
 									<td className="text-center py-3 px-4">❌</td>
 									<td className="text-center py-3 px-4">⭐⭐</td>
 								</tr>
 								<tr className="border-b border-zinc-800">
-									<td className="py-3 px-4 text-white">Least Connections</td>
+									<td className="py-3 px-4 text-zinc-50">Least Connections</td>
 									<td className="text-center py-3 px-4">⭐⭐</td>
 									<td className="text-center py-3 px-4">⭐⭐⭐</td>
 									<td className="text-center py-3 px-4">❌</td>
 									<td className="text-center py-3 px-4">⭐⭐⭐</td>
 								</tr>
 								<tr className="border-b border-zinc-800">
-									<td className="py-3 px-4 text-white">Weighted Round-Robin</td>
+									<td className="py-3 px-4 text-zinc-50">
+										Weighted Round-Robin
+									</td>
 									<td className="text-center py-3 px-4">⭐⭐</td>
 									<td className="text-center py-3 px-4">⭐⭐</td>
 									<td className="text-center py-3 px-4">❌</td>
 									<td className="text-center py-3 px-4">⭐⭐</td>
 								</tr>
 								<tr>
-									<td className="py-3 px-4 text-white">Consistent Hashing</td>
+									<td className="py-3 px-4 text-zinc-50">Consistent Hashing</td>
 									<td className="text-center py-3 px-4">⭐</td>
 									<td className="text-center py-3 px-4">❌</td>
 									<td className="text-center py-3 px-4">⭐⭐⭐</td>
@@ -483,7 +485,7 @@ export function ComparisonDemo() {
 
 				{/* Decision Tree */}
 				<div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-					<h3 className="font-semibold text-white mb-4 flex items-center gap-2">
+					<h3 className="font-semibold text-zinc-50 mb-4 flex items-center gap-2">
 						<span>🌳</span>
 						Decision Tree: Which Algorithm to Use?
 					</h3>
@@ -491,7 +493,7 @@ export function ComparisonDemo() {
 						<div className="flex items-start gap-3">
 							<div className="text-emerald-400 font-bold min-w-[20px]">→</div>
 							<div>
-								<span className="font-medium text-white">
+								<span className="font-medium text-zinc-50">
 									Need cache affinity (sticky sessions)?
 								</span>
 								<span className="text-zinc-400 ml-2">→ Consistent Hashing</span>
@@ -500,7 +502,7 @@ export function ComparisonDemo() {
 						<div className="flex items-start gap-3">
 							<div className="text-cyan-400 font-bold min-w-[20px]">→</div>
 							<div>
-								<span className="font-medium text-white">
+								<span className="font-medium text-zinc-50">
 									Variable request durations?
 								</span>
 								<span className="text-zinc-400 ml-2">→ Least Connections</span>
@@ -509,7 +511,7 @@ export function ComparisonDemo() {
 						<div className="flex items-start gap-3">
 							<div className="text-rose-400 font-bold min-w-[20px]">→</div>
 							<div>
-								<span className="font-medium text-white">
+								<span className="font-medium text-zinc-50">
 									Heterogeneous server capacities?
 								</span>
 								<span className="text-zinc-400 ml-2">
@@ -520,7 +522,7 @@ export function ComparisonDemo() {
 						<div className="flex items-start gap-3">
 							<div className="text-violet-400 font-bold min-w-[20px]">→</div>
 							<div>
-								<span className="font-medium text-white">
+								<span className="font-medium text-zinc-50">
 									Simple, stateless APIs?
 								</span>
 								<span className="text-zinc-400 ml-2">→ Round-Robin</span>

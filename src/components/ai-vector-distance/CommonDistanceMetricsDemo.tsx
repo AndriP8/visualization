@@ -67,7 +67,7 @@ export function CommonDistanceMetricsDemo() {
 								setVecA(preset.a);
 								setVecB(preset.b);
 							}}
-							className="px-2.5 py-1 text-xs rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-violet-500/50 transition-colors"
+							className="px-2.5 py-1 text-xs rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-zinc-50 hover:border-violet-500/50 transition-colors"
 						>
 							{preset.label}
 						</button>
@@ -133,7 +133,7 @@ export function CommonDistanceMetricsDemo() {
 									y1={origin.y - vecA.y}
 									x2={origin.x + vecB.x}
 									y2={origin.y - vecB.y}
-									stroke="#10b981"
+									stroke="var(--color-emerald-500)"
 									strokeWidth={2}
 									strokeDasharray="4 3"
 								/>
@@ -144,19 +144,19 @@ export function CommonDistanceMetricsDemo() {
 									y1={origin.y}
 									x2={origin.x + vecA.x}
 									y2={origin.y - vecA.y}
-									stroke="#a78bfa"
+									stroke="var(--color-violet-400)"
 									strokeWidth={3.5}
 								/>
 								<circle
 									cx={origin.x + vecA.x}
 									cy={origin.y - vecA.y}
 									r={5}
-									fill="#a78bfa"
+									fill="var(--color-violet-400)"
 								/>
 								<text
 									x={origin.x + vecA.x + 8}
 									y={origin.y - vecA.y}
-									fill="#a78bfa"
+									fill="var(--color-violet-400)"
 									fontSize={12}
 									fontWeight={600}
 								>
@@ -169,19 +169,19 @@ export function CommonDistanceMetricsDemo() {
 									y1={origin.y}
 									x2={origin.x + vecB.x}
 									y2={origin.y - vecB.y}
-									stroke="#22d3ee"
+									stroke="var(--color-cyan-400)"
 									strokeWidth={3.5}
 								/>
 								<circle
 									cx={origin.x + vecB.x}
 									cy={origin.y - vecB.y}
 									r={5}
-									fill="#22d3ee"
+									fill="var(--color-cyan-400)"
 								/>
 								<text
 									x={origin.x + vecB.x + 8}
 									y={origin.y - vecB.y}
-									fill="#22d3ee"
+									fill="var(--color-cyan-400)"
 									fontSize={12}
 									fontWeight={600}
 								>
@@ -192,7 +192,7 @@ export function CommonDistanceMetricsDemo() {
 								<text
 									x={origin.x + 12}
 									y={origin.y - 12}
-									fill="#f59e0b"
+									fill="var(--color-amber-500)"
 									fontSize={11}
 									fontWeight={500}
 								>

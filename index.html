@@ -5,6 +5,26 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Under the Hood</title>
+    <style>
+      html {
+        background: #09090b;
+      }
+      html.light {
+        background: #f4f4f5;
+      }
+    </style>
+    <script>
+      (() => {
+        let light = false;
+        try {
+          const stored = localStorage.getItem("theme");
+          light = stored
+            ? stored === "light"
+            : window.matchMedia("(prefers-color-scheme: light)").matches;
+        } catch {}
+        if (light) document.documentElement.classList.add("light");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

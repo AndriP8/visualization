@@ -162,7 +162,7 @@ export function HydrationTimelineDemo() {
 						<p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
 							Stage {stageIndex + 1} of {TIMELINE_STAGES.length}
 						</p>
-						<h4 className="mt-1 text-lg font-semibold text-white">
+						<h4 className="mt-1 text-lg font-semibold text-zinc-50">
 							{stage.label}
 						</h4>
 						<p className="mt-1 text-sm text-zinc-400">{stage.detail}</p>
@@ -211,7 +211,7 @@ export function HydrationTimelineDemo() {
 										>
 											Click counter
 										</button>
-										<span className="font-mono text-sm text-white">
+										<span className="font-mono text-sm text-zinc-50">
 											Count: {count}
 										</span>
 									</div>

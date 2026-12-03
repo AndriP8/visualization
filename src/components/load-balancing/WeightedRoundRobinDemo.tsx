@@ -137,21 +137,21 @@ export function WeightedRoundRobinDemo() {
 					<button
 						type="button"
 						onClick={sendRequest}
-						className="px-4 py-2 bg-rose-600 hover:bg-rose-700 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-rose-600 hover:bg-rose-700 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send Request
 					</button>
 					<button
 						type="button"
 						onClick={sendBatchRequests}
-						className="px-4 py-2 bg-rose-600/80 hover:bg-rose-700/80 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-rose-600/80 hover:bg-rose-700/80 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send 15 Requests
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors text-zinc-50"
 					>
 						Reset
 					</button>
@@ -175,7 +175,7 @@ export function WeightedRoundRobinDemo() {
 							return (
 								<div key={server.id} className="relative">
 									<motion.div className="border-2 border-zinc-700 rounded-lg p-4 bg-zinc-800">
-										<h4 className="font-semibold text-white mb-3">
+										<h4 className="font-semibold text-zinc-50 mb-3">
 											{server.name}
 										</h4>
 
@@ -191,7 +191,7 @@ export function WeightedRoundRobinDemo() {
 															type="button"
 															onClick={() => updateWeight(server.id, -1)}
 															disabled={server.weight <= 1}
-															className="w-6 h-6 bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed rounded text-sm font-bold"
+															className="w-6 h-6 bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed rounded text-sm font-bold text-zinc-50"
 														>
 															−
 														</button>
@@ -202,7 +202,7 @@ export function WeightedRoundRobinDemo() {
 															type="button"
 															onClick={() => updateWeight(server.id, 1)}
 															disabled={server.weight >= 5}
-															className="w-6 h-6 bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed rounded text-sm font-bold"
+															className="w-6 h-6 bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed rounded text-sm font-bold text-zinc-50"
 														>
 															+
 														</button>
@@ -210,7 +210,7 @@ export function WeightedRoundRobinDemo() {
 												</div>
 												<div className="h-2 bg-zinc-900 rounded-full overflow-hidden">
 													<div
-														className="h-full bg-rose-500"
+														className="h-full bg-rose-500 text-on-accent"
 														style={{ width: `${(server.weight / 5) * 100}%` }}
 													/>
 												</div>
@@ -219,7 +219,7 @@ export function WeightedRoundRobinDemo() {
 											{/* Request Count */}
 											<div className="flex justify-between text-sm text-zinc-400">
 												<span>Requests:</span>
-												<span className="text-white font-mono">
+												<span className="text-zinc-50 font-mono">
 													{server.requestCount}
 												</span>
 											</div>
@@ -232,7 +232,7 @@ export function WeightedRoundRobinDemo() {
 												</div>
 												<div className="h-3 bg-zinc-900 rounded-full overflow-hidden">
 													<motion.div
-														className="h-full bg-rose-400"
+														className="h-full bg-rose-400 text-on-accent"
 														initial={{ width: 0 }}
 														animate={{
 															width: `${(server.requestCount / maxRequests) * 100}%`,
@@ -254,7 +254,7 @@ export function WeightedRoundRobinDemo() {
 										{activeRequests.map((req) => (
 											<motion.div
 												key={req.id}
-												className="absolute -top-8 left-1/2 -translate-x-1/2 w-8 h-8 bg-rose-500 rounded-full shadow-lg shadow-rose-500/50"
+												className="absolute -top-8 left-1/2 -translate-x-1/2 w-8 h-8 bg-rose-500 rounded-full shadow-lg shadow-rose-500/50 text-on-accent"
 												initial={{ y: -60, opacity: 0, scale: 0 }}
 												animate={{ y: 0, opacity: 1, scale: 1 }}
 												exit={{ opacity: 0, scale: 0.5 }}
@@ -282,7 +282,7 @@ export function WeightedRoundRobinDemo() {
 										key={item.key}
 										className={`px-3 py-1 rounded text-sm font-medium transition-all ${
 											isCurrent
-												? "bg-rose-500 text-white ring-2 ring-rose-400"
+												? "bg-rose-500 text-on-accent ring-2 ring-rose-400"
 												: "bg-zinc-800 text-zinc-400"
 										}`}
 										animate={{
@@ -342,7 +342,7 @@ const balancer = new WeightedRoundRobinBalancer(servers);
 
 				{/* Use Case Callout */}
 				<div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
-					<h4 className="font-semibold text-white mb-3 flex items-center gap-2">
+					<h4 className="font-semibold text-zinc-50 mb-3 flex items-center gap-2">
 						<span>🎯</span>
 						When to Use Weighted Round-Robin
 					</h4>

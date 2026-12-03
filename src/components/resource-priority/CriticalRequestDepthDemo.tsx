@@ -117,7 +117,7 @@ export function CriticalRequestDepthDemo() {
 						</div>
 						<div className="text-sm text-zinc-400">
 							Critical Path:{" "}
-							<span className="text-white font-medium">{criticalPath}ms</span>
+							<span className="text-zinc-50 font-medium">{criticalPath}ms</span>
 						</div>
 					</div>
 					<div className="flex gap-2">
@@ -125,7 +125,7 @@ export function CriticalRequestDepthDemo() {
 							<button
 								type="button"
 								onClick={applyFixes}
-								className="px-4 py-2 bg-green-500 text-white rounded-md text-sm font-medium hover:bg-green-600 transition-colors"
+								className="px-4 py-2 bg-green-500 text-on-accent rounded-md text-sm font-medium hover:bg-green-600 transition-colors"
 							>
 								Apply Fixes
 							</button>
@@ -134,7 +134,7 @@ export function CriticalRequestDepthDemo() {
 							<button
 								type="button"
 								onClick={resetTooBad}
-								className="px-4 py-2 bg-zinc-700 text-white rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
+								className="px-4 py-2 bg-zinc-700 text-zinc-50 rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
 							>
 								Reset
 							</button>
@@ -164,7 +164,10 @@ export function CriticalRequestDepthDemo() {
 									refY="3"
 									orient="auto"
 								>
-									<polygon points="0 0, 10 3, 0 6" fill="#8b5cf6" />
+									<polygon
+										points="0 0, 10 3, 0 6"
+										fill="var(--color-violet-500)"
+									/>
 								</marker>
 							</defs>
 							<AnimatePresence mode="wait">
@@ -189,7 +192,7 @@ export function CriticalRequestDepthDemo() {
 											y1={y1}
 											x2={x2}
 											y2={y2}
-											stroke="#8b5cf6"
+											stroke="var(--color-violet-500)"
 											strokeWidth={2}
 											markerEnd="url(#arrowhead)"
 											initial={{ pathLength: 0, opacity: 0 }}
@@ -238,7 +241,7 @@ export function CriticalRequestDepthDemo() {
 										<div
 											className={`h-full rounded border ${colorClasses[item.color as keyof typeof colorClasses]} flex items-center justify-between px-3`}
 										>
-											<span className="text-sm font-medium text-white">
+											<span className="text-sm font-medium text-zinc-50">
 												{item.name}
 											</span>
 											<span
@@ -264,7 +267,7 @@ export function CriticalRequestDepthDemo() {
 							key={maxDepth}
 							initial={{ scale: 1.2 }}
 							animate={{ scale: 1 }}
-							className="text-3xl font-bold text-white"
+							className="text-3xl font-bold text-zinc-50"
 						>
 							{maxDepth}
 						</motion.div>
@@ -277,7 +280,7 @@ export function CriticalRequestDepthDemo() {
 							key={criticalPath}
 							initial={{ scale: 1.2 }}
 							animate={{ scale: 1 }}
-							className="text-3xl font-bold text-white"
+							className="text-3xl font-bold text-zinc-50"
 						>
 							{criticalPath}ms
 						</motion.div>
@@ -286,7 +289,7 @@ export function CriticalRequestDepthDemo() {
 
 				{/* Explanation */}
 				<div className="p-4 bg-zinc-900 rounded border border-zinc-800 space-y-3">
-					<h4 className="text-sm font-medium text-white">
+					<h4 className="text-sm font-medium text-zinc-50">
 						{state === "bad" ? "Problem" : "Solution"}
 					</h4>
 					{state === "bad" ? (

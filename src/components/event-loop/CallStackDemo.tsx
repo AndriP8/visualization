@@ -38,43 +38,45 @@ const STEPS: Step[] = [
 		description: "Program starts. The call stack is empty.",
 	},
 	{
-		stack: [{ id: "global", label: "main()", color: "#6366f1" }],
+		stack: [
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+		],
 		highlightLine: 12,
 		description:
 			"The script begins executing. A global execution context is pushed.",
 	},
 	{
 		stack: [
-			{ id: "global", label: "main()", color: "#6366f1" },
-			{ id: "a", label: "a()", color: "#8b5cf6" },
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+			{ id: "a", label: "a()", color: "var(--color-violet-500)" },
 		],
 		highlightLine: 12,
 		description: "a() is called — its frame is pushed onto the stack.",
 	},
 	{
 		stack: [
-			{ id: "global", label: "main()", color: "#6366f1" },
-			{ id: "a", label: "a()", color: "#8b5cf6" },
-			{ id: "b", label: "b()", color: "#a78bfa" },
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+			{ id: "a", label: "a()", color: "var(--color-violet-500)" },
+			{ id: "b", label: "b()", color: "var(--color-violet-400)" },
 		],
 		highlightLine: 9,
 		description: "Inside a(), b() is called — pushed onto the stack.",
 	},
 	{
 		stack: [
-			{ id: "global", label: "main()", color: "#6366f1" },
-			{ id: "a", label: "a()", color: "#8b5cf6" },
-			{ id: "b", label: "b()", color: "#a78bfa" },
-			{ id: "c", label: "c()", color: "#c4b5fd" },
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+			{ id: "a", label: "a()", color: "var(--color-violet-500)" },
+			{ id: "b", label: "b()", color: "var(--color-violet-400)" },
+			{ id: "c", label: "c()", color: "var(--color-violet-300)" },
 		],
 		highlightLine: 5,
 		description: "Inside b(), c() is called — pushed onto the stack.",
 	},
 	{
 		stack: [
-			{ id: "global", label: "main()", color: "#6366f1" },
-			{ id: "a", label: "a()", color: "#8b5cf6" },
-			{ id: "b", label: "b()", color: "#a78bfa" },
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+			{ id: "a", label: "a()", color: "var(--color-violet-500)" },
+			{ id: "b", label: "b()", color: "var(--color-violet-400)" },
 		],
 		highlightLine: 1,
 		description:
@@ -82,14 +84,16 @@ const STEPS: Step[] = [
 	},
 	{
 		stack: [
-			{ id: "global", label: "main()", color: "#6366f1" },
-			{ id: "a", label: "a()", color: "#8b5cf6" },
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+			{ id: "a", label: "a()", color: "var(--color-violet-500)" },
 		],
 		highlightLine: 5,
 		description: "b() finishes — popped off the stack.",
 	},
 	{
-		stack: [{ id: "global", label: "main()", color: "#6366f1" }],
+		stack: [
+			{ id: "global", label: "main()", color: "var(--color-indigo-500)" },
+		],
 		highlightLine: 9,
 		description: "a() finishes — popped off the stack.",
 	},
@@ -156,14 +160,14 @@ export function CallStackDemo() {
 								y1={SVG_HEIGHT - 10}
 								x2={STACK_WIDTH - 10}
 								y2={SVG_HEIGHT - 10}
-								stroke="#3f3f46"
+								stroke="var(--color-zinc-700)"
 								strokeWidth={2}
 							/>
 							<text
 								x={STACK_WIDTH / 2}
 								y={SVG_HEIGHT}
 								textAnchor="middle"
-								fill="#52525b"
+								fill="var(--color-zinc-600)"
 								fontSize={10}
 								fontFamily="monospace"
 							>
@@ -215,7 +219,7 @@ export function CallStackDemo() {
 									x={STACK_WIDTH / 2}
 									y={SVG_HEIGHT / 2}
 									textAnchor="middle"
-									fill="#52525b"
+									fill="var(--color-zinc-600)"
 									fontSize={12}
 									fontFamily="monospace"
 								>

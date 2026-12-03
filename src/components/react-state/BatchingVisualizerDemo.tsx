@@ -48,22 +48,22 @@ const PANEL_COLORS: Record<
 	{ border: string; flash: string; flashBg: string; flashText: string }
 > = {
 	pre18: {
-		border: "#f97316",
-		flash: "#f97316",
-		flashBg: "#431407",
-		flashText: "#fb923c",
+		border: "var(--color-orange-500)",
+		flash: "var(--color-orange-500)",
+		flashBg: "var(--color-orange-950)",
+		flashText: "var(--color-orange-400)",
 	},
 	react18: {
-		border: "#22c55e",
-		flash: "#22c55e",
-		flashBg: "#052e16",
-		flashText: "#4ade80",
+		border: "var(--color-green-500)",
+		flash: "var(--color-green-500)",
+		flashBg: "var(--color-green-950)",
+		flashText: "var(--color-green-400)",
 	},
 	flushsync: {
-		border: "#a78bfa",
-		flash: "#a78bfa",
-		flashBg: "#1e1b4b",
-		flashText: "#c4b5fd",
+		border: "var(--color-violet-400)",
+		flash: "var(--color-violet-400)",
+		flashBg: "var(--color-indigo-950)",
+		flashText: "var(--color-violet-300)",
 	},
 };
 
@@ -144,7 +144,7 @@ function BatchPanel({
 						{subtitle}
 					</span>
 				</div>
-				<h4 className="text-sm font-bold text-white">{title}</h4>
+				<h4 className="text-sm font-bold text-zinc-50">{title}</h4>
 				<p className="text-xs text-zinc-500 mt-0.5">{description}</p>
 			</div>
 
@@ -152,9 +152,11 @@ function BatchPanel({
 			<motion.div
 				className="rounded-lg border-2 flex items-center justify-center h-16 font-mono text-xs font-semibold transition-all"
 				animate={{
-					borderColor: isFlashing ? colors.flash : "#3f3f46",
-					backgroundColor: isFlashing ? colors.flashBg : "#18181b",
-					color: isFlashing ? colors.flashText : "#71717a",
+					borderColor: isFlashing ? colors.flash : "var(--color-zinc-700)",
+					backgroundColor: isFlashing
+						? colors.flashBg
+						: "var(--color-zinc-900)",
+					color: isFlashing ? colors.flashText : "var(--color-zinc-500)",
 				}}
 				transition={{ duration: 0.15 }}
 			>
@@ -180,7 +182,9 @@ function BatchPanel({
 					initial={{ scale: 1.4 }}
 					animate={{ scale: 1 }}
 					className="font-mono font-bold text-sm"
-					style={{ color: renderCount > 0 ? colors.flash : "#52525b" }}
+					style={{
+						color: renderCount > 0 ? colors.flash : "var(--color-zinc-600)",
+					}}
 				>
 					{renderCount}
 				</motion.span>
@@ -190,7 +194,7 @@ function BatchPanel({
 			<div className="rounded-md bg-zinc-950/60 border border-zinc-800 p-2 min-h-13 text-xs font-mono space-y-0.5">
 				<AnimatePresence>
 					{log.length === 0 ? (
-						<span className="text-zinc-700">—</span>
+						<span className="text-zinc-500">—</span>
 					) : (
 						log.map((entry, i) => (
 							<motion.div
@@ -247,8 +251,8 @@ export function BatchingVisualizerDemo() {
 					mode="pre18"
 					title="Pre-React 18"
 					subtitle="React ≤ 17"
-					tagColor="#fb923c"
-					tagBg="#431407"
+					tagColor="var(--color-orange-400)"
+					tagBg="var(--color-orange-950)"
 					description="3 setState calls inside setTimeout → 3 separate renders. No batching outside React event handlers."
 					flashSequence={PRE18_EVENTS}
 				/>
@@ -256,8 +260,8 @@ export function BatchingVisualizerDemo() {
 					mode="react18"
 					title="React 18 Auto-Batching"
 					subtitle="React 18+"
-					tagColor="#4ade80"
-					tagBg="#052e16"
+					tagColor="var(--color-green-400)"
+					tagBg="var(--color-green-950)"
 					description="Same 3 setState calls inside setTimeout → 1 batched render. Automatic batching works everywhere."
 					flashSequence={REACT18_EVENTS}
 				/>
@@ -265,8 +269,8 @@ export function BatchingVisualizerDemo() {
 					mode="flushsync"
 					title="flushSync Escape Hatch"
 					subtitle="React 18 + flushSync"
-					tagColor="#c4b5fd"
-					tagBg="#1e1b4b"
+					tagColor="var(--color-violet-300)"
+					tagBg="var(--color-indigo-950)"
 					description="setState A is wrapped in flushSync() → immediate render. Then B + C are batched into a second render."
 					flashSequence={FLUSH_EVENTS}
 				/>
@@ -287,7 +291,7 @@ export function BatchingVisualizerDemo() {
 				</p>
 				<p>
 					<span className="text-violet-400 font-semibold">flushSync:</span>{" "}
-					<code className="text-violet-300/80">
+					<code className="text-violet-300">
 						import {"{ flushSync }"} from "react"
 					</code>{" "}
 					— forces React to synchronously apply the queued updates before the

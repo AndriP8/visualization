@@ -117,7 +117,7 @@ const rex = new Dog("Rex");`}
 
 					<div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900 p-4">
 						<div className="flex flex-wrap items-center justify-between gap-2">
-							<p className="text-sm font-semibold text-white">rex</p>
+							<p className="text-sm font-semibold text-zinc-50">rex</p>
 							<span className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
 								{finished ? "returned by new" : "being built"}
 							</span>

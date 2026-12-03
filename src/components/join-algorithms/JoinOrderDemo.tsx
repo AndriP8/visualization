@@ -173,10 +173,10 @@ export function JoinOrderDemo() {
 										transition={{ duration: 0.2 }}
 										className={`h-full rounded-full ${
 											option.id === best.id
-												? "bg-emerald-400"
+												? "bg-emerald-400 text-on-accent"
 												: option.id === "items-first"
-													? "bg-amber-400/70"
-													: "bg-zinc-500"
+													? "bg-amber-400/70 text-on-accent"
+													: "bg-zinc-500 text-on-accent"
 										}`}
 									/>
 								</div>

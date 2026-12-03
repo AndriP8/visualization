@@ -38,7 +38,7 @@ export function SplitBrainDemo() {
 						type="button"
 						onClick={() => setPhase("partitioned")}
 						disabled={phase !== "healthy"}
-						className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+						className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-rose-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
 					>
 						Cut network
 					</button>
@@ -46,7 +46,7 @@ export function SplitBrainDemo() {
 						type="button"
 						onClick={() => setPhase("dual-leader")}
 						disabled={phase !== "partitioned"}
-						className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+						className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-amber-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
 					>
 						Promote follower B
 					</button>
@@ -54,14 +54,14 @@ export function SplitBrainDemo() {
 						type="button"
 						onClick={() => setPhase("fenced")}
 						disabled={phase !== "dual-leader"}
-						className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+						className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
 					>
 						Enable fencing token
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-600"
+						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-50 transition-colors hover:bg-zinc-600"
 					>
 						Reset demo
 					</button>
@@ -76,7 +76,7 @@ export function SplitBrainDemo() {
 						}`}
 					>
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">Replica A</h4>
+							<h4 className="font-semibold text-zinc-50">Replica A</h4>
 							<span
 								className={`rounded-full px-2 py-0.5 text-xs ${
 									phase === "healthy"
@@ -107,7 +107,7 @@ export function SplitBrainDemo() {
 						}`}
 					>
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">Replica B</h4>
+							<h4 className="font-semibold text-zinc-50">Replica B</h4>
 							<span
 								className={`rounded-full px-2 py-0.5 text-xs ${
 									newLeaderActive
@@ -129,7 +129,7 @@ export function SplitBrainDemo() {
 
 					<div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">Replica C</h4>
+							<h4 className="font-semibold text-zinc-50">Replica C</h4>
 							<span className="rounded-full bg-zinc-700/60 px-2 py-0.5 text-xs text-zinc-400">
 								Follower
 							</span>
@@ -184,7 +184,9 @@ export function SplitBrainDemo() {
 						}`}
 					>
 						<div className="flex flex-wrap items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">Client 1 → Leader A</h4>
+							<h4 className="font-semibold text-zinc-50">
+								Client 1 → Leader A
+							</h4>
 							<span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
 								token {OLD_TOKEN}
 							</span>
@@ -209,7 +211,9 @@ export function SplitBrainDemo() {
 						}`}
 					>
 						<div className="flex flex-wrap items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">Client 2 → Leader B</h4>
+							<h4 className="font-semibold text-zinc-50">
+								Client 2 → Leader B
+							</h4>
 							<span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
 								token {NEW_TOKEN}
 							</span>

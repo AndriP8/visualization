@@ -203,7 +203,7 @@ export function PreflightDemo() {
 					{decision.required && (
 						<div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900 p-4">
 							<div className="flex flex-wrap items-baseline justify-between gap-2">
-								<p className="text-sm font-semibold text-white">
+								<p className="text-sm font-semibold text-zinc-50">
 									1. Preflight · OPTIONS
 								</p>
 								<p className="text-xs text-zinc-500">
@@ -232,7 +232,7 @@ export function PreflightDemo() {
 					{!preflightFailed && (
 						<div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900 p-4">
 							<div className="flex flex-wrap items-baseline justify-between gap-2">
-								<p className="text-sm font-semibold text-white">
+								<p className="text-sm font-semibold text-zinc-50">
 									{decision.required ? "2." : "1."} Actual request ·{" "}
 									{options.method}
 								</p>

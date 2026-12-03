@@ -49,7 +49,7 @@ export function DefaultActionDemo() {
 					</div>
 					<p className="mt-3 text-sm text-zinc-400">
 						Parent received clicks:{" "}
-						<strong className="text-white">{parentEvents}</strong>
+						<strong className="text-zinc-50">{parentEvents}</strong>
 					</p>
 					<div className="mt-3 text-xs uppercase tracking-wider text-zinc-500">
 						Child · the link

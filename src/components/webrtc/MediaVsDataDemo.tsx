@@ -191,7 +191,7 @@ export function MediaVsDataDemo() {
 								}}
 								className={`px-3 py-2 rounded text-xs font-medium transition-colors ${
 									mode === m
-										? "bg-cyan-500 text-white"
+										? "bg-cyan-500 text-on-accent"
 										: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 								}`}
 							>
@@ -203,7 +203,7 @@ export function MediaVsDataDemo() {
 						<button
 							type="button"
 							onClick={running ? stop : start}
-							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-medium transition-colors"
+							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-medium transition-colors text-on-accent"
 						>
 							{running ? "Stop" : "Start"}
 						</button>
@@ -314,7 +314,7 @@ export function MediaVsDataDemo() {
 					</table>
 				</div>
 
-				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100/90">
+				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100">
 					<strong className="text-amber-300">Rule of thumb:</strong> if it's
 					audio/video, use a media track — the browser handles encoding, jitter,
 					and adaptive bitrate. Use a data channel for anything else. Sending

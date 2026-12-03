@@ -132,7 +132,7 @@ export function OverlapTradeoffDemo() {
 											: boundaryCtx.shared}
 									</span>
 								) : (
-									<span className="text-rose-400/60 mx-1 select-none">╎</span>
+									<span className="text-rose-400 mx-1 select-none">╎</span>
 								)}
 							</div>
 							<div className="rounded border border-zinc-700/60 bg-zinc-900 px-2.5 py-2">
@@ -144,7 +144,7 @@ export function OverlapTradeoffDemo() {
 											: boundaryCtx.shared}
 									</span>
 								) : (
-									<span className="text-rose-400/60 mx-1 select-none">╎</span>
+									<span className="text-rose-400 mx-1 select-none">╎</span>
 								)}
 								<span className="text-zinc-300">{boundaryCtx.after}…</span>
 							</div>
@@ -263,9 +263,9 @@ function MetricBar({
 	invert?: boolean;
 }) {
 	const colorClass = {
-		violet: "bg-violet-500",
-		rose: "bg-rose-500",
-		amber: "bg-amber-500",
+		violet: "bg-violet-500 text-on-accent",
+		rose: "bg-rose-500 text-on-accent",
+		amber: "bg-amber-500 text-on-accent",
 	}[color];
 	const textColor = {
 		violet: "text-violet-300",

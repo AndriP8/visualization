@@ -86,7 +86,7 @@ export function EventReplayDemo() {
 							<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 								{label}
 							</p>
-							<p className="font-mono text-lg font-semibold text-white">
+							<p className="font-mono text-lg font-semibold text-zinc-50">
 								{value}
 							</p>
 						</div>
@@ -95,7 +95,7 @@ export function EventReplayDemo() {
 
 				<div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<p className="text-sm font-semibold text-white">
+						<p className="text-sm font-semibold text-zinc-50">
 							{state.hydrated ? "Hydrated" : "Visible, not interactive"}
 						</p>
 						<span

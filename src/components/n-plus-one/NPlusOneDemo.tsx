@@ -60,7 +60,7 @@ export function NPlusOneDemo() {
 							<p className="text-[11px] uppercase tracking-wider text-zinc-500">
 								Queries
 							</p>
-							<p className="mt-1 text-2xl font-bold text-white">
+							<p className="mt-1 text-2xl font-bold text-zinc-50">
 								<span>{plan.queryCount} queries</span>
 							</p>
 						</div>
@@ -68,7 +68,7 @@ export function NPlusOneDemo() {
 							<p className="text-[11px] uppercase tracking-wider text-zinc-500">
 								Modeled latency
 							</p>
-							<p className="mt-1 text-2xl font-bold text-white">
+							<p className="mt-1 text-2xl font-bold text-zinc-50">
 								{plan.latencyMs.toFixed(1)} ms
 							</p>
 							<p className="text-[11px] text-zinc-500">

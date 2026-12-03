@@ -60,9 +60,9 @@ interface DemoButtonProps {
 
 const BUTTON_STYLES: Record<NonNullable<DemoButtonProps["tone"]>, string> = {
 	neutral: "bg-zinc-800 text-zinc-200 hover:bg-zinc-700",
-	primary: "bg-emerald-600 text-white hover:bg-emerald-500",
-	danger: "bg-rose-600/80 text-white hover:bg-rose-500",
-	selected: "bg-cyan-600 text-white ring-1 ring-cyan-300/40",
+	primary: "bg-emerald-600 text-on-accent hover:bg-emerald-500",
+	danger: "bg-rose-600/80 text-on-accent hover:bg-rose-500",
+	selected: "bg-cyan-600 text-on-accent ring-1 ring-cyan-300/40",
 };
 
 export function DemoButton({

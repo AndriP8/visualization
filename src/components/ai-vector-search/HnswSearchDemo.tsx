@@ -11,7 +11,12 @@ import {
 	WIDTH,
 } from "./hnsw";
 
-const LAYER_COLORS = ["#22d3ee", "#a78bfa", "#f472b6", "#fbbf24"];
+const LAYER_COLORS = [
+	"var(--color-cyan-400)",
+	"var(--color-violet-400)",
+	"var(--color-pink-400)",
+	"var(--color-amber-400)",
+];
 const K = 5;
 
 export function HnswSearchDemo() {
@@ -110,7 +115,7 @@ export function HnswSearchDemo() {
 									y1={node.point.y}
 									x2={nodes[nid].point.x}
 									y2={nodes[nid].point.y}
-									stroke="#3f3f46"
+									stroke="var(--color-zinc-700)"
 									strokeOpacity={0.4}
 									strokeWidth={0.5}
 								/>
@@ -124,14 +129,14 @@ export function HnswSearchDemo() {
 						const isHit = isResult && isTruth;
 						const isMiss = isTruth && !isResult && stepIdx >= steps.length;
 						const fill = isHit
-							? "#22d3ee"
+							? "var(--color-cyan-400)"
 							: isMiss
-								? "#f43f5e"
+								? "var(--color-rose-500)"
 								: isResult
-									? "#67e8f9"
+									? "var(--color-cyan-300)"
 									: isVisited
-										? "#64748b"
-										: "#27272a";
+										? "var(--color-slate-500)"
+										: "var(--color-zinc-800)";
 						const r = isResult || isMiss ? 6 : isVisited ? 4 : 3;
 						return (
 							<motion.circle
@@ -140,7 +145,13 @@ export function HnswSearchDemo() {
 								cy={node.point.y}
 								r={r}
 								fill={fill}
-								stroke={isHit ? "#a5f3fc" : isMiss ? "#fda4af" : "transparent"}
+								stroke={
+									isHit
+										? "var(--color-cyan-200)"
+										: isMiss
+											? "var(--color-rose-300)"
+											: "transparent"
+								}
 								strokeWidth={isHit || isMiss ? 2 : 0}
 								animate={{ r }}
 								transition={{ duration: 0.2 }}
@@ -159,13 +170,18 @@ export function HnswSearchDemo() {
 						/>
 					)}
 
-					<circle cx={query.x} cy={query.y} r={10} fill="#f59e0b" />
+					<circle
+						cx={query.x}
+						cy={query.y}
+						r={10}
+						fill="var(--color-amber-500)"
+					/>
 					<circle
 						cx={query.x}
 						cy={query.y}
 						r={16}
 						fill="none"
-						stroke="#f59e0b"
+						stroke="var(--color-amber-500)"
 						strokeOpacity={0.4}
 						strokeWidth={2}
 					/>

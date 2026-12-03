@@ -13,10 +13,10 @@ const CODE_LINES = [
 const CORRECT_ORDER = ["sync", "promise", "microtask", "timeout"];
 
 const CHOICES = [
-	{ id: "sync", label: "sync", color: "#6366f1" },
-	{ id: "promise", label: "promise", color: "#22d3ee" },
-	{ id: "microtask", label: "microtask", color: "#22d3ee" },
-	{ id: "timeout", label: "timeout", color: "#f97316" },
+	{ id: "sync", label: "sync", color: "var(--color-indigo-500)" },
+	{ id: "promise", label: "promise", color: "var(--color-cyan-400)" },
+	{ id: "microtask", label: "microtask", color: "var(--color-cyan-400)" },
+	{ id: "timeout", label: "timeout", color: "var(--color-orange-500)" },
 ];
 
 interface RevealStep {
@@ -59,9 +59,9 @@ const REVEAL_STEPS: RevealStep[] = [
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
-	Synchronous: "#6366f1",
-	Microtask: "#22d3ee",
-	Macrotask: "#f97316",
+	Synchronous: "var(--color-indigo-500)",
+	Microtask: "var(--color-cyan-400)",
+	Macrotask: "var(--color-orange-500)",
 };
 
 export function MicroMacroDemo() {
@@ -213,10 +213,10 @@ export function MicroMacroDemo() {
 								{currentReveal.output.map((out) => {
 									const catColor =
 										out === "sync"
-											? "#6366f1"
+											? "var(--color-indigo-500)"
 											: out === "timeout"
-												? "#f97316"
-												: "#22d3ee";
+												? "var(--color-orange-500)"
+												: "var(--color-cyan-400)";
 									return (
 										<motion.div
 											key={out}
@@ -245,9 +245,11 @@ export function MicroMacroDemo() {
 								animate={{ opacity: 1, scale: 1 }}
 								className="inline-block px-2 py-1 rounded text-xs font-semibold mb-3 border"
 								style={{
-									color: CATEGORY_COLORS[currentReveal.category] || "#a1a1aa",
-									borderColor: `${CATEGORY_COLORS[currentReveal.category] || "#3f3f46"}44`,
-									backgroundColor: `${CATEGORY_COLORS[currentReveal.category] || "#3f3f46"}15`,
+									color:
+										CATEGORY_COLORS[currentReveal.category] ||
+										"var(--color-zinc-400)",
+									borderColor: `${CATEGORY_COLORS[currentReveal.category] || "var(--color-zinc-700)"}44`,
+									backgroundColor: `${CATEGORY_COLORS[currentReveal.category] || "var(--color-zinc-700)"}15`,
 								}}
 							>
 								{currentReveal.category}
@@ -310,7 +312,7 @@ export function MicroMacroDemo() {
 					<p className="text-sm font-semibold text-emerald-300 mb-1">
 						🔑 The Rule
 					</p>
-					<p className="text-sm text-emerald-200/80">
+					<p className="text-sm text-emerald-200">
 						Microtasks <strong>always drain completely</strong> before the next
 						macrotask. <code className="text-cyan-300">Promise.then</code> and{" "}
 						<code className="text-cyan-300">queueMicrotask</code> run before{" "}

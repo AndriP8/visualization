@@ -105,7 +105,7 @@ export function ReactVsNativeDemo() {
 							className="w-full rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 text-left transition-colors hover:bg-emerald-500/20"
 						>
 							<span className="block text-xs text-emerald-300">TARGET</span>
-							<span className="mt-1 block text-sm text-white">Click me</span>
+							<span className="mt-1 block text-sm text-zinc-50">Click me</span>
 						</button>
 					</div>
 

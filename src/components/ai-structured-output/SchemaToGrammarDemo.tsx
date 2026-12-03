@@ -199,7 +199,7 @@ export function SchemaToGrammarDemo() {
 								type="button"
 								onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
 								disabled={stepIdx === 0}
-								className="px-3 py-1 rounded-md text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300 disabled:opacity-40 hover:text-white"
+								className="px-3 py-1 rounded-md text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300 disabled:opacity-40 hover:text-zinc-50"
 							>
 								← Prev
 							</button>
@@ -227,7 +227,7 @@ export function SchemaToGrammarDemo() {
 						<div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">
 							Buffer Emitted So Far
 						</div>
-						<div className="rounded-md border border-zinc-800 bg-[#121212] p-3 font-mono text-sm text-emerald-200 min-h-[2.5rem] flex items-center">
+						<div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 font-mono text-sm text-emerald-200 min-h-[2.5rem] flex items-center">
 							{step.emitted || (
 								<span className="text-zinc-600">(empty buffer)</span>
 							)}
@@ -277,7 +277,7 @@ export function SchemaToGrammarDemo() {
 											animate={{ opacity: 1, y: 0 }}
 											className="px-2.5 py-1 rounded text-xs font-mono border border-cyan-500/30 bg-cyan-500/10 text-cyan-200 w-fit flex items-center gap-2"
 										>
-											<span className="text-[10px] text-cyan-400/60 font-mono">
+											<span className="text-[10px] text-cyan-400 font-mono">
 												[{i}]
 											</span>
 											<span>{frame}</span>
@@ -301,7 +301,7 @@ export function SchemaToGrammarDemo() {
 					</div>
 				</div>
 
-				<div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-100/90 leading-relaxed">
+				<div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-100 leading-relaxed">
 					<span className="font-semibold text-amber-200">
 						Why a Stack is Necessary:
 					</span>{" "}

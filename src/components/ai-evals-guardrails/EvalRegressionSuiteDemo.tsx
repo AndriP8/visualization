@@ -443,7 +443,7 @@ export function EvalRegressionSuiteDemo() {
 									<div className="flex items-center gap-2.5 shrink-0">
 										{isCurrent ? (
 											<span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1.5">
-												<span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+												<span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping text-on-accent" />
 												RUNNING
 											</span>
 										) : isQueued ? (
@@ -503,7 +503,7 @@ export function EvalRegressionSuiteDemo() {
 
 							{isActiveCurrent ? (
 								<span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1.5">
-									<span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+									<span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping text-on-accent" />
 									Evaluating Now...
 								</span>
 							) : !isActiveEvaluated ? (

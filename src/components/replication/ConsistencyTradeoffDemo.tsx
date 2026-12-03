@@ -105,7 +105,7 @@ export function ConsistencyTradeoffDemo() {
 									: "border-zinc-800 bg-zinc-900/60 hover:border-zinc-700"
 							}`}
 						>
-							<h4 className="font-semibold text-white">
+							<h4 className="font-semibold text-zinc-50">
 								{item.icon} {item.label}
 							</h4>
 							<p className="mt-1 min-h-10 text-xs text-zinc-400">
@@ -122,7 +122,7 @@ export function ConsistencyTradeoffDemo() {
 								</div>
 								<div>
 									<p className="text-xs text-zinc-500">Read latency</p>
-									<p className="font-mono text-xl font-semibold text-white">
+									<p className="font-mono text-xl font-semibold text-zinc-50">
 										{item.latencyMs} ms
 									</p>
 								</div>
@@ -143,11 +143,11 @@ export function ConsistencyTradeoffDemo() {
 					</div>
 					<div className="mt-3 flex h-3 overflow-hidden rounded-full bg-zinc-800">
 						<div
-							className="bg-rose-400 transition-all"
+							className="bg-rose-400 transition-all text-on-accent"
 							style={{ width: `${active.stalePercent}%` }}
 						/>
 						<div
-							className="bg-emerald-400 transition-all"
+							className="bg-emerald-400 transition-all text-on-accent"
 							style={{ width: `${100 - active.stalePercent}%` }}
 						/>
 					</div>

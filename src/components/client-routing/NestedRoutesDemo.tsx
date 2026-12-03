@@ -43,7 +43,7 @@ function LayoutPanel({ label, mounts, path, children }: LayoutPanelProps) {
 	return (
 		<div className="rounded-xl border border-indigo-500/40 bg-indigo-500/5 p-4">
 			<div className="flex flex-wrap items-center gap-2">
-				<h4 className="font-semibold text-white">{label}</h4>
+				<h4 className="font-semibold text-zinc-50">{label}</h4>
 				<span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-200">
 					mounted {mounts}×
 				</span>
@@ -80,7 +80,7 @@ function ChildPanel({ state }: ChildPanelProps) {
 	return (
 		<div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
 			<div className="flex flex-wrap items-center gap-2">
-				<h5 className="font-semibold text-white">{state.childLabel}</h5>
+				<h5 className="font-semibold text-zinc-50">{state.childLabel}</h5>
 				<span className="rounded-full bg-zinc-700/70 px-2 py-0.5 text-xs text-zinc-300">
 					child · mounted {state.childMounts}×
 				</span>

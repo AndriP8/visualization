@@ -17,7 +17,7 @@ const SCOPES: ScopeLayer[] = [
 	{
 		id: "global",
 		label: "Global Scope",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		bgColor: "rgba(245,158,11,0.06)",
 		borderColor: "rgba(245,158,11,0.35)",
 		variables: ["window", "setTimeout", "console"],
@@ -25,7 +25,7 @@ const SCOPES: ScopeLayer[] = [
 	{
 		id: "outer",
 		label: "outer() — Function Scope",
-		color: "#8b5cf6",
+		color: "var(--color-violet-500)",
 		bgColor: "rgba(139,92,246,0.06)",
 		borderColor: "rgba(139,92,246,0.35)",
 		variables: ["x", "y", "helper"],
@@ -33,7 +33,7 @@ const SCOPES: ScopeLayer[] = [
 	{
 		id: "inner",
 		label: "inner() — Function Scope",
-		color: "#22d3ee",
+		color: "var(--color-cyan-400)",
 		bgColor: "rgba(34,211,238,0.06)",
 		borderColor: "rgba(34,211,238,0.35)",
 		variables: ["z", "result", "x"],
@@ -201,7 +201,7 @@ export function LexicalScopeExplorerDemo() {
 												background: isTarget
 													? `${scope.color}22`
 													: "transparent",
-												color: isTarget ? scope.color : "#a1a1aa",
+												color: isTarget ? scope.color : "var(--color-zinc-400)",
 											}}
 										>
 											{v}
@@ -230,13 +230,13 @@ export function LexicalScopeExplorerDemo() {
 							style={
 								selectedVar === name
 									? {
-											color: "#22d3ee",
+											color: "var(--color-cyan-400)",
 											borderColor: "rgba(34,211,238,0.5)",
 											background: "rgba(34,211,238,0.1)",
 										}
 									: {
-											color: "#a1a1aa",
-											borderColor: "#3f3f46",
+											color: "var(--color-zinc-400)",
+											borderColor: "var(--color-zinc-700)",
 											background: "transparent",
 										}
 							}
@@ -272,18 +272,18 @@ export function LexicalScopeExplorerDemo() {
 								? {
 										background: "rgba(239,68,68,0.07)",
 										borderColor: "rgba(239,68,68,0.3)",
-										color: "#fca5a5",
+										color: "var(--color-red-300)",
 									}
 								: phase.kind === "found"
 									? {
 											background: "rgba(34,197,94,0.07)",
 											borderColor: "rgba(34,197,94,0.3)",
-											color: "#86efac",
+											color: "var(--color-green-300)",
 										}
 									: {
 											background: "rgba(139,92,246,0.07)",
 											borderColor: "rgba(139,92,246,0.3)",
-											color: "#c4b5fd",
+											color: "var(--color-violet-300)",
 										}
 						}
 					>

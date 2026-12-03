@@ -239,7 +239,7 @@ export function BlockingScriptsDemo() {
 				{/* Explanation */}
 				<div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-lg text-sm text-zinc-400">
 					<p>
-						<span className="text-white font-medium">
+						<span className="text-zinc-50 font-medium">
 							Compare loading behavior:
 						</span>{" "}
 						Watch how sync, async, and defer scripts affect page load time. Sync
@@ -254,14 +254,14 @@ export function BlockingScriptsDemo() {
 						type="button"
 						onClick={play}
 						disabled={running}
-						className="px-4 py-2 bg-violet-500 text-white rounded-md text-sm font-medium hover:bg-violet-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+						className="px-4 py-2 bg-violet-500 text-on-accent rounded-md text-sm font-medium hover:bg-violet-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						Play
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="px-4 py-2 bg-zinc-700 text-white rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
+						className="px-4 py-2 bg-zinc-700 text-zinc-50 rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
 					>
 						Reset
 					</button>
@@ -326,9 +326,9 @@ function ScenarioColumn({
 	isBlocking,
 }: ScenarioColumnProps) {
 	const colorClasses = {
-		rose: "bg-rose-500",
-		cyan: "bg-cyan-500",
-		amber: "bg-amber-500",
+		rose: "bg-rose-500 text-on-accent",
+		cyan: "bg-cyan-500 text-on-accent",
+		amber: "bg-amber-500 text-on-accent",
 	};
 
 	const textClasses = {

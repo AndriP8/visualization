@@ -19,30 +19,30 @@ const FLOW_COLORS: Record<
 		bg: "rgba(167, 139, 250, 0.05)",
 		border: "rgba(167, 139, 250, 0.2)",
 		borderDark: "rgba(167, 139, 250, 0.2)",
-		text: "#c4b5fd",
+		text: "var(--color-violet-300)",
 		numberBg: "rgba(167, 139, 250, 0.2)",
 		numberBorder: "rgba(167, 139, 250, 0.4)",
-		numberText: "#c4b5fd",
+		numberText: "var(--color-violet-300)",
 		divider: "rgba(167, 139, 250, 0.2)",
 	},
 	cyan: {
 		bg: "rgba(34, 211, 238, 0.05)",
 		border: "rgba(34, 211, 238, 0.2)",
 		borderDark: "rgba(34, 211, 238, 0.2)",
-		text: "#67e8f9",
+		text: "var(--color-cyan-300)",
 		numberBg: "rgba(34, 211, 238, 0.2)",
 		numberBorder: "rgba(34, 211, 238, 0.4)",
-		numberText: "#67e8f9",
+		numberText: "var(--color-cyan-300)",
 		divider: "rgba(34, 211, 238, 0.2)",
 	},
 	amber: {
 		bg: "rgba(251, 191, 36, 0.05)",
 		border: "rgba(251, 191, 36, 0.2)",
 		borderDark: "rgba(251, 191, 36, 0.2)",
-		text: "#fcd34d",
+		text: "var(--color-amber-300)",
 		numberBg: "rgba(251, 191, 36, 0.2)",
 		numberBorder: "rgba(251, 191, 36, 0.4)",
-		numberText: "#fcd34d",
+		numberText: "var(--color-amber-300)",
 		divider: "rgba(251, 191, 36, 0.2)",
 	},
 };
@@ -287,10 +287,10 @@ export function ComparisonTableDemo() {
 												<div
 													className={`w-2 h-2 rounded-full transition-colors ${
 														isAnswered
-															? "bg-green-400"
+															? "bg-green-400 text-on-accent"
 															: isCurrent
-																? "bg-violet-400 animate-pulse"
-																: "bg-zinc-600"
+																? "bg-violet-400 animate-pulse text-on-accent"
+																: "bg-zinc-600 text-on-accent"
 													}`}
 												/>
 												{idx < Object.keys(QUESTIONS).length - 1 && (
@@ -306,7 +306,7 @@ export function ComparisonTableDemo() {
 									<p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">
 										Decision Guide
 									</p>
-									<h3 className="text-2xl font-semibold text-white">
+									<h3 className="text-2xl font-semibold text-zinc-50">
 										{question.text}
 									</h3>
 								</div>
@@ -339,7 +339,7 @@ export function ComparisonTableDemo() {
 								{/* Result */}
 								<div className="text-center mb-6">
 									<div className="text-5xl mb-3">{result?.icon}</div>
-									<h3 className="text-3xl font-bold text-white mb-1">
+									<h3 className="text-3xl font-bold text-zinc-50 mb-1">
 										{result?.technology}
 									</h3>
 									<p className="text-zinc-400">{result?.description}</p>
@@ -369,7 +369,7 @@ export function ComparisonTableDemo() {
 								<button
 									type="button"
 									onClick={reset}
-									className="w-full py-3 bg-violet-600 hover:bg-violet-500 rounded-lg text-white font-semibold transition-colors"
+									className="w-full py-3 bg-violet-600 hover:bg-violet-500 rounded-lg text-on-accent font-semibold transition-colors"
 								>
 									↺ Start Over
 								</button>
@@ -381,28 +381,28 @@ export function ComparisonTableDemo() {
 				{/* Quick reference shown while deciding */}
 				{!finalResult && (
 					<div className="bg-zinc-800/30 border border-zinc-700 rounded-lg p-5">
-						<h4 className="text-sm font-semibold text-white mb-3">
+						<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 							Quick Reference
 						</h4>
 						<div className="space-y-2 text-sm text-zinc-400">
 							<div className="flex gap-2">
 								<span className="text-amber-400">🔑</span>
 								<span>
-									<strong className="text-white">OAuth 2.0:</strong> Third-party
-									login, SSO, API delegation
+									<strong className="text-zinc-50">OAuth 2.0:</strong>{" "}
+									Third-party login, SSO, API delegation
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-cyan-400">🪙</span>
 								<span>
-									<strong className="text-white">JWT:</strong> Microservices,
+									<strong className="text-zinc-50">JWT:</strong> Microservices,
 									mobile apps, stateless scaling
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-violet-400">🗄️</span>
 								<span>
-									<strong className="text-white">Session-Based:</strong>{" "}
+									<strong className="text-zinc-50">Session-Based:</strong>{" "}
 									Traditional web apps, immediate revocation
 								</span>
 							</div>
@@ -413,13 +413,13 @@ export function ComparisonTableDemo() {
 				{/* Visual Flow Comparison */}
 				<div>
 					<div className="flex items-center justify-between mb-4">
-						<h3 className="text-lg font-semibold text-white">
+						<h3 className="text-lg font-semibold text-zinc-50">
 							Flow Comparison
 						</h3>
 						<button
 							type="button"
 							onClick={() => setShowFlows(!showFlows)}
-							className="px-4 py-2 rounded-lg bg-violet-500 hover:bg-violet-600 text-white text-sm font-medium transition-colors"
+							className="px-4 py-2 rounded-lg bg-violet-500 hover:bg-violet-600 text-on-accent text-sm font-medium transition-colors"
 						>
 							{showFlows ? "Hide Flows" : "Show Parallel Flows"}
 						</button>

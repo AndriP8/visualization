@@ -32,7 +32,7 @@ const STRATEGIES: StrategyConfig[] = [
 		id: "CSR",
 		label: "CSR — Client-Side Rendering",
 		color: STRATEGY_COLORS.CSR,
-		bgColor: "bg-red-400",
+		bgColor: "bg-red-400 text-on-accent",
 		borderColor: "border-red-500/40",
 		fastDuration: 3.5,
 		slowDuration: 8,
@@ -73,7 +73,7 @@ const STRATEGIES: StrategyConfig[] = [
 		id: "SSR",
 		label: "SSR — Server-Side Rendering",
 		color: STRATEGY_COLORS.SSR,
-		bgColor: "bg-amber-400",
+		bgColor: "bg-amber-400 text-on-accent",
 		borderColor: "border-amber-500/40",
 		fastDuration: 3,
 		slowDuration: 6,
@@ -113,7 +113,7 @@ const STRATEGIES: StrategyConfig[] = [
 		id: "SSG",
 		label: "SSG — Static Site Generation",
 		color: STRATEGY_COLORS.SSG,
-		bgColor: "bg-green-400",
+		bgColor: "bg-green-400 text-on-accent",
 		borderColor: "border-green-500/40",
 		fastDuration: 1.6,
 		slowDuration: 3,
@@ -154,7 +154,7 @@ const STRATEGIES: StrategyConfig[] = [
 		id: "ISR",
 		label: "ISR — Incremental Static Regeneration",
 		color: STRATEGY_COLORS.ISR,
-		bgColor: "bg-cyan-400",
+		bgColor: "bg-cyan-400 text-on-accent",
 		borderColor: "border-cyan-500/40",
 		fastDuration: 1.8,
 		slowDuration: 3.2,
@@ -200,7 +200,7 @@ const STRATEGIES: StrategyConfig[] = [
 		id: "Streaming SSR",
 		label: "Streaming SSR — Progressive Server Rendering",
 		color: STRATEGY_COLORS["Streaming SSR"],
-		bgColor: "bg-violet-400",
+		bgColor: "bg-violet-400 text-on-accent",
 		borderColor: "border-violet-500/40",
 		fastDuration: 2.8,
 		slowDuration: 5,
@@ -357,7 +357,9 @@ function TimelineRow({
 								activeMilestone !== null && i <= activeMilestone
 									? "border-transparent scale-125"
 									: "border-zinc-600 bg-zinc-800",
-								hoveredMilestone === i ? "ring-2 ring-white/40 scale-150" : "",
+								hoveredMilestone === i
+									? "ring-2 ring-zinc-500/60 scale-150"
+									: "",
 							)}
 							style={
 								activeMilestone !== null && i <= activeMilestone
@@ -446,7 +448,7 @@ export function TimelineComparisonDemo({
 							"px-4 py-2 rounded-lg text-sm font-semibold transition-all",
 							playing
 								? "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-								: "bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-500/20",
+								: "bg-violet-600 hover:bg-violet-500 text-on-accent shadow-lg shadow-violet-500/20",
 						)}
 					>
 						{playing ? "⏳ Animating…" : "▶ Play All Timelines"}
@@ -465,7 +467,7 @@ export function TimelineComparisonDemo({
 							aria-hidden="true"
 							className={clsx(
 								"relative inline-block w-10 h-5 rounded-full transition-colors pointer-events-none",
-								slowNetwork ? "bg-amber-500" : "bg-zinc-700",
+								slowNetwork ? "bg-amber-500 text-on-accent" : "bg-zinc-700",
 							)}
 						>
 							<span

@@ -19,15 +19,23 @@ function DepBadge({ dep }: { dep: Dep }) {
 		<motion.div
 			className="flex items-center gap-1.5 px-2 py-1 rounded-md border text-xs font-mono"
 			animate={{
-				backgroundColor: dep.changed ? "#450a0a" : "#18181b",
-				borderColor: dep.changed ? "#dc2626" : "#3f3f46",
-				color: dep.changed ? "#fca5a5" : "#71717a",
+				backgroundColor: dep.changed
+					? "var(--color-red-950)"
+					: "var(--color-zinc-900)",
+				borderColor: dep.changed
+					? "var(--color-red-600)"
+					: "var(--color-zinc-700)",
+				color: dep.changed ? "var(--color-red-300)" : "var(--color-zinc-500)",
 			}}
 			transition={{ duration: 0.25 }}
 		>
 			<motion.span
 				className="w-2 h-2 rounded-full flex-shrink-0"
-				animate={{ backgroundColor: dep.changed ? "#dc2626" : "#3f3f46" }}
+				animate={{
+					backgroundColor: dep.changed
+						? "var(--color-red-600)"
+						: "var(--color-zinc-700)",
+				}}
 				transition={{ duration: 0.25 }}
 			/>
 			<span className="text-zinc-500">{dep.name}:</span>
@@ -70,7 +78,10 @@ function LinkLine({ broken, isActive }: LinkLineProps) {
 			<div className="flex items-center justify-center py-2">
 				<motion.div
 					className="flex-1 h-0.5"
-					animate={{ backgroundColor: "#dc2626", opacity: [1, 0.3, 1] }}
+					animate={{
+						backgroundColor: "var(--color-red-600)",
+						opacity: [1, 0.3, 1],
+					}}
 					transition={{ duration: 0.4, repeat: 3 }}
 				/>
 				<motion.span
@@ -81,8 +92,11 @@ function LinkLine({ broken, isActive }: LinkLineProps) {
 					⚡ new ref!
 				</motion.span>
 				<motion.div
-					className="flex-1 h-0.5 bg-red-500"
-					animate={{ backgroundColor: "#dc2626", opacity: [1, 0.3, 1] }}
+					className="flex-1 h-0.5 bg-red-500 text-on-accent"
+					animate={{
+						backgroundColor: "var(--color-red-600)",
+						opacity: [1, 0.3, 1],
+					}}
 					transition={{ duration: 0.4, repeat: 3 }}
 				/>
 			</div>
@@ -93,7 +107,7 @@ function LinkLine({ broken, isActive }: LinkLineProps) {
 		<div className="flex items-center justify-center py-2">
 			<motion.div
 				className="flex-1 h-0.5"
-				animate={{ backgroundColor: "#22c55e" }}
+				animate={{ backgroundColor: "var(--color-green-500)" }}
 				transition={{ duration: 0.3 }}
 			/>
 			<motion.span
@@ -105,7 +119,7 @@ function LinkLine({ broken, isActive }: LinkLineProps) {
 			</motion.span>
 			<motion.div
 				className="flex-1 h-0.5"
-				animate={{ backgroundColor: "#22c55e" }}
+				animate={{ backgroundColor: "var(--color-green-500)" }}
 				transition={{ duration: 0.3 }}
 			/>
 		</div>
@@ -136,9 +150,9 @@ function ComponentBox({
 	textColorFlash,
 }: ComponentBoxProps) {
 	const active = isFlashing || isSkipped;
-	const borderColor = active ? borderColorFlash : "#3f3f46";
-	const bgColor = active ? bgColorFlash : "#18181b";
-	const textColor = active ? textColorFlash : "#a1a1aa";
+	const borderColor = active ? borderColorFlash : "var(--color-zinc-700)";
+	const bgColor = active ? bgColorFlash : "var(--color-zinc-900)";
+	const textColor = active ? textColorFlash : "var(--color-zinc-400)";
 
 	return (
 		<motion.div
@@ -335,9 +349,9 @@ function Parent() {
 						isFlashing={parentFlash}
 						isSkipped={false}
 						isActive={isActive}
-						borderColorFlash="#f97316"
-						bgColorFlash="#431407"
-						textColorFlash="#fb923c"
+						borderColorFlash="var(--color-orange-500)"
+						bgColorFlash="var(--color-orange-950)"
+						textColorFlash="var(--color-orange-400)"
 					/>
 
 					<LinkLine broken={linkBroken} isActive={isActive && !parentFlash} />
@@ -348,9 +362,15 @@ function Parent() {
 						isFlashing={childFlash}
 						isSkipped={childSkipped}
 						isActive={isActive}
-						borderColorFlash={linkBroken ? "#f97316" : "#22c55e"}
-						bgColorFlash={linkBroken ? "#431407" : "#052e16"}
-						textColorFlash={linkBroken ? "#fb923c" : "#4ade80"}
+						borderColorFlash={
+							linkBroken ? "var(--color-orange-500)" : "var(--color-green-500)"
+						}
+						bgColorFlash={
+							linkBroken ? "var(--color-orange-950)" : "var(--color-green-950)"
+						}
+						textColorFlash={
+							linkBroken ? "var(--color-orange-400)" : "var(--color-green-400)"
+						}
 					/>
 
 					{/* Controls */}
@@ -404,7 +424,9 @@ function Parent() {
 							className="w-2 h-2 rounded-full"
 							style={{
 								backgroundColor:
-									callbackMode === "without" ? "#dc2626" : "#16a34a",
+									callbackMode === "without"
+										? "var(--color-red-600)"
+										: "var(--color-green-600)",
 							}}
 						/>
 						<span className="text-xs text-zinc-500 font-mono">

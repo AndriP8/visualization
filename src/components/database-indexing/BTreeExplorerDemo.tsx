@@ -194,7 +194,7 @@ function TreeSVG({
 						y1={parentY + NODE_H / 2}
 						x2={x}
 						y2={y - NODE_H / 2}
-						stroke="#52525b"
+						stroke="var(--color-zinc-600)"
 						strokeWidth={1.5}
 						initial={{ pathLength: 0 }}
 						animate={{ pathLength: 1 }}
@@ -210,16 +210,16 @@ function TreeSVG({
 				const isLeafNode = isLeaf(node);
 				const bg = isHighlighted
 					? splitOccurred
-						? "#14532d"
-						: "#134e3e"
+						? "var(--color-green-900)"
+						: "var(--color-teal-900)"
 					: isLeafNode
-						? "#1c1917"
-						: "#18181b";
+						? "var(--color-stone-900)"
+						: "var(--color-zinc-900)";
 				const stroke = isHighlighted
 					? splitOccurred
-						? "#22c55e"
-						: "#14b8a6"
-					: "#3f3f46";
+						? "var(--color-green-500)"
+						: "var(--color-teal-500)"
+					: "var(--color-zinc-700)";
 
 				return (
 					<motion.g
@@ -247,7 +247,11 @@ function TreeSVG({
 							textAnchor="middle"
 							fontSize={11}
 							fontFamily="monospace"
-							fill={isHighlighted ? "#5eead4" : "#a1a1aa"}
+							fill={
+								isHighlighted
+									? "var(--color-teal-200)"
+									: "var(--color-zinc-400)"
+							}
 						>
 							{node.keys.join(", ")}
 						</text>
@@ -257,7 +261,7 @@ function TreeSVG({
 								y={y - NODE_H / 2 - 4}
 								textAnchor="middle"
 								fontSize={8}
-								fill="#52525b"
+								fill="var(--color-zinc-600)"
 							>
 								leaf
 							</text>

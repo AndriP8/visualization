@@ -181,7 +181,7 @@ export function INPDemo() {
 					type="button"
 					onClick={running ? reset : runScenario}
 					disabled={running}
-					className="px-6 py-2 rounded-lg bg-violet-500 text-white font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
+					className="px-6 py-2 rounded-lg bg-violet-500 text-on-accent font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
 				>
 					{running ? "Running..." : "Run Scenario"}
 				</button>
@@ -199,7 +199,7 @@ export function INPDemo() {
 								type="button"
 								onClick={runScenario}
 								disabled={running}
-								className="relative px-8 py-4 rounded-lg bg-blue-500 text-white font-bold text-lg hover:bg-blue-600 disabled:opacity-50 transition-all"
+								className="relative px-8 py-4 rounded-lg bg-blue-500 text-on-accent font-bold text-lg hover:bg-blue-600 disabled:opacity-50 transition-all"
 							>
 								Click Me!
 							</button>
@@ -226,7 +226,7 @@ export function INPDemo() {
 									<motion.div
 										initial={{ scale: 0 }}
 										animate={{ scale: 1 }}
-										className="absolute -right-4 -top-4 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white text-xl"
+										className="absolute -right-4 -top-4 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-on-accent text-xl"
 									>
 										✓
 									</motion.div>
@@ -253,7 +253,7 @@ export function INPDemo() {
 											initial={{ width: 0 }}
 											animate={{ width: "100%" }}
 											transition={{ duration: 0.3 }}
-											className="h-full bg-violet-500"
+											className="h-full bg-violet-500 text-on-accent"
 										/>
 									)}
 								</div>
@@ -276,11 +276,11 @@ export function INPDemo() {
 												transition={{
 													duration: (currentPhaseConfig?.duration || 50) / 1000,
 												}}
-												className="h-full bg-amber-500"
+												className="h-full bg-amber-500 text-on-accent"
 											/>
 											{currentPhaseConfig?.duration &&
 												currentPhaseConfig.duration > 200 && (
-													<div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
+													<div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-on-accent">
 														{currentPhaseConfig.duration}ms (Blocking!)
 													</div>
 												)}
@@ -302,7 +302,7 @@ export function INPDemo() {
 											initial={{ width: 0 }}
 											animate={{ width: "100%" }}
 											transition={{ duration: 0.2 }}
-											className="h-full bg-cyan-500"
+											className="h-full bg-cyan-500 text-on-accent"
 										/>
 									)}
 								</div>
@@ -321,7 +321,7 @@ export function INPDemo() {
 											initial={{ width: 0 }}
 											animate={{ width: "100%" }}
 											transition={{ duration: 0.2 }}
-											className="h-full bg-green-500"
+											className="h-full bg-green-500 text-on-accent"
 										/>
 									)}
 								</div>
@@ -378,17 +378,17 @@ export function INPDemo() {
 					{/* Threshold guide */}
 					<div className="flex gap-4 text-xs">
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-green-500" />
+							<div className="w-3 h-3 rounded-full bg-green-500 text-on-accent" />
 							<span className="text-zinc-400">Good: ≤200ms</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-yellow-500" />
+							<div className="w-3 h-3 rounded-full bg-yellow-500 text-on-accent" />
 							<span className="text-zinc-400">
 								Needs Improvement: 200-500ms
 							</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-rose-500" />
+							<div className="w-3 h-3 rounded-full bg-rose-500 text-on-accent" />
 							<span className="text-zinc-400">Poor: &gt;500ms</span>
 						</div>
 					</div>

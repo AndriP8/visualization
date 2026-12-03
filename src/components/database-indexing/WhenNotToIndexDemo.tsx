@@ -208,10 +208,10 @@ function LowCardinalityCard() {
 							animate={{
 								backgroundColor: isMatch
 									? "rgba(234,179,8,0.15)"
-									: "rgba(39,39,42,0.4)",
+									: "color-mix(in oklab, var(--color-zinc-800) 40%, transparent)",
 								borderColor: isMatch
 									? "rgba(234,179,8,0.4)"
-									: "rgba(63,63,70,0.3)",
+									: "color-mix(in oklab, var(--color-zinc-700) 30%, transparent)",
 							}}
 							className="flex gap-2 px-2 py-0.5 rounded border text-xs font-mono"
 						>
@@ -247,7 +247,7 @@ function LowCardinalityCard() {
 						key={String(searched)}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
-						className="text-[11px] text-yellow-300/80 p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20"
+						className="text-[11px] text-yellow-300 p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20"
 					>
 						Returns{" "}
 						<strong>
@@ -355,10 +355,10 @@ function SmallTableCard() {
 							animate={{
 								color:
 									mode === "scan" && i < step
-										? "#86efac"
+										? "var(--color-green-300)"
 										: mode === "scan" && i === step - 1
-											? "#4ade80"
-											: "#52525b",
+											? "var(--color-green-400)"
+											: "var(--color-zinc-600)",
 							}}
 							className="text-[11px] font-mono"
 						>
@@ -378,7 +378,10 @@ function SmallTableCard() {
 						<motion.div
 							key={s}
 							animate={{
-								color: mode === "index" && i < step ? "#fca5a5" : "#52525b",
+								color:
+									mode === "index" && i < step
+										? "var(--color-red-300)"
+										: "var(--color-zinc-600)",
 							}}
 							className="text-[11px] font-mono"
 						>
@@ -461,7 +464,7 @@ export function WhenNotToIndexDemo() {
 						onClick={() => setActive(id)}
 						className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
 							active === id
-								? "bg-zinc-700 text-white border-zinc-500"
+								? "bg-zinc-700 text-zinc-50 border-zinc-500"
 								: "bg-zinc-800/50 text-zinc-400 border-zinc-700 hover:bg-zinc-700/50"
 						}`}
 					>

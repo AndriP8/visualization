@@ -129,7 +129,7 @@ export function GrpcStreamingDemo() {
 						<button
 							type="button"
 							onClick={advance}
-							className="rounded-lg bg-zinc-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-600"
+							className="rounded-lg bg-zinc-700 px-3 py-1.5 text-xs font-semibold text-zinc-50 transition-colors hover:bg-zinc-600"
 						>
 							{atEnd ? "Replay flow" : "Next message"}
 						</button>

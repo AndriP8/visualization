@@ -141,21 +141,21 @@ export function LeastConnectionsDemo() {
 					<button
 						type="button"
 						onClick={sendRequest}
-						className="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send Request
 					</button>
 					<button
 						type="button"
 						onClick={sendBatchRequests}
-						className="px-4 py-2 bg-cyan-600/80 hover:bg-cyan-700/80 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-cyan-600/80 hover:bg-cyan-700/80 rounded-lg font-medium transition-colors text-on-accent"
 					>
 						Send 10 Requests
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors"
+						className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-lg font-medium transition-colors text-zinc-50"
 					>
 						Reset
 					</button>
@@ -193,7 +193,7 @@ export function LeastConnectionsDemo() {
 										scale: isLeastLoaded ? 1.05 : 1,
 									}}
 								>
-									<h4 className="font-semibold text-white mb-4">
+									<h4 className="font-semibold text-zinc-50 mb-4">
 										{server.name}
 									</h4>
 
@@ -202,13 +202,13 @@ export function LeastConnectionsDemo() {
 										<div>
 											<div className="flex justify-between text-xs text-zinc-400 mb-1">
 												<span>Active</span>
-												<span className="font-mono text-white">
+												<span className="font-mono text-zinc-50">
 													{server.activeConnections}
 												</span>
 											</div>
 											<div className="h-3 bg-zinc-900 rounded-full overflow-hidden">
 												<motion.div
-													className="h-full bg-cyan-400"
+													className="h-full bg-cyan-400 text-on-accent"
 													initial={{ width: 0 }}
 													animate={{
 														width: `${(server.activeConnections / maxConnections) * 100}%`,
@@ -221,7 +221,7 @@ export function LeastConnectionsDemo() {
 										{/* Total Processed */}
 										<div className="flex justify-between text-sm text-zinc-400">
 											<span>Processed:</span>
-											<span className="text-white font-mono">
+											<span className="text-zinc-50 font-mono">
 												{server.totalProcessed}
 											</span>
 										</div>
@@ -242,7 +242,7 @@ export function LeastConnectionsDemo() {
 															exit={{ opacity: 0, scale: 0.8 }}
 														>
 															<motion.div
-																className="h-full bg-cyan-500"
+																className="h-full bg-cyan-500 text-on-accent"
 																style={{ width: `${progress * 100}%` }}
 															/>
 														</motion.div>
@@ -269,7 +269,7 @@ export function LeastConnectionsDemo() {
 						{servers.map((server) => (
 							<div key={server.id} className="text-center">
 								<div className="text-zinc-400">{server.name}</div>
-								<div className="text-2xl font-mono text-white mt-1">
+								<div className="text-2xl font-mono text-zinc-50 mt-1">
 									{server.activeConnections}
 								</div>
 								<div className="text-xs text-zinc-500">active connections</div>
@@ -312,7 +312,7 @@ export function LeastConnectionsDemo() {
 
 				{/* Comparison Callout */}
 				<div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
-					<h4 className="font-semibold text-white mb-3 flex items-center gap-2">
+					<h4 className="font-semibold text-zinc-50 mb-3 flex items-center gap-2">
 						<span>⚖️</span>
 						Comparison: Round-Robin vs Least Connections
 					</h4>

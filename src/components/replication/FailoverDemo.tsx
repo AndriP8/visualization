@@ -20,7 +20,7 @@ function Summary({ label, value }: SummaryProps) {
 	return (
 		<div className="rounded-lg border border-zinc-800 bg-zinc-950/50 p-3">
 			<p className="text-xs text-zinc-500">{label}</p>
-			<p className="mt-1 text-lg font-semibold text-white">{value}</p>
+			<p className="mt-1 text-lg font-semibold text-zinc-50">{value}</p>
 		</div>
 	);
 }
@@ -86,7 +86,7 @@ export function FailoverDemo() {
 						type="button"
 						onClick={() => setPhase("leader-down")}
 						disabled={phase !== "running"}
-						className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+						className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-rose-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
 					>
 						Kill leader
 					</button>
@@ -94,14 +94,14 @@ export function FailoverDemo() {
 						type="button"
 						onClick={() => setPhase("promoted")}
 						disabled={phase !== "leader-down"}
-						className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+						className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
 					>
 						Promote follower A
 					</button>
 					<button
 						type="button"
 						onClick={reset}
-						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-600"
+						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-50 transition-colors hover:bg-zinc-600"
 					>
 						Reset demo
 					</button>
@@ -116,7 +116,7 @@ export function FailoverDemo() {
 						}`}
 					>
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">
+							<h4 className="font-semibold text-zinc-50">
 								{phase === "running" ? "👑 Leader" : "💀 Old leader"}
 							</h4>
 							<span
@@ -129,7 +129,7 @@ export function FailoverDemo() {
 								{phase === "running" ? "alive" : "failed"}
 							</span>
 						</div>
-						<p className="mt-3 font-mono text-2xl text-white">
+						<p className="mt-3 font-mono text-2xl text-zinc-50">
 							{LEADER_WRITES}
 						</p>
 						<p className="text-xs text-zinc-400">writes received</p>
@@ -146,7 +146,7 @@ export function FailoverDemo() {
 						}`}
 					>
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">
+							<h4 className="font-semibold text-zinc-50">
 								{promoted ? "👑 Follower A (promoted)" : "🪞 Follower A"}
 							</h4>
 							<span
@@ -159,7 +159,7 @@ export function FailoverDemo() {
 								{promoted ? "new leader" : "best candidate"}
 							</span>
 						</div>
-						<p className="mt-3 font-mono text-2xl text-white">
+						<p className="mt-3 font-mono text-2xl text-zinc-50">
 							{FOLLOWER_A_OFFSET}
 						</p>
 						<p className="text-xs text-zinc-400">writes applied</p>
@@ -172,12 +172,12 @@ export function FailoverDemo() {
 
 					<div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
 						<div className="flex items-center justify-between gap-2">
-							<h4 className="font-semibold text-white">🪞 Follower B</h4>
+							<h4 className="font-semibold text-zinc-50">🪞 Follower B</h4>
 							<span className="rounded-full bg-zinc-700/60 px-2 py-0.5 text-xs text-zinc-400">
 								lagging
 							</span>
 						</div>
-						<p className="mt-3 font-mono text-2xl text-white">
+						<p className="mt-3 font-mono text-2xl text-zinc-50">
 							{FOLLOWER_B_OFFSET}
 						</p>
 						<p className="text-xs text-zinc-400">writes applied</p>
@@ -282,7 +282,7 @@ export function FailoverDemo() {
 						<p className="text-xs text-zinc-500">
 							Write acknowledgment latency
 						</p>
-						<p className="mt-1 font-mono text-2xl text-white">
+						<p className="mt-1 font-mono text-2xl text-zinc-50">
 							{result.writeLatencyMs} ms
 						</p>
 						<p className="mt-2 text-xs text-zinc-400">
@@ -296,7 +296,7 @@ export function FailoverDemo() {
 						<p className="text-xs text-zinc-500">
 							Client errors during failover
 						</p>
-						<p className="mt-1 font-mono text-2xl text-white">
+						<p className="mt-1 font-mono text-2xl text-zinc-50">
 							{failoverErrors}
 						</p>
 						<p className="mt-2 text-xs text-zinc-400">

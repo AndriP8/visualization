@@ -115,14 +115,14 @@ export function IsolationLevelsDemo() {
 							className={clsx(
 								"relative px-4 py-1.5 rounded text-xs font-semibold transition-colors",
 								mode === "ansi"
-									? "text-white"
+									? "text-on-accent"
 									: "text-zinc-500 hover:text-zinc-300",
 							)}
 						>
 							{mode === "ansi" && (
 								<motion.div
 									layoutId="active-mode-bg"
-									className="absolute inset-0 bg-emerald-600 rounded drop-shadow-md"
+									className="absolute inset-0 bg-emerald-600 rounded drop-shadow-md text-on-accent"
 									initial={false}
 									transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
 								/>
@@ -135,14 +135,14 @@ export function IsolationLevelsDemo() {
 							className={clsx(
 								"relative px-4 py-1.5 rounded text-xs font-semibold transition-colors",
 								mode === "postgres"
-									? "text-white"
+									? "text-on-accent"
 									: "text-zinc-500 hover:text-zinc-300",
 							)}
 						>
 							{mode === "postgres" && (
 								<motion.div
 									layoutId="active-mode-bg"
-									className="absolute inset-0 bg-emerald-600 rounded drop-shadow-md"
+									className="absolute inset-0 bg-emerald-600 rounded drop-shadow-md text-on-accent"
 									initial={false}
 									transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
 								/>
@@ -245,7 +245,7 @@ export function IsolationLevelsDemo() {
 								</p>
 							</motion.div>
 						</AnimatePresence>
-						<div className="absolute top-0 right-0 -mr-8 -mt-8 text-emerald-500/10 w-32 h-32">
+						<div className="absolute top-0 right-0 -mr-8 -mt-8 text-emerald-500 w-32 h-32">
 							<svg viewBox="0 0 24 24" fill="currentColor">
 								<title>Info</title>
 								<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />

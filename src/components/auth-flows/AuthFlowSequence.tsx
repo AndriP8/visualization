@@ -18,24 +18,28 @@ const ACTOR_LABELS: Record<Actor, string> = {
 const ACTOR_COLORS: Record<Actor, { main: string; light: string; bg: string }> =
 	{
 		browser: {
-			main: "#a78bfa",
-			light: "#c4b5fd",
+			main: "var(--color-violet-400)",
+			light: "var(--color-violet-300)",
 			bg: "rgba(167, 139, 250, 0.2)",
 		},
 		server: {
-			main: "#22d3ee",
-			light: "#67e8f9",
+			main: "var(--color-cyan-400)",
+			light: "var(--color-cyan-300)",
 			bg: "rgba(34, 211, 238, 0.2)",
 		},
-		db: { main: "#fbbf24", light: "#fcd34d", bg: "rgba(251, 191, 36, 0.2)" },
+		db: {
+			main: "var(--color-amber-400)",
+			light: "var(--color-amber-300)",
+			bg: "rgba(251, 191, 36, 0.2)",
+		},
 		"oauth-provider": {
-			main: "#fb7185",
-			light: "#fda4af",
+			main: "var(--color-rose-400)",
+			light: "var(--color-rose-300)",
 			bg: "rgba(251, 113, 133, 0.2)",
 		},
 		"resource-api": {
-			main: "#34d399",
-			light: "#6ee7b7",
+			main: "var(--color-emerald-400)",
+			light: "var(--color-emerald-300)",
 			bg: "rgba(52, 211, 153, 0.2)",
 		},
 	};
@@ -45,28 +49,28 @@ const STEP_COLORS: Record<
 	{ main: string; light: string; border: string }
 > = {
 	violet: {
-		main: "#a78bfa",
-		light: "#c4b5fd",
+		main: "var(--color-violet-400)",
+		light: "var(--color-violet-300)",
 		border: "rgba(167, 139, 250, 0.3)",
 	},
 	cyan: {
-		main: "#22d3ee",
-		light: "#67e8f9",
+		main: "var(--color-cyan-400)",
+		light: "var(--color-cyan-300)",
 		border: "rgba(34, 211, 238, 0.3)",
 	},
 	amber: {
-		main: "#fbbf24",
-		light: "#fcd34d",
+		main: "var(--color-amber-400)",
+		light: "var(--color-amber-300)",
 		border: "rgba(251, 191, 36, 0.3)",
 	},
 	rose: {
-		main: "#fb7185",
-		light: "#fda4af",
+		main: "var(--color-rose-400)",
+		light: "var(--color-rose-300)",
 		border: "rgba(251, 113, 133, 0.3)",
 	},
 	emerald: {
-		main: "#34d399",
-		light: "#6ee7b7",
+		main: "var(--color-emerald-400)",
+		light: "var(--color-emerald-300)",
 		border: "rgba(52, 211, 153, 0.3)",
 	},
 };

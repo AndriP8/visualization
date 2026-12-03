@@ -64,7 +64,7 @@ export function NormalizationDemo() {
 						onClick={() => setNormalized(false)}
 						className={`px-3 py-1.5 text-xs rounded-md border transition-colors ${
 							normalized
-								? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+								? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-50"
 								: "bg-violet-950/40 border-violet-600/60 text-violet-200"
 						}`}
 					>
@@ -76,7 +76,7 @@ export function NormalizationDemo() {
 						className={`px-3 py-1.5 text-xs rounded-md border transition-colors ${
 							normalized
 								? "bg-violet-950/40 border-violet-600/60 text-violet-200"
-								: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+								: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-50"
 						}`}
 					>
 						Unit length (normalized)
@@ -94,8 +94,8 @@ export function NormalizationDemo() {
 							onClick={() => setMetric(option.id)}
 							className={`px-3 py-1.5 text-xs rounded-md border transition-colors ${
 								metric === option.id
-									? "bg-zinc-800 border-zinc-600 text-white"
-									: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+									? "bg-zinc-800 border-zinc-600 text-zinc-50"
+									: "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							{option.label}
@@ -142,7 +142,7 @@ export function NormalizationDemo() {
 										<span
 											className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
 												isBest
-													? "bg-violet-500 text-white"
+													? "bg-violet-500 text-on-accent"
 													: "bg-zinc-800 text-zinc-400"
 											}`}
 										>
@@ -171,7 +171,9 @@ export function NormalizationDemo() {
 								<div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-900">
 									<div
 										className={`h-full rounded-full ${
-											isBest ? "bg-violet-500" : "bg-zinc-600"
+											isBest
+												? "bg-violet-500 text-on-accent"
+												: "bg-zinc-600 text-on-accent"
 										}`}
 										style={{ width: `${barWidth(document.score)}%` }}
 									/>

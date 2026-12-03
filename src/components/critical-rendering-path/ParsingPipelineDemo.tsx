@@ -60,21 +60,21 @@ interface Token {
 }
 
 const TOKENS: Token[] = [
-	{ type: "open", value: "<html>", color: "#f59e0b" },
-	{ type: "open", value: "<head>", color: "#f59e0b" },
-	{ type: "open", value: "<title>", color: "#f59e0b" },
-	{ type: "text", value: "Hi", color: "#a78bfa" },
-	{ type: "close", value: "</title>", color: "#ef4444" },
-	{ type: "close", value: "</head>", color: "#ef4444" },
-	{ type: "open", value: "<body>", color: "#f59e0b" },
-	{ type: "open", value: "<h1>", color: "#f59e0b" },
-	{ type: "text", value: "Hello", color: "#a78bfa" },
-	{ type: "close", value: "</h1>", color: "#ef4444" },
-	{ type: "open", value: "<p>", color: "#f59e0b" },
-	{ type: "text", value: "World", color: "#a78bfa" },
-	{ type: "close", value: "</p>", color: "#ef4444" },
-	{ type: "close", value: "</body>", color: "#ef4444" },
-	{ type: "close", value: "</html>", color: "#ef4444" },
+	{ type: "open", value: "<html>", color: "var(--color-amber-500)" },
+	{ type: "open", value: "<head>", color: "var(--color-amber-500)" },
+	{ type: "open", value: "<title>", color: "var(--color-amber-500)" },
+	{ type: "text", value: "Hi", color: "var(--color-violet-400)" },
+	{ type: "close", value: "</title>", color: "var(--color-red-500)" },
+	{ type: "close", value: "</head>", color: "var(--color-red-500)" },
+	{ type: "open", value: "<body>", color: "var(--color-amber-500)" },
+	{ type: "open", value: "<h1>", color: "var(--color-amber-500)" },
+	{ type: "text", value: "Hello", color: "var(--color-violet-400)" },
+	{ type: "close", value: "</h1>", color: "var(--color-red-500)" },
+	{ type: "open", value: "<p>", color: "var(--color-amber-500)" },
+	{ type: "text", value: "World", color: "var(--color-violet-400)" },
+	{ type: "close", value: "</p>", color: "var(--color-red-500)" },
+	{ type: "close", value: "</body>", color: "var(--color-red-500)" },
+	{ type: "close", value: "</html>", color: "var(--color-red-500)" },
 ];
 
 interface DomNode {
@@ -134,31 +134,31 @@ const STAGES: StageInfo[] = [
 		title: "1. Bytes",
 		description:
 			"The browser receives raw bytes over the network (e.g. Content-Type: text/html).",
-		color: "#ef4444",
+		color: "var(--color-red-500)",
 	},
 	{
 		title: "2. Characters",
 		description:
 			"Bytes are converted to characters based on the document encoding (UTF-8).",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 	},
 	{
 		title: "3. Tokens",
 		description:
 			"The tokenizer breaks characters into meaningful tokens: start tags, end tags, and text content.",
-		color: "#22d3ee",
+		color: "var(--color-cyan-400)",
 	},
 	{
 		title: "4. Nodes",
 		description:
 			"Tokens are converted into Node objects with properties and relationships.",
-		color: "#a78bfa",
+		color: "var(--color-violet-400)",
 	},
 	{
 		title: "5. DOM Tree",
 		description:
 			"Nodes are linked into a tree data structure representing the document hierarchy.",
-		color: "#34d399",
+		color: "var(--color-emerald-400)",
 	},
 ];
 
@@ -173,7 +173,7 @@ function renderTreeSvg(node: TreeNode, parentX?: number, parentY?: number) {
 				y1={parentY + 16}
 				x2={node.x}
 				y2={node.y - 4}
-				stroke="#3f3f46"
+				stroke="var(--color-zinc-700)"
 				strokeWidth={2}
 				initial={{ pathLength: 0, opacity: 0 }}
 				animate={{ pathLength: 1, opacity: 1 }}
@@ -195,15 +195,15 @@ function renderTreeSvg(node: TreeNode, parentX?: number, parentY?: number) {
 				width={64}
 				height={28}
 				rx={6}
-				fill="#18181b"
-				stroke="#34d399"
+				fill="var(--color-zinc-900)"
+				stroke="var(--color-emerald-400)"
 				strokeWidth={1.5}
 			/>
 			<text
 				x={node.x}
 				y={node.y + 4}
 				textAnchor="middle"
-				fill="#34d399"
+				fill="var(--color-emerald-400)"
 				fontSize={11}
 				fontFamily="monospace"
 			>
@@ -246,7 +246,7 @@ export function ParsingPipelineDemo() {
 						onClick={() => setStage(i)}
 						className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
 							i === stage
-								? "border-white/20 bg-zinc-800 text-white scale-105"
+								? "border-zinc-500/50 bg-zinc-800 text-zinc-50 scale-105"
 								: i < stage
 									? "border-zinc-700/50 bg-zinc-800/50 text-zinc-400"
 									: "border-zinc-800 bg-zinc-900/50 text-zinc-600"
@@ -255,7 +255,7 @@ export function ParsingPipelineDemo() {
 						<span
 							className="inline-block w-2 h-2 rounded-full mr-1.5"
 							style={{
-								backgroundColor: i <= stage ? s.color : "#3f3f46",
+								backgroundColor: i <= stage ? s.color : "var(--color-zinc-700)",
 							}}
 						/>
 						{s.title}
@@ -359,7 +359,7 @@ export function ParsingPipelineDemo() {
 										key={item.key}
 										initial={{ opacity: 0 }}
 										animate={{ opacity: 1 }}
-										style={{ color: "#f59e0b" }}
+										style={{ color: "var(--color-amber-500)" }}
 									>
 										{item.char}
 									</motion.span>
@@ -405,21 +405,21 @@ export function ParsingPipelineDemo() {
 							<span>
 								<span
 									className="inline-block w-2 h-2 rounded-full mr-1"
-									style={{ backgroundColor: "#f59e0b" }}
+									style={{ backgroundColor: "var(--color-amber-500)" }}
 								/>
 								Start tag
 							</span>
 							<span>
 								<span
 									className="inline-block w-2 h-2 rounded-full mr-1"
-									style={{ backgroundColor: "#ef4444" }}
+									style={{ backgroundColor: "var(--color-red-500)" }}
 								/>
 								End tag
 							</span>
 							<span>
 								<span
 									className="inline-block w-2 h-2 rounded-full mr-1"
-									style={{ backgroundColor: "#a78bfa" }}
+									style={{ backgroundColor: "var(--color-violet-400)" }}
 								/>
 								Text
 							</span>

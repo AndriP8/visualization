@@ -99,7 +99,7 @@ export function WrittenVsExecutionDemo() {
 							type="button"
 							className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold rounded-md transition-colors ${
 								mode === "written"
-									? "text-white"
+									? "text-zinc-50"
 									: "text-zinc-500 hover:text-zinc-300"
 							}`}
 							onClick={() => setMode("written")}
@@ -117,7 +117,7 @@ export function WrittenVsExecutionDemo() {
 							type="button"
 							className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold rounded-md transition-colors ${
 								mode === "execution"
-									? "text-white"
+									? "text-zinc-50"
 									: "text-zinc-500 hover:text-zinc-300"
 							}`}
 							onClick={() => setMode("execution")}
@@ -153,12 +153,12 @@ export function WrittenVsExecutionDemo() {
 									className={`px-4 py-3 rounded-lg border ${clause.color} relative overflow-hidden group`}
 								>
 									{/* Subtle animated background gradient */}
-									<div className="absolute inset-0 bg-linear-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+									<div className="absolute inset-0 bg-linear-to-r from-transparent via-zinc-400/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
 
 									<div className="flex sm:items-center sm:justify-between flex-col sm:flex-row gap-2 relative z-10">
 										<div className="flex items-center gap-3">
 											{mode === "execution" && (
-												<span className="w-6 h-6 rounded-full bg-black/40 text-xs flex items-center justify-center font-bold">
+												<span className="w-6 h-6 rounded-full bg-zinc-800/60 text-xs flex items-center justify-center font-bold">
 													{clause.executionOrder + 1}
 												</span>
 											)}

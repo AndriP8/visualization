@@ -8,7 +8,13 @@ interface ListItem {
 	color: string;
 }
 
-const COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6"];
+const COLORS = [
+	"var(--color-red-500)",
+	"var(--color-orange-500)",
+	"var(--color-yellow-500)",
+	"var(--color-green-500)",
+	"var(--color-blue-500)",
+];
 
 const INITIAL_ITEMS: ListItem[] = [
 	{ id: 1, label: "Apple", color: COLORS[0] },

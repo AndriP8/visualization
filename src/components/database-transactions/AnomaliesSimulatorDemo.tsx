@@ -302,7 +302,7 @@ export function AnomaliesSimulatorDemo() {
 								type="button"
 								disabled={isPlaying || stepIndex >= maxSteps - 1}
 								onClick={() => setIsPlaying(true)}
-								className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-semibold rounded transition-colors shadow-lg shadow-emerald-950/40"
+								className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-on-accent text-sm font-semibold rounded transition-colors shadow-lg shadow-emerald-950/40"
 							>
 								Auto Play ⏩
 							</button>

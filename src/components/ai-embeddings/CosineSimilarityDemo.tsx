@@ -125,7 +125,7 @@ export function CosineSimilarityDemo() {
 								y1={center.y}
 								x2={ax}
 								y2={ay}
-								stroke="#a78bfa"
+								stroke="var(--color-violet-400)"
 								strokeWidth={3}
 							/>
 							<line
@@ -133,7 +133,7 @@ export function CosineSimilarityDemo() {
 								y1={center.y}
 								x2={bx}
 								y2={by}
-								stroke="#22d3ee"
+								stroke="var(--color-cyan-400)"
 								strokeWidth={3}
 								style={{ transition: "all 0.3s ease-out" }}
 							/>
@@ -161,7 +161,7 @@ export function CosineSimilarityDemo() {
 								x={ax + 8}
 								y={ay + 4}
 								fontSize={12}
-								fill="#a78bfa"
+								fill="var(--color-violet-400)"
 								fontWeight={600}
 							>
 								A
@@ -170,7 +170,7 @@ export function CosineSimilarityDemo() {
 								x={bx + 8}
 								y={by + 4}
 								fontSize={12}
-								fill="#22d3ee"
+								fill="var(--color-cyan-400)"
 								fontWeight={600}
 							>
 								B
@@ -201,7 +201,7 @@ export function CosineSimilarityDemo() {
 								Bar (mapped from [−1, 1])
 							</p>
 							<div className="h-3 bg-zinc-800 rounded overflow-hidden relative">
-								<div className="absolute inset-y-0 left-1/2 w-px bg-zinc-600" />
+								<div className="absolute inset-y-0 left-1/2 w-px bg-zinc-600 text-on-accent" />
 								<motion.div
 									className="absolute inset-y-0 bg-gradient-to-r from-cyan-500 to-violet-500"
 									initial={false}
@@ -281,7 +281,7 @@ export function CosineSimilarityDemo() {
 												y1={32}
 												x2={c.a[0]}
 												y2={c.a[1]}
-												stroke="#a78bfa"
+												stroke="var(--color-violet-400)"
 												strokeWidth={2}
 											/>
 											<line
@@ -289,7 +289,7 @@ export function CosineSimilarityDemo() {
 												y1={32}
 												x2={c.b[0]}
 												y2={c.b[1]}
-												stroke="#22d3ee"
+												stroke="var(--color-cyan-400)"
 												strokeWidth={2}
 											/>
 										</svg>

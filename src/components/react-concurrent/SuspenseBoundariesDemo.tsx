@@ -311,7 +311,7 @@ export function SuspenseBoundariesDemo() {
 						className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 							mode === "without"
 								? "bg-red-500/20 text-red-400"
-								: "text-zinc-400 hover:text-white"
+								: "text-zinc-400 hover:text-zinc-50"
 						}`}
 					>
 						Without Suspense
@@ -322,7 +322,7 @@ export function SuspenseBoundariesDemo() {
 						className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 							mode === "with"
 								? "bg-emerald-500/20 text-emerald-400"
-								: "text-zinc-400 hover:text-white"
+								: "text-zinc-400 hover:text-zinc-50"
 						}`}
 					>
 						With Suspense

@@ -63,10 +63,10 @@ export function QueueThroughputDemo() {
 	const fillPercent = Math.min(100, (depth / config.capacity) * 100);
 	const fillColor =
 		depth >= config.capacity
-			? "bg-rose-400"
+			? "bg-rose-400 text-on-accent"
 			: fillPercent >= 70
-				? "bg-amber-400"
-				: "bg-blue-400";
+				? "bg-amber-400 text-on-accent"
+				: "bg-blue-400 text-on-accent";
 	const wait = averageWait(state);
 
 	return (
@@ -194,7 +194,7 @@ export function QueueThroughputDemo() {
 							{config.produceRate === 1 ? "" : "s"} per tick.
 						</p>
 						{state.pending.length > 0 && (
-							<p className="mt-1 text-xs text-amber-300/90">
+							<p className="mt-1 text-xs text-amber-300">
 								{state.pending.length} waiting upstream.
 							</p>
 						)}

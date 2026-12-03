@@ -91,7 +91,7 @@ function LookupPanel() {
 						</p>
 						<div className="space-y-1">
 							{chain.length === 0 ? (
-								<p className="text-[10px] text-zinc-700">empty</p>
+								<p className="text-[10px] text-zinc-500">empty</p>
 							) : (
 								chain.map((entry, position) => {
 									const isMatch =

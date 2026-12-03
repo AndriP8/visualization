@@ -123,7 +123,9 @@ export function BooleanSoupComparisonDemo() {
 					{/* Boolean Soup (Wrong Way) */}
 					<div className="space-y-4">
 						<div className="flex items-center gap-2">
-							<h3 className="text-lg font-semibold text-white">Boolean Soup</h3>
+							<h3 className="text-lg font-semibold text-zinc-50">
+								Boolean Soup
+							</h3>
 							<span className="px-2 py-0.5 bg-rose-900/30 border border-rose-700/50 text-rose-400 text-xs rounded">
 								Fragile
 							</span>
@@ -226,7 +228,7 @@ export function BooleanSoupComparisonDemo() {
 									type="button"
 									onClick={fetchWithBooleans}
 									disabled={booleanState.isLoading}
-									className="w-full px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-zinc-700 disabled:text-zinc-500 text-white rounded-lg text-sm font-medium transition-colors"
+									className="w-full px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-zinc-700 disabled:text-zinc-500 text-on-accent rounded-lg text-sm font-medium transition-colors"
 								>
 									Fetch Data
 								</button>
@@ -245,7 +247,7 @@ export function BooleanSoupComparisonDemo() {
 					{/* State Machine (Right Way) */}
 					<div className="space-y-4">
 						<div className="flex items-center gap-2">
-							<h3 className="text-lg font-semibold text-white">
+							<h3 className="text-lg font-semibold text-zinc-50">
 								State Machine
 							</h3>
 							<span className="px-2 py-0.5 bg-green-900/30 border border-green-700/50 text-green-400 text-xs rounded">
@@ -376,7 +378,7 @@ export function BooleanSoupComparisonDemo() {
 
 				{/* Comparison Summary */}
 				<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-6">
-					<h4 className="text-sm font-semibold text-white mb-4">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-4">
 						Why State Machines Win:
 					</h4>
 					<div className="grid md:grid-cols-3 gap-4 text-sm">

@@ -98,7 +98,7 @@ export function TopologyComparisonDemo() {
 								key={topology.id}
 								className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4"
 							>
-								<h4 className="font-semibold text-white">
+								<h4 className="font-semibold text-zinc-50">
 									{topology.icon} {topology.label}
 								</h4>
 								<p className="mt-1 min-h-10 text-xs text-zinc-400">
@@ -119,7 +119,7 @@ export function TopologyComparisonDemo() {
 									</div>
 									<div className="flex items-center justify-between gap-3">
 										<dt className="text-zinc-500">Read freshness</dt>
-										<dd className="font-mono font-semibold text-white">
+										<dd className="font-mono font-semibold text-zinc-50">
 											{result.readFreshnessPercent}%
 										</dd>
 									</div>
@@ -133,7 +133,7 @@ export function TopologyComparisonDemo() {
 									</div>
 									<div className="flex items-center justify-between gap-3">
 										<dt className="text-zinc-500">Write latency</dt>
-										<dd className="font-mono font-semibold text-white">
+										<dd className="font-mono font-semibold text-zinc-50">
 											{result.writeLatencyMs === null
 												? "Blocked"
 												: `${result.writeLatencyMs} ms`}
@@ -141,7 +141,7 @@ export function TopologyComparisonDemo() {
 									</div>
 									<div className="flex items-center justify-between gap-3">
 										<dt className="text-zinc-500">Read latency</dt>
-										<dd className="font-mono font-semibold text-white">
+										<dd className="font-mono font-semibold text-zinc-50">
 											{result.readLatencyMs} ms
 										</dd>
 									</div>

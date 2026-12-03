@@ -84,7 +84,7 @@ export function HydrationMismatchDemo() {
 						<p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
 							Server HTML
 						</p>
-						<p className="mt-2 font-mono text-2xl font-semibold text-white">
+						<p className="mt-2 font-mono text-2xl font-semibold text-zinc-50">
 							{result.serverValue}
 						</p>
 						<p className="mt-1 text-xs text-zinc-400">
@@ -107,7 +107,7 @@ export function HydrationMismatchDemo() {
 								{result.divergent && !result.fixed ? "Differs" : "Matches"}
 							</span>
 						</div>
-						<p className="mt-2 font-mono text-2xl font-semibold text-white">
+						<p className="mt-2 font-mono text-2xl font-semibold text-zinc-50">
 							{result.clientFirstRender}
 						</p>
 						<p className="mt-1 text-xs text-zinc-400">
@@ -135,7 +135,7 @@ export function HydrationMismatchDemo() {
 
 				<div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
 					<div className="flex flex-wrap items-center gap-2">
-						<p className="text-sm font-semibold text-white">Verdict</p>
+						<p className="text-sm font-semibold text-zinc-50">Verdict</p>
 						<span
 							className={`rounded-full border px-2 py-1 text-xs font-medium ${verdict.className}`}
 						>

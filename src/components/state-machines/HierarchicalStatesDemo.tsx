@@ -102,7 +102,7 @@ export function HierarchicalStatesDemo() {
 			<div className="space-y-8">
 				{/* Hierarchical State Visualization */}
 				<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-6">
-					<h4 className="text-sm font-semibold text-white mb-4">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-4">
 						Hierarchical States (Nested)
 					</h4>
 
@@ -184,7 +184,7 @@ export function HierarchicalStatesDemo() {
 									<button
 										type="button"
 										onClick={toggleNetwork}
-										className="text-zinc-400 hover:text-white transition-colors"
+										className="text-zinc-400 hover:text-zinc-50 transition-colors"
 										title="Toggle network"
 									>
 										{parallelState.network === "online" ? (
@@ -196,7 +196,7 @@ export function HierarchicalStatesDemo() {
 									<button
 										type="button"
 										onClick={toggleAudio}
-										className="text-zinc-400 hover:text-white transition-colors"
+										className="text-zinc-400 hover:text-zinc-50 transition-colors"
 										title="Toggle audio"
 									>
 										{parallelState.audio === "unmuted" ? (
@@ -248,7 +248,7 @@ export function HierarchicalStatesDemo() {
 									type="button"
 									onClick={pause}
 									disabled={playerState.status !== "playing"}
-									className="p-3 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-white rounded-full transition-colors"
+									className="p-3 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-50 rounded-full transition-colors"
 									title="Pause"
 								>
 									<Pause className="w-5 h-5" />
@@ -257,7 +257,7 @@ export function HierarchicalStatesDemo() {
 									type="button"
 									onClick={stop}
 									disabled={playerState.status === "stopped"}
-									className="p-2 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-white rounded-full transition-colors"
+									className="p-2 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-50 rounded-full transition-colors"
 									title="Stop"
 								>
 									<div className="w-4 h-4 bg-current rounded-sm" />
@@ -266,7 +266,7 @@ export function HierarchicalStatesDemo() {
 									type="button"
 									onClick={skip}
 									disabled={playerState.status === "stopped"}
-									className="p-3 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-white rounded-full transition-colors"
+									className="p-3 bg-zinc-700 hover:bg-zinc-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-50 rounded-full transition-colors"
 									title="Skip forward"
 								>
 									<SkipForward className="w-5 h-5" />
@@ -278,7 +278,7 @@ export function HierarchicalStatesDemo() {
 
 				{/* Parallel States Visualization */}
 				<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-6">
-					<h4 className="text-sm font-semibold text-white mb-4">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-4">
 						Parallel States (Independent)
 					</h4>
 

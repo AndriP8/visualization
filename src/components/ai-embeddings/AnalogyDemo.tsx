@@ -80,7 +80,7 @@ export function AnalogyDemo() {
 											>
 												{t.word}
 												{isExpected && (
-													<span className="ml-2 text-[10px] text-emerald-400/80 uppercase tracking-wider">
+													<span className="ml-2 text-[10px] text-emerald-400 uppercase tracking-wider">
 														expected
 													</span>
 												)}

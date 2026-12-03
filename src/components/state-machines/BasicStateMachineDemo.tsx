@@ -17,14 +17,18 @@ const TRANSITIONS: Transition[] = [
 ];
 
 const STATE_COLORS = {
-	red: { bg: "bg-red-500", border: "border-red-400", text: "text-red-300" },
+	red: {
+		bg: "bg-red-500 text-on-accent",
+		border: "border-red-400",
+		text: "text-red-300",
+	},
 	yellow: {
-		bg: "bg-yellow-500",
+		bg: "bg-yellow-500 text-on-accent",
 		border: "border-yellow-400",
 		text: "text-yellow-300",
 	},
 	green: {
-		bg: "bg-green-500",
+		bg: "bg-green-500 text-on-accent",
 		border: "border-green-400",
 		text: "text-green-300",
 	},

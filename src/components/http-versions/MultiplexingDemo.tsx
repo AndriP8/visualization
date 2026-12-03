@@ -17,7 +17,7 @@ const STREAMS: Stream[] = [
 		id: 1,
 		label: "HTML",
 		color: "text-blue-300",
-		bgColor: "bg-blue-500",
+		bgColor: "bg-blue-500 text-on-accent",
 		borderColor: "border-blue-500/40",
 		duration: 0.6,
 	},
@@ -25,7 +25,7 @@ const STREAMS: Stream[] = [
 		id: 2,
 		label: "CSS (slow)",
 		color: "text-orange-300",
-		bgColor: "bg-orange-500",
+		bgColor: "bg-orange-500 text-on-accent",
 		borderColor: "border-orange-500/40",
 		duration: 3.5,
 	},
@@ -33,7 +33,7 @@ const STREAMS: Stream[] = [
 		id: 3,
 		label: "img1",
 		color: "text-emerald-300",
-		bgColor: "bg-emerald-500",
+		bgColor: "bg-emerald-500 text-on-accent",
 		borderColor: "border-emerald-500/40",
 		duration: 0.5,
 	},
@@ -41,7 +41,7 @@ const STREAMS: Stream[] = [
 		id: 4,
 		label: "img2",
 		color: "text-violet-300",
-		bgColor: "bg-violet-500",
+		bgColor: "bg-violet-500 text-on-accent",
 		borderColor: "border-violet-500/40",
 		duration: 0.7,
 	},
@@ -49,7 +49,7 @@ const STREAMS: Stream[] = [
 		id: 5,
 		label: "img3",
 		color: "text-rose-300",
-		bgColor: "bg-rose-500",
+		bgColor: "bg-rose-500 text-on-accent",
 		borderColor: "border-rose-500/40",
 		duration: 0.8,
 	},
@@ -57,7 +57,7 @@ const STREAMS: Stream[] = [
 		id: 6,
 		label: "img4",
 		color: "text-amber-300",
-		bgColor: "bg-amber-500",
+		bgColor: "bg-amber-500 text-on-accent",
 		borderColor: "border-amber-500/40",
 		duration: 0.6,
 	},
@@ -198,7 +198,7 @@ export function MultiplexingDemo() {
 							{(animating || progress > 0) && (
 								<div className="relative h-1 bg-zinc-800 rounded-full">
 									<motion.div
-										className="absolute top-0 left-0 h-full bg-cyan-400 rounded-full"
+										className="absolute top-0 left-0 h-full bg-cyan-400 rounded-full text-on-accent"
 										animate={{ width: `${progress * 100}%` }}
 										transition={{ duration: 0.05 }}
 									/>
@@ -265,7 +265,7 @@ export function MultiplexingDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								animating
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-cyan-600 hover:bg-cyan-500 text-white"
+									: "bg-cyan-600 hover:bg-cyan-500 text-on-accent"
 							}`}
 						>
 							{animating ? "Stop" : progress > 0 ? "Replay" : "Animate"}

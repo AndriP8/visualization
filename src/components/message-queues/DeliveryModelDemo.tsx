@@ -91,7 +91,7 @@ export function DeliveryModelDemo() {
 				<div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-4">
 					<p className="text-sm text-zinc-300">{MODE_COPY[mode].description}</p>
 					{restart && (
-						<p className="mt-2 text-xs text-amber-300/90">
+						<p className="mt-2 text-xs text-amber-300">
 							Timeline: consumer A goes offline before m3 and returns before m4.
 							The restart applies to every tab.
 						</p>

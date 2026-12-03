@@ -44,7 +44,7 @@ export function IslandsDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							JavaScript shipped
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{plan.totalJsKb} KB
 						</p>
 					</div>
@@ -52,7 +52,7 @@ export function IslandsDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							Hydration work
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{plan.totalWorkMs} ms
 						</p>
 					</div>
@@ -60,7 +60,7 @@ export function IslandsDemo() {
 						<p className="text-[10px] uppercase tracking-wider text-zinc-500">
 							Interactive regions
 						</p>
-						<p className="font-mono text-lg font-semibold text-white">
+						<p className="font-mono text-lg font-semibold text-zinc-50">
 							{interactiveRegions} of 3
 						</p>
 					</div>
@@ -95,7 +95,7 @@ export function IslandsDemo() {
 							>
 								<div className="flex items-start justify-between gap-2">
 									<div>
-										<p className="text-sm font-semibold text-white">
+										<p className="text-sm font-semibold text-zinc-50">
 											{region.label}
 										</p>
 										<p className="mt-1 text-xs text-zinc-400">

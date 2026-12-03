@@ -80,7 +80,9 @@ export function StateDiagram({
 								y1={from.y}
 								x2={to.x}
 								y2={to.y}
-								stroke={isActive ? "#22d3ee" : "#52525b"}
+								stroke={
+									isActive ? "var(--color-cyan-400)" : "var(--color-zinc-600)"
+								}
 								strokeWidth={isActive ? 2 : 1}
 								initial={{ pathLength: 0 }}
 								animate={{ pathLength: 1 }}
@@ -91,7 +93,9 @@ export function StateDiagram({
 							<text
 								x={midX}
 								y={midY - 10}
-								fill={isActive ? "#22d3ee" : "#71717a"}
+								fill={
+									isActive ? "var(--color-cyan-400)" : "var(--color-zinc-500)"
+								}
 								fontSize="12"
 								textAnchor="middle"
 								className="font-mono"
@@ -112,7 +116,7 @@ export function StateDiagram({
 						refY="3"
 						orient="auto"
 					>
-						<polygon points="0 0, 10 3, 0 6" fill="#52525b" />
+						<polygon points="0 0, 10 3, 0 6" fill="var(--color-zinc-600)" />
 					</marker>
 				</defs>
 
@@ -134,9 +138,15 @@ export function StateDiagram({
 										? "rgba(34, 211, 238, 0.2)"
 										: isFinal
 											? "rgba(52, 211, 153, 0.2)"
-											: "rgba(39, 39, 42, 1)"
+											: "var(--color-zinc-800)"
 								}
-								stroke={isCurrent ? "#22d3ee" : isFinal ? "#34d399" : "#52525b"}
+								stroke={
+									isCurrent
+										? "var(--color-cyan-400)"
+										: isFinal
+											? "var(--color-emerald-400)"
+											: "var(--color-zinc-600)"
+								}
 								strokeWidth={isCurrent ? 3 : 2}
 								initial={{ scale: 0 }}
 								animate={{
@@ -156,7 +166,7 @@ export function StateDiagram({
 									cy={pos.y}
 									r={40}
 									fill="none"
-									stroke="#22d3ee"
+									stroke="var(--color-cyan-400)"
 									strokeWidth={2}
 									initial={{ scale: 1, opacity: 0.5 }}
 									animate={{
@@ -174,7 +184,13 @@ export function StateDiagram({
 							<text
 								x={pos.x}
 								y={pos.y}
-								fill={isCurrent ? "#22d3ee" : isFinal ? "#34d399" : "#a1a1aa"}
+								fill={
+									isCurrent
+										? "var(--color-cyan-400)"
+										: isFinal
+											? "var(--color-emerald-400)"
+											: "var(--color-zinc-400)"
+								}
 								fontSize="14"
 								fontWeight={isCurrent ? "bold" : "normal"}
 								textAnchor="middle"

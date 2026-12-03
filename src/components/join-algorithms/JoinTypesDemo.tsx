@@ -88,7 +88,7 @@ export function JoinTypesDemo() {
 								<td
 									className={`px-2 py-1.5 ${
 										row.leftId === null
-											? "italic text-amber-300/80"
+											? "italic text-amber-300"
 											: "text-zinc-300"
 									}`}
 								>
@@ -99,7 +99,7 @@ export function JoinTypesDemo() {
 								<td
 									className={`px-2 py-1.5 ${
 										row.rightId === null
-											? "italic text-amber-300/80"
+											? "italic text-amber-300"
 											: "text-zinc-300"
 									}`}
 								>

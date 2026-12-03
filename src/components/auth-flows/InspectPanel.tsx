@@ -40,11 +40,11 @@ export function InspectPanel({
 						<div className="bg-zinc-900 border border-zinc-700 rounded-lg shadow-2xl">
 							{/* Header */}
 							<div className="flex items-center justify-between p-4 border-b border-zinc-700">
-								<h3 className="text-lg font-semibold text-white">{title}</h3>
+								<h3 className="text-lg font-semibold text-zinc-50">{title}</h3>
 								<button
 									type="button"
 									onClick={onClose}
-									className="text-zinc-400 hover:text-white transition-colors"
+									className="text-zinc-400 hover:text-zinc-50 transition-colors"
 								>
 									<svg
 										className="w-6 h-6"
@@ -87,7 +87,7 @@ function renderJWT(data: Record<string, unknown>) {
 			{/* Header */}
 			<div>
 				<div className="flex items-center gap-2 mb-2">
-					<div className="w-3 h-3 rounded-full bg-rose-400" />
+					<div className="w-3 h-3 rounded-full bg-rose-400 text-on-accent" />
 					<h4 className="text-sm font-semibold text-rose-300 uppercase tracking-wide">
 						Header
 					</h4>
@@ -103,7 +103,7 @@ function renderJWT(data: Record<string, unknown>) {
 			{/* Payload */}
 			<div>
 				<div className="flex items-center gap-2 mb-2">
-					<div className="w-3 h-3 rounded-full bg-violet-400" />
+					<div className="w-3 h-3 rounded-full bg-violet-400 text-on-accent" />
 					<h4 className="text-sm font-semibold text-violet-300 uppercase tracking-wide">
 						Payload
 					</h4>
@@ -119,7 +119,7 @@ function renderJWT(data: Record<string, unknown>) {
 			{/* Signature */}
 			<div>
 				<div className="flex items-center gap-2 mb-2">
-					<div className="w-3 h-3 rounded-full bg-cyan-400" />
+					<div className="w-3 h-3 rounded-full bg-cyan-400 text-on-accent" />
 					<h4 className="text-sm font-semibold text-cyan-300 uppercase tracking-wide">
 						Signature
 					</h4>
@@ -172,7 +172,7 @@ function renderCookie(data: Record<string, unknown>) {
 							<div className="flex-1">
 								<div className="flex items-center gap-2">
 									<span className="text-sm text-zinc-400">Max-Age:</span>
-									<span className="text-sm text-white font-mono">
+									<span className="text-sm text-zinc-50 font-mono">
 										{String(data.maxAge)}s
 									</span>
 								</div>
@@ -221,7 +221,9 @@ function renderPKCE(data: Record<string, unknown>) {
 			<div>
 				<h4 className="text-sm font-semibold text-violet-300 mb-2">Method</h4>
 				<div className="bg-zinc-800 border border-zinc-700 rounded p-4">
-					<span className="text-white font-mono">{data.method as string}</span>
+					<span className="text-zinc-50 font-mono">
+						{data.method as string}
+					</span>
 				</div>
 			</div>
 
@@ -251,10 +253,10 @@ function FlagItem({
 			<div className="flex-1">
 				<div className="flex items-center gap-2">
 					<div
-						className={`w-2 h-2 rounded-full ${isEnabled ? "bg-emerald-400" : "bg-zinc-600"}`}
+						className={`w-2 h-2 rounded-full ${isEnabled ? "bg-emerald-400 text-on-accent" : "bg-zinc-600 text-on-accent"}`}
 					/>
 					<span className="text-sm text-zinc-400">{name}:</span>
-					<span className="text-sm text-white font-mono">
+					<span className="text-sm text-zinc-50 font-mono">
 						{typeof value === "boolean" ? (value ? "true" : "false") : value}
 					</span>
 				</div>

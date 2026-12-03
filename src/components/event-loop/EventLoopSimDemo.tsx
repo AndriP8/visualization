@@ -34,7 +34,13 @@ console.log('4');`,
 			description: "Program starts. All queues are empty.",
 		},
 		{
-			callStack: [{ id: "log1", label: "console.log('1')", color: "#6366f1" }],
+			callStack: [
+				{
+					id: "log1",
+					label: "console.log('1')",
+					color: "var(--color-indigo-500)",
+				},
+			],
 			webApis: [],
 			microtaskQueue: [],
 			macrotaskQueue: [],
@@ -46,7 +52,11 @@ console.log('4');`,
 		},
 		{
 			callStack: [
-				{ id: "setTimeout", label: "setTimeout(cb, 0)", color: "#f59e0b" },
+				{
+					id: "setTimeout",
+					label: "setTimeout(cb, 0)",
+					color: "var(--color-amber-500)",
+				},
 			],
 			webApis: [{ id: "timer1", label: "Timer (0ms)", remaining: "0ms" }],
 			microtaskQueue: [],
@@ -62,7 +72,7 @@ console.log('4');`,
 				{
 					id: "promise",
 					label: "Promise.resolve().then(cb)",
-					color: "#22d3ee",
+					color: "var(--color-cyan-400)",
 				},
 			],
 			webApis: [],
@@ -79,7 +89,13 @@ console.log('4');`,
 			highlightLine: 2,
 		},
 		{
-			callStack: [{ id: "log4", label: "console.log('4')", color: "#6366f1" }],
+			callStack: [
+				{
+					id: "log4",
+					label: "console.log('4')",
+					color: "var(--color-indigo-500)",
+				},
+			],
 			webApis: [],
 			microtaskQueue: [
 				{ id: "micro1", label: "() => log('3')", type: "microtask" },
@@ -95,7 +111,11 @@ console.log('4');`,
 		},
 		{
 			callStack: [
-				{ id: "micro1-exec", label: "() => log('3')", color: "#22d3ee" },
+				{
+					id: "micro1-exec",
+					label: "() => log('3')",
+					color: "var(--color-cyan-400)",
+				},
 			],
 			webApis: [],
 			microtaskQueue: [],
@@ -109,7 +129,11 @@ console.log('4');`,
 		},
 		{
 			callStack: [
-				{ id: "macro1-exec", label: "() => log('2')", color: "#f59e0b" },
+				{
+					id: "macro1-exec",
+					label: "() => log('2')",
+					color: "var(--color-amber-500)",
+				},
 			],
 			webApis: [],
 			microtaskQueue: [],
@@ -165,7 +189,13 @@ console.log('end');`,
 			description: "Program starts.",
 		},
 		{
-			callStack: [{ id: "logStart", label: "log('start')", color: "#6366f1" }],
+			callStack: [
+				{
+					id: "logStart",
+					label: "log('start')",
+					color: "var(--color-indigo-500)",
+				},
+			],
 			webApis: [],
 			microtaskQueue: [],
 			macrotaskQueue: [],
@@ -175,7 +205,13 @@ console.log('end');`,
 			highlightLine: 0,
 		},
 		{
-			callStack: [{ id: "st", label: "setTimeout(cb, 0)", color: "#f59e0b" }],
+			callStack: [
+				{
+					id: "st",
+					label: "setTimeout(cb, 0)",
+					color: "var(--color-amber-500)",
+				},
+			],
 			webApis: [{ id: "t1", label: "Timer (0ms)" }],
 			microtaskQueue: [],
 			macrotaskQueue: [],
@@ -189,7 +225,7 @@ console.log('end');`,
 				{
 					id: "promiseSetup",
 					label: "Promise.then(cb1).then(cb2)",
-					color: "#22d3ee",
+					color: "var(--color-cyan-400)",
 				},
 			],
 			webApis: [],
@@ -206,7 +242,9 @@ console.log('end');`,
 			highlightLine: 2,
 		},
 		{
-			callStack: [{ id: "logEnd", label: "log('end')", color: "#6366f1" }],
+			callStack: [
+				{ id: "logEnd", label: "log('end')", color: "var(--color-indigo-500)" },
+			],
 			webApis: [],
 			microtaskQueue: [
 				{ id: "m1", label: "cb1 (promise 1)", type: "microtask" },
@@ -221,7 +259,11 @@ console.log('end');`,
 		},
 		{
 			callStack: [
-				{ id: "m1-exec", label: "cb1 → log('promise 1')", color: "#22d3ee" },
+				{
+					id: "m1-exec",
+					label: "cb1 → log('promise 1')",
+					color: "var(--color-cyan-400)",
+				},
 			],
 			webApis: [],
 			microtaskQueue: [],
@@ -235,7 +277,11 @@ console.log('end');`,
 		},
 		{
 			callStack: [
-				{ id: "m2-exec", label: "cb2 → log('promise 2')", color: "#22d3ee" },
+				{
+					id: "m2-exec",
+					label: "cb2 → log('promise 2')",
+					color: "var(--color-cyan-400)",
+				},
 			],
 			webApis: [],
 			microtaskQueue: [],
@@ -249,7 +295,11 @@ console.log('end');`,
 		},
 		{
 			callStack: [
-				{ id: "ma1-exec", label: "() => log('timeout')", color: "#f59e0b" },
+				{
+					id: "ma1-exec",
+					label: "() => log('timeout')",
+					color: "var(--color-amber-500)",
+				},
 			],
 			webApis: [],
 			microtaskQueue: [],
@@ -275,12 +325,12 @@ console.log('end');`,
 const SNIPPETS = [SNIPPET_1, SNIPPET_2];
 
 const REGION_COLORS: Record<string, string> = {
-	callstack: "#8b5cf6",
-	webapis: "#f59e0b",
-	microtask: "#22d3ee",
-	macrotask: "#f97316",
-	raf: "#34d399",
-	render: "#ec4899",
+	callstack: "var(--color-violet-500)",
+	webapis: "var(--color-amber-500)",
+	microtask: "var(--color-cyan-400)",
+	macrotask: "var(--color-orange-500)",
+	raf: "var(--color-emerald-400)",
+	render: "var(--color-pink-500)",
 };
 
 function RegionBox({
@@ -300,7 +350,7 @@ function RegionBox({
 		<motion.div
 			className="rounded-lg border p-3 min-h-25 transition-all"
 			animate={{
-				borderColor: isActive ? color : "#27272a",
+				borderColor: isActive ? color : "var(--color-zinc-800)",
 				boxShadow: isActive ? `0 0 20px ${color}33` : "0 0 0px transparent",
 			}}
 			style={{ backgroundColor: `${color}08` }}

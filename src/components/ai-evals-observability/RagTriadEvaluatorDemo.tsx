@@ -383,15 +383,21 @@ function MetricBar({
 	const colorClasses = {
 		emerald: {
 			text: "text-emerald-400",
-			bar: isPassing ? "bg-emerald-500" : "bg-rose-500",
+			bar: isPassing
+				? "bg-emerald-500 text-on-accent"
+				: "bg-rose-500 text-on-accent",
 		},
 		blue: {
 			text: "text-blue-400",
-			bar: isPassing ? "bg-blue-500" : "bg-rose-500",
+			bar: isPassing
+				? "bg-blue-500 text-on-accent"
+				: "bg-rose-500 text-on-accent",
 		},
 		violet: {
 			text: "text-violet-400",
-			bar: isPassing ? "bg-violet-500" : "bg-rose-500",
+			bar: isPassing
+				? "bg-violet-500 text-on-accent"
+				: "bg-rose-500 text-on-accent",
 		},
 	}[color];
 

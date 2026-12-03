@@ -161,28 +161,28 @@ function SvgNode({
 	const [isHovered, setIsHovered] = useState(false);
 
 	const borderColor = isFlashing
-		? "#f97316"
+		? "var(--color-orange-500)"
 		: isSkipped
-			? "#3b82f6"
+			? "var(--color-blue-500)"
 			: isMemoized
-				? "#6366f1"
-				: "#3f3f46";
+				? "var(--color-indigo-500)"
+				: "var(--color-zinc-700)";
 
 	const bgColor = isFlashing
-		? "#431407"
+		? "var(--color-orange-950)"
 		: isSkipped
-			? "#1e3a5f"
+			? "var(--color-blue-900)"
 			: isMemoized
-				? "#1e1b4b"
-				: "#18181b";
+				? "var(--color-indigo-950)"
+				: "var(--color-zinc-900)";
 
 	const textColor = isFlashing
-		? "#fb923c"
+		? "var(--color-orange-400)"
 		: isSkipped
-			? "#60a5fa"
+			? "var(--color-blue-400)"
 			: isMemoized
-				? "#a5b4fc"
-				: "#a1a1aa";
+				? "var(--color-indigo-300)"
+				: "var(--color-zinc-400)";
 
 	const scale = isHovered ? 1.05 : 1;
 
@@ -249,7 +249,7 @@ function SvgNode({
 					height={NODE_H + 6}
 					rx={10}
 					fill="none"
-					stroke="#f97316"
+					stroke="var(--color-orange-500)"
 					strokeWidth={1.5}
 					initial={{ opacity: 1, scale: 1 }}
 					animate={{ opacity: 0, scale: 1.15 }}
@@ -283,7 +283,7 @@ function SvgNode({
 					y={ry - 4}
 					textAnchor="middle"
 					fontSize={8}
-					fill="#3b82f6"
+					fill="var(--color-blue-500)"
 					fontFamily="monospace"
 				>
 					skipped ✓
@@ -354,7 +354,7 @@ export function RerenderPropagationDemo() {
 					<span>💡</span>
 					How to Use
 				</div>
-				<div className="text-xs text-cyan-200/80 space-y-1.5">
+				<div className="text-xs text-cyan-200 space-y-1.5">
 					<p>
 						<strong className="text-cyan-200">1. Click any component</strong> in
 						the tree below to simulate setState() being called
@@ -387,7 +387,7 @@ export function RerenderPropagationDemo() {
 								type="checkbox"
 								checked={memoized.has(node.id)}
 								onChange={() => handleToggleMemo(node.id)}
-								className="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-900 checked:bg-indigo-500 checked:border-indigo-500 cursor-pointer"
+								className="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-900 checked:bg-indigo-500 checked:border-indigo-500 cursor-pointer text-zinc-50"
 							/>
 							<span className="text-xs font-mono font-semibold">
 								{node.label}
@@ -407,9 +407,18 @@ export function RerenderPropagationDemo() {
 				</div>
 				<div className="flex flex-wrap gap-4 text-xs">
 					{[
-						{ color: "#f97316", label: "Re-rendering (orange flash)" },
-						{ color: "#6366f1", label: "React.memo enabled (indigo)" },
-						{ color: "#3b82f6", label: "Re-render skipped (blue)" },
+						{
+							color: "var(--color-orange-500)",
+							label: "Re-rendering (orange flash)",
+						},
+						{
+							color: "var(--color-indigo-500)",
+							label: "React.memo enabled (indigo)",
+						},
+						{
+							color: "var(--color-blue-500)",
+							label: "Re-render skipped (blue)",
+						},
 					].map(({ color, label }) => (
 						<div
 							key={label}
@@ -450,7 +459,7 @@ export function RerenderPropagationDemo() {
 								y1={parent.y + NODE_H / 2}
 								x2={n.x}
 								y2={n.y - NODE_H / 2}
-								stroke="#3f3f46"
+								stroke="var(--color-zinc-700)"
 								strokeWidth={1.5}
 							/>
 						);

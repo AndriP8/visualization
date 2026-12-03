@@ -106,7 +106,7 @@ function RateLimitingPage() {
 				<DistributedLimiterDemo />
 
 				<section className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
-					<h3 className="text-lg font-semibold text-white">
+					<h3 className="text-lg font-semibold text-zinc-50">
 						Choosing a limiter
 					</h3>
 					<p className="mt-2 text-sm text-zinc-400">

@@ -234,7 +234,7 @@ export function SessionAuthDemo() {
 						type="button"
 						onClick={handleAction}
 						disabled={phase === "logging-in" || phase === "making-request"}
-						className="px-6 py-2.5 rounded-lg bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 text-white font-medium transition-colors"
+						className="px-6 py-2.5 rounded-lg bg-violet-500 hover:bg-violet-600 disabled:bg-zinc-700 disabled:text-zinc-500 text-on-accent font-medium transition-colors"
 					>
 						{getButtonLabel()}
 					</button>
@@ -244,7 +244,7 @@ export function SessionAuthDemo() {
 							initial={{ opacity: 0, scale: 0.9 }}
 							animate={{ opacity: 1, scale: 1 }}
 							onClick={handleLogout}
-							className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-medium transition-colors"
+							className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-on-accent font-medium transition-colors"
 						>
 							Logout
 						</motion.button>
@@ -348,7 +348,7 @@ export function SessionAuthDemo() {
 
 				{/* Code Example */}
 				<div>
-					<h4 className="text-sm font-semibold text-white mb-3">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 						Server Implementation
 					</h4>
 					<ShikiCode

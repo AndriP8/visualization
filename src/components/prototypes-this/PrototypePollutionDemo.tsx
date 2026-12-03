@@ -89,7 +89,7 @@ export function PrototypePollutionDemo() {
 				<div className="grid gap-4 lg:grid-cols-2">
 					<div className="rounded-lg border border-zinc-800 bg-zinc-900 p-4">
 						<div className="flex flex-wrap items-center justify-between gap-2">
-							<p className="text-sm font-semibold text-white">
+							<p className="text-sm font-semibold text-zinc-50">
 								Shared Object.prototype
 							</p>
 							<span className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
@@ -119,7 +119,7 @@ export function PrototypePollutionDemo() {
 
 					<div className="rounded-lg border border-zinc-800 bg-zinc-900 p-4">
 						<div className="flex flex-wrap items-center justify-between gap-2">
-							<p className="text-sm font-semibold text-white">
+							<p className="text-sm font-semibold text-zinc-50">
 								Unrelated object: victim = {"{}"}
 							</p>
 							<span className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
@@ -166,7 +166,7 @@ export function PrototypePollutionDemo() {
 													className="rounded border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 font-mono text-[11px] text-red-200"
 												>
 													{key}: {value}
-													<span className="ml-1 text-[10px] uppercase text-red-300/70">
+													<span className="ml-1 text-[10px] uppercase text-red-300">
 														inherited
 													</span>
 												</span>

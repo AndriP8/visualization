@@ -174,7 +174,7 @@ export function CLSDemo() {
 					type="button"
 					onClick={running ? reset : runScenario}
 					disabled={running}
-					className="px-6 py-2 rounded-lg bg-violet-500 text-white font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
+					className="px-6 py-2 rounded-lg bg-violet-500 text-on-accent font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
 				>
 					{running ? "Running..." : "Run Scenario"}
 				</button>
@@ -187,7 +187,7 @@ export function CLSDemo() {
 							Article Layout
 						</h4>
 						<div
-							className="relative bg-white rounded-lg overflow-hidden p-6"
+							className="relative bg-white ring-1 ring-black/10 rounded-lg overflow-hidden p-6"
 							style={{ maxWidth: "600px" }}
 						>
 							{/* Header */}
@@ -210,7 +210,7 @@ export function CLSDemo() {
 								</motion.h1>
 							</div>
 
-							<motion.p layout className="text-gray-600 mt-2 text-sm">
+							<motion.p layout className="text-zinc-600 mt-2 text-sm">
 								Learn how to optimize your website for better user experience
 							</motion.p>
 
@@ -274,7 +274,7 @@ export function CLSDemo() {
 													? { height: 200, opacity: 1 }
 													: { opacity: 1 }
 											}
-											className={`bg-linear-to-br from-blue-400 to-purple-500 rounded flex items-center justify-center text-white font-bold ${
+											className={`bg-linear-to-br from-blue-400 to-purple-500 rounded flex items-center justify-center text-on-accent font-bold ${
 												phase === "image-load" && showBadLayout
 													? "ring-2 ring-rose-400 ring-offset-2"
 													: ""
@@ -337,15 +337,15 @@ export function CLSDemo() {
 					{/* Threshold guide */}
 					<div className="flex gap-4 text-xs">
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-green-500" />
+							<div className="w-3 h-3 rounded-full bg-green-500 text-on-accent" />
 							<span className="text-zinc-400">Good: ≤0.1</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-yellow-500" />
+							<div className="w-3 h-3 rounded-full bg-yellow-500 text-on-accent" />
 							<span className="text-zinc-400">Needs Improvement: 0.1-0.25</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-rose-500" />
+							<div className="w-3 h-3 rounded-full bg-rose-500 text-on-accent" />
 							<span className="text-zinc-400">Poor: &gt;0.25</span>
 						</div>
 					</div>

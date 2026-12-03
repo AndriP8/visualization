@@ -5,11 +5,31 @@ const STATUS_COLORS: Record<
 	NodeStatus,
 	{ bg: string; border: string; text: string }
 > = {
-	unchanged: { bg: "#18181b", border: "#3f3f46", text: "#a1a1aa" },
-	updated: { bg: "#422006", border: "#ca8a04", text: "#fde047" },
-	added: { bg: "#052e16", border: "#16a34a", text: "#4ade80" },
-	removed: { bg: "#450a0a", border: "#dc2626", text: "#fca5a5" },
-	destroyed: { bg: "#450a0a", border: "#991b1b", text: "#fca5a5" },
+	unchanged: {
+		bg: "var(--color-zinc-900)",
+		border: "var(--color-zinc-700)",
+		text: "var(--color-zinc-400)",
+	},
+	updated: {
+		bg: "var(--color-yellow-950)",
+		border: "var(--color-yellow-600)",
+		text: "var(--color-yellow-300)",
+	},
+	added: {
+		bg: "var(--color-green-950)",
+		border: "var(--color-green-600)",
+		text: "var(--color-green-400)",
+	},
+	removed: {
+		bg: "var(--color-red-950)",
+		border: "var(--color-red-600)",
+		text: "var(--color-red-300)",
+	},
+	destroyed: {
+		bg: "var(--color-red-950)",
+		border: "var(--color-red-800)",
+		text: "var(--color-red-300)",
+	},
 };
 
 interface FiberNodeProps {
@@ -56,7 +76,7 @@ export function FiberNode({
 				stroke={color.border}
 				strokeWidth={highlighted ? 2.5 : 1.5}
 				animate={{
-					stroke: highlighted ? "#a78bfa" : color.border,
+					stroke: highlighted ? "var(--color-violet-400)" : color.border,
 					filter: highlighted
 						? "drop-shadow(0 0 8px rgba(167,139,250,0.4))"
 						: "none",
@@ -83,7 +103,7 @@ export function FiberNode({
 					x={x}
 					y={y + 12}
 					textAnchor="middle"
-					fill="#71717a"
+					fill="var(--color-zinc-500)"
 					fontSize={9}
 					fontFamily="monospace"
 				>

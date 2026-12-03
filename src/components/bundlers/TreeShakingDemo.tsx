@@ -72,7 +72,7 @@ export function TreeShakingDemo() {
 
 				<div>
 					<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-						<span className="font-medium text-white">
+						<span className="font-medium text-zinc-50">
 							{result.keptKb} KB shipped of {result.totalKb} KB
 						</span>
 						<span className="text-zinc-400">
@@ -84,7 +84,7 @@ export function TreeShakingDemo() {
 					</div>
 					<div className="mt-2 flex h-4 overflow-hidden rounded-full border border-zinc-700 bg-zinc-800">
 						<div
-							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-white transition-all duration-300"
+							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-on-accent transition-all duration-300"
 							style={{ width: `${shippedPercent}%` }}
 						>
 							{shippedPercent > 18 ? `${result.keptKb} KB` : ""}

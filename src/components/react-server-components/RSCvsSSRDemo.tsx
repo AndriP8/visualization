@@ -77,23 +77,51 @@ const WATERFALL_BARS: Record<
 > = {
 	"csr-only": {
 		items: [
-			{ label: "HTML shell", width: 5, color: "bg-zinc-600" },
-			{ label: "JS bundle (full)", width: 80, color: "bg-red-500/60" },
-			{ label: "Data fetch", width: 40, color: "bg-amber-500/60" },
+			{ label: "HTML shell", width: 5, color: "bg-zinc-600 text-on-accent" },
+			{
+				label: "JS bundle (full)",
+				width: 80,
+				color: "bg-red-500/60 text-on-accent",
+			},
+			{
+				label: "Data fetch",
+				width: 40,
+				color: "bg-amber-500/60 text-on-accent",
+			},
 			{ label: "Mount + render", width: 30, color: "bg-zinc-500/60" },
 		],
 	},
 	"ssr-only": {
 		items: [
-			{ label: "HTML (full)", width: 35, color: "bg-emerald-500/60" },
-			{ label: "JS bundle (full)", width: 75, color: "bg-red-500/60" },
-			{ label: "Hydrate full tree", width: 40, color: "bg-amber-500/60" },
+			{
+				label: "HTML (full)",
+				width: 35,
+				color: "bg-emerald-500/60 text-on-accent",
+			},
+			{
+				label: "JS bundle (full)",
+				width: 75,
+				color: "bg-red-500/60 text-on-accent",
+			},
+			{
+				label: "Hydrate full tree",
+				width: 40,
+				color: "bg-amber-500/60 text-on-accent",
+			},
 		],
 	},
 	"rsc-only": {
 		items: [
-			{ label: "Flight payload", width: 20, color: "bg-cyan-500/60" },
-			{ label: "Client JS (small)", width: 25, color: "bg-violet-500/60" },
+			{
+				label: "Flight payload",
+				width: 20,
+				color: "bg-cyan-500/60 text-on-accent",
+			},
+			{
+				label: "Client JS (small)",
+				width: 25,
+				color: "bg-violet-500/60 text-on-accent",
+			},
 			{ label: "Hydrate client nodes", width: 15, color: "bg-violet-500/40" },
 		],
 	},
@@ -102,9 +130,13 @@ const WATERFALL_BARS: Record<
 			{
 				label: "HTML (server components)",
 				width: 30,
-				color: "bg-emerald-500/60",
+				color: "bg-emerald-500/60 text-on-accent",
 			},
-			{ label: "Client JS (small)", width: 20, color: "bg-violet-500/60" },
+			{
+				label: "Client JS (small)",
+				width: 20,
+				color: "bg-violet-500/60 text-on-accent",
+			},
 			{
 				label: "Hydrate client nodes only",
 				width: 12,
@@ -151,7 +183,7 @@ export function RSCvsSSRDemo() {
 							key={key}
 							type="button"
 							onClick={() => toggle(key)}
-							className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${config[key] ? "border-violet-500/50 bg-violet-500/15 text-violet-300" : "border-zinc-700 bg-zinc-800/50 text-zinc-400 hover:text-white"}`}
+							className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${config[key] ? "border-violet-500/50 bg-violet-500/15 text-violet-300" : "border-zinc-700 bg-zinc-800/50 text-zinc-400 hover:text-zinc-50"}`}
 						>
 							<span
 								className={`w-4 h-4 rounded border flex items-center justify-center text-xs ${config[key] ? "border-violet-400 bg-violet-500/40 text-violet-200" : "border-zinc-600"}`}

@@ -152,7 +152,7 @@ function renderMiniTree(
 				y1={options.parentY + 14}
 				x2={node.x}
 				y2={node.y - 2}
-				stroke={isDimmed ? "#27272a" : "#3f3f46"}
+				stroke={isDimmed ? "var(--color-zinc-800)" : "var(--color-zinc-700)"}
 				strokeWidth={1.5}
 				strokeDasharray={isDimmed ? "4 2" : "none"}
 			/>,
@@ -167,15 +167,15 @@ function renderMiniTree(
 				width={70}
 				height={24}
 				rx={5}
-				fill={isDimmed ? "#18181b" : "#1c1c1e"}
-				stroke={isDimmed ? "#27272a" : options.treeColor}
+				fill={isDimmed ? "var(--color-zinc-900)" : "var(--color-zinc-900)"}
+				stroke={isDimmed ? "var(--color-zinc-800)" : options.treeColor}
 				strokeWidth={1}
 			/>
 			<text
 				x={node.x}
 				y={node.y + 5}
 				textAnchor="middle"
-				fill={isDimmed ? "#52525b" : options.treeColor}
+				fill={isDimmed ? "var(--color-zinc-600)" : options.treeColor}
 				fontSize={9}
 				fontFamily="monospace"
 			>
@@ -186,7 +186,7 @@ function renderMiniTree(
 					x={node.x}
 					y={node.y + 20}
 					textAnchor="middle"
-					fill="#ef4444"
+					fill="var(--color-red-500)"
 					fontSize={7}
 					fontFamily="monospace"
 				>
@@ -298,7 +298,7 @@ export function RenderTreeDemo() {
 					>
 						<title id="dom-tree-svg-title">DOM Tree structure</title>
 						{renderMiniTree(DOM_TREE, {
-							treeColor: "#f59e0b",
+							treeColor: "var(--color-amber-500)",
 							dimmedIds: showRenderTree ? excludedIds : undefined,
 						})}
 					</svg>
@@ -316,7 +316,9 @@ export function RenderTreeDemo() {
 						aria-labelledby="cssom-tree-svg-title"
 					>
 						<title id="cssom-tree-svg-title">CSSOM Tree structure</title>
-						{renderMiniTree(CSSOM_RULES, { treeColor: "#22d3ee" })}
+						{renderMiniTree(CSSOM_RULES, {
+							treeColor: "var(--color-cyan-400)",
+						})}
 					</svg>
 				</div>
 			</div>

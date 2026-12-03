@@ -218,7 +218,7 @@ export function ServerClientBoundaryDemo() {
 										? p.serializable
 											? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
 											: "bg-red-500/20 text-red-300 border-red-500/50"
-										: "bg-zinc-700/50 text-zinc-400 border-zinc-600 hover:text-white"
+										: "bg-zinc-700/50 text-zinc-400 border-zinc-600 hover:text-zinc-50"
 								}`}
 							>
 								{p.label}

@@ -232,12 +232,26 @@ Structure:
 4. **Code over comments** - Self-documenting code preferred
 5. **Correctness over convenience** - Challenge fragile patterns before implementing
 
+## Theming
+
+Dark is the default. Light mode is a `.light` class on `<html>`, set before paint by the script in `index.html` from `localStorage.theme` or the system preference.
+
+- Light mode remaps Tailwind's palette variables in `src/index.css`; component classes stay the same.
+- Use `text-zinc-50` for emphasis on neutral surfaces.
+- Use `text-on-accent` only on solid accent backgrounds (buttons, chips).
+- Use `text-on-dark` inside intentionally dark surfaces such as Shiki code blocks.
+- Never use raw `text-white`; `src/theme-usage.test.ts` fails on it.
+- Do not add raw hex colors. Use Tailwind palette utilities or `var(--color-*)` for inline SVG/chart colors.
+- `ShikiCode` stays dark in both themes by design.
+
 ## Testing
 
 - Framework: Vitest with jsdom environment
 - Config: `vite.config.ts` (inline test config with `/// <reference types="vitest" />`)
 - Setup: `vitest.setup.ts` (imported automatically)
 - Run: `pnpm test`
+- Theme/route audit: `pnpm test:e2e` (Playwright + axe, every route in both themes, zero contrast violations in light mode). First run: `pnpm exec playwright install chromium`.
+- Dark-mode contrast baseline: `pnpm test:e2e:baseline` writes `e2e/baselines/dark-axe.json`
 
 ## Common Gotchas
 

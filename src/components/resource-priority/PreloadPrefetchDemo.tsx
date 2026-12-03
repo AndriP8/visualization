@@ -146,7 +146,7 @@ export function PreloadPrefetchDemo() {
 								}`}
 							>
 								<div className="flex items-center justify-between mb-1">
-									<span className="text-sm font-medium text-white">
+									<span className="text-sm font-medium text-zinc-50">
 										Preload Font
 									</span>
 									<span
@@ -170,7 +170,7 @@ export function PreloadPrefetchDemo() {
 								}`}
 							>
 								<div className="flex items-center justify-between mb-1">
-									<span className="text-sm font-medium text-white">
+									<span className="text-sm font-medium text-zinc-50">
 										Prefetch Next Page
 									</span>
 									<span
@@ -194,7 +194,7 @@ export function PreloadPrefetchDemo() {
 								}`}
 							>
 								<div className="flex items-center justify-between mb-1">
-									<span className="text-sm font-medium text-white">
+									<span className="text-sm font-medium text-zinc-50">
 										DNS Prefetch CDN
 									</span>
 									<span
@@ -262,7 +262,7 @@ export function PreloadPrefetchDemo() {
 								<span className="text-sm text-zinc-400">
 									Navigation Probability
 								</span>
-								<span className="text-sm font-medium text-white">
+								<span className="text-sm font-medium text-zinc-50">
 									{navProbability}%
 								</span>
 							</div>
@@ -334,14 +334,14 @@ export function PreloadPrefetchDemo() {
 							<button
 								type="button"
 								onClick={simulate}
-								className="flex-1 px-4 py-2 bg-violet-500 text-white rounded-md text-sm font-medium hover:bg-violet-600 transition-colors"
+								className="flex-1 px-4 py-2 bg-violet-500 text-on-accent rounded-md text-sm font-medium hover:bg-violet-600 transition-colors"
 							>
 								Simulate Load
 							</button>
 							<button
 								type="button"
 								onClick={reset}
-								className="px-4 py-2 bg-zinc-700 text-white rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
+								className="px-4 py-2 bg-zinc-700 text-zinc-50 rounded-md text-sm font-medium hover:bg-zinc-600 transition-colors"
 							>
 								Reset
 							</button>
@@ -357,7 +357,7 @@ export function PreloadPrefetchDemo() {
 								<div className="flex items-center gap-2">
 									{phase === "loading" && (
 										<>
-											<div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+											<div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse text-on-accent" />
 											<span className="text-sm text-zinc-400">
 												Loading page...
 											</span>
@@ -365,7 +365,7 @@ export function PreloadPrefetchDemo() {
 									)}
 									{phase === "lcp-measured" && (
 										<>
-											<div className="w-2 h-2 bg-green-400 rounded-full" />
+											<div className="w-2 h-2 bg-green-400 rounded-full text-on-accent" />
 											<span className="text-sm text-zinc-400">
 												LCP: {metrics.lcp}ms
 											</span>
@@ -373,7 +373,7 @@ export function PreloadPrefetchDemo() {
 									)}
 									{phase === "navigated" && (
 										<>
-											<div className="w-2 h-2 bg-cyan-400 rounded-full" />
+											<div className="w-2 h-2 bg-cyan-400 rounded-full text-on-accent" />
 											<span className="text-sm text-zinc-400">
 												User navigated to next page (+300ms saved!)
 											</span>

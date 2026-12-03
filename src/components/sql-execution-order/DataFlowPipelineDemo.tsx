@@ -164,7 +164,7 @@ export function DataFlowPipelineDemo() {
 						<div className="text-zinc-500 text-xs uppercase tracking-wider mb-3 font-semibold">
 							SQL Query
 						</div>
-						<div className="bg-black/40 border border-zinc-800 rounded-lg p-4 space-y-1.5">
+						<div className="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-1.5">
 							{[
 								{
 									id: "select",
@@ -240,7 +240,7 @@ export function DataFlowPipelineDemo() {
 									<div
 										className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition-colors ${
 											step >= idx
-												? "bg-blue-500 text-white border-blue-500"
+												? "bg-blue-500 text-on-accent border-blue-500"
 												: "bg-zinc-900 border-zinc-700 text-zinc-500 group-hover:border-zinc-500"
 										}`}
 									>
@@ -338,7 +338,9 @@ function RawRow({ row, dim }: { row: Employee; dim: boolean }) {
 			<div className="col-span-1 text-right">
 				<span
 					className={`w-2 h-2 rounded-full inline-block ${
-						row.status === "active" ? "bg-emerald-500" : "bg-rose-500"
+						row.status === "active"
+							? "bg-emerald-500 text-on-accent"
+							: "bg-rose-500 text-on-accent"
 					}`}
 					title={row.status}
 				/>

@@ -298,7 +298,7 @@ export function JWTAuthDemo() {
 								phase === "making-request" ||
 								phase === "refreshing"
 							}
-							className="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 text-white font-medium transition-colors"
+							className="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-500 text-on-accent font-medium transition-colors"
 						>
 							{getButtonLabel()}
 						</button>
@@ -308,7 +308,7 @@ export function JWTAuthDemo() {
 								initial={{ opacity: 0, scale: 0.9 }}
 								animate={{ opacity: 1, scale: 1 }}
 								onClick={handleTamper}
-								className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-medium transition-colors"
+								className="px-6 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-on-accent font-medium transition-colors"
 							>
 								Tamper with Token
 							</motion.button>
@@ -329,8 +329,8 @@ export function JWTAuthDemo() {
 									onClick={() => setStorageType("localStorage")}
 									className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
 										storageType === "localStorage"
-											? "bg-cyan-500 text-white"
-											: "bg-zinc-800 text-zinc-400 hover:text-white"
+											? "bg-cyan-500 text-on-accent"
+											: "bg-zinc-800 text-zinc-400 hover:text-zinc-50"
 									}`}
 								>
 									localStorage
@@ -340,8 +340,8 @@ export function JWTAuthDemo() {
 									onClick={() => setStorageType("httpOnly")}
 									className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
 										storageType === "httpOnly"
-											? "bg-cyan-500 text-white"
-											: "bg-zinc-800 text-zinc-400 hover:text-white"
+											? "bg-cyan-500 text-on-accent"
+											: "bg-zinc-800 text-zinc-400 hover:text-zinc-50"
 									}`}
 								>
 									httpOnly Cookie
@@ -360,7 +360,7 @@ export function JWTAuthDemo() {
 									type="button"
 									onClick={() => setShowRefresh(!showRefresh)}
 									className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-										showRefresh ? "bg-cyan-500" : "bg-zinc-700"
+										showRefresh ? "bg-cyan-500 text-on-accent" : "bg-zinc-700"
 									}`}
 								>
 									<span
@@ -408,15 +408,15 @@ export function JWTAuthDemo() {
 							</button>
 							<div className="flex items-center gap-4 mt-3 text-xs">
 								<div className="flex items-center gap-2">
-									<div className="w-3 h-3 rounded-full bg-rose-400" />
+									<div className="w-3 h-3 rounded-full bg-rose-400 text-on-accent" />
 									<span className="text-zinc-500">Header</span>
 								</div>
 								<div className="flex items-center gap-2">
-									<div className="w-3 h-3 rounded-full bg-violet-400" />
+									<div className="w-3 h-3 rounded-full bg-violet-400 text-on-accent" />
 									<span className="text-zinc-500">Payload</span>
 								</div>
 								<div className="flex items-center gap-2">
-									<div className="w-3 h-3 rounded-full bg-cyan-400" />
+									<div className="w-3 h-3 rounded-full bg-cyan-400 text-on-accent" />
 									<span className="text-zinc-500">Signature</span>
 								</div>
 							</div>
@@ -444,10 +444,10 @@ export function JWTAuthDemo() {
 										<motion.div
 											className={`h-full ${
 												tokenExpiry > 10
-													? "bg-emerald-400"
+													? "bg-emerald-400 text-on-accent"
 													: tokenExpiry > 5
-														? "bg-amber-400"
-														: "bg-rose-400"
+														? "bg-amber-400 text-on-accent"
+														: "bg-rose-400 text-on-accent"
 											}`}
 											initial={{ width: "100%" }}
 											animate={{
@@ -636,7 +636,7 @@ export function JWTAuthDemo() {
 
 				{/* Code Example */}
 				<div>
-					<h4 className="text-sm font-semibold text-white mb-3">
+					<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 						JWT Implementation
 					</h4>
 					<ShikiCode

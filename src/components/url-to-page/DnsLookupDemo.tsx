@@ -85,7 +85,7 @@ export function DnsLookupDemo() {
 					<button
 						type="button"
 						onClick={runNext}
-						className="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white transition-colors"
+						className="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-on-accent transition-colors"
 					>
 						{finished
 							? "Run lookup again"
@@ -110,7 +110,7 @@ export function DnsLookupDemo() {
 						<button
 							type="button"
 							onClick={waitOneStep}
-							className="px-4 py-2 rounded-lg text-sm font-semibold bg-zinc-700 hover:bg-zinc-600 text-white transition-colors"
+							className="px-4 py-2 rounded-lg text-sm font-semibold bg-zinc-700 hover:bg-zinc-600 text-zinc-50 transition-colors"
 						>
 							Wait {DNS_TTL_STEP_SECONDS} s
 						</button>

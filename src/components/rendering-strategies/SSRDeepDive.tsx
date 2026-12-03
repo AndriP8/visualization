@@ -17,7 +17,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "1. Browser Request",
 		description: "User navigates to URL, browser sends HTTP GET request",
 		location: "browser",
-		color: "#64748b",
+		color: "var(--color-slate-500)",
 		duration: 0.3,
 	},
 	{
@@ -25,7 +25,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "2. Network Transit",
 		description: "Request travels through internet to origin server",
 		location: "network",
-		color: "#64748b",
+		color: "var(--color-slate-500)",
 		duration: 0.4,
 	},
 	{
@@ -33,7 +33,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "3. Server Receives",
 		description: "Server accepts connection, parses request headers",
 		location: "server",
-		color: "#3b82f6",
+		color: "var(--color-blue-500)",
 		duration: 0.2,
 	},
 	{
@@ -41,7 +41,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "4. Data Fetching",
 		description: "Server queries database, calls APIs, fetches data for page",
 		location: "server",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		duration: 0.5,
 	},
 	{
@@ -49,7 +49,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "5. React Render",
 		description: "Server executes React components, builds virtual tree",
 		location: "server",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		duration: 0.4,
 	},
 	{
@@ -57,7 +57,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "6. HTML Serialization",
 		description: "renderToString() converts React tree to HTML string",
 		location: "server",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		duration: 0.3,
 	},
 	{
@@ -65,7 +65,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "7. Response Sent",
 		description: "Server sends complete HTML + HTTP headers to browser",
 		location: "server",
-		color: "#3b82f6",
+		color: "var(--color-blue-500)",
 		duration: 0.2,
 	},
 	{
@@ -73,7 +73,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "8. Network Transit",
 		description: "HTML travels back through internet",
 		location: "network",
-		color: "#64748b",
+		color: "var(--color-slate-500)",
 		duration: 0.4,
 	},
 	{
@@ -81,7 +81,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "9. Browser Parses HTML",
 		description: "Browser receives HTML, starts parsing DOM (FCP here!)",
 		location: "browser",
-		color: "#10b981",
+		color: "var(--color-emerald-500)",
 		duration: 0.3,
 	},
 	{
@@ -89,7 +89,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "10. JS Bundle Download",
 		description: "Browser fetches React bundles referenced in <script> tags",
 		location: "browser",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		duration: 0.5,
 	},
 	{
@@ -97,7 +97,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "11. Hydration",
 		description: "React attaches event handlers to server-rendered HTML",
 		location: "browser",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		duration: 0.4,
 	},
 	{
@@ -105,7 +105,7 @@ const SSR_STEPS: SSRStep[] = [
 		label: "12. Interactive (TTI)",
 		description: "Page fully interactive, all events wired up",
 		location: "browser",
-		color: "#8b5cf6",
+		color: "var(--color-violet-500)",
 		duration: 0.2,
 	},
 ];
@@ -152,7 +152,7 @@ export function SSRDeepDive() {
 					type="button"
 					onClick={handlePlay}
 					disabled={isPlaying}
-					className="px-4 py-2 rounded-lg bg-violet-500 text-white text-sm font-semibold hover:bg-violet-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+					className="px-4 py-2 rounded-lg bg-violet-500 text-on-accent text-sm font-semibold hover:bg-violet-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					{isPlaying ? "Playing..." : "▶️ Play Animation"}
 				</button>
@@ -171,7 +171,7 @@ export function SSRDeepDive() {
 				<div className="p-4 rounded-xl border border-zinc-700 bg-zinc-800/30">
 					<div className="text-center mb-4">
 						<div className="text-3xl mb-2">💻</div>
-						<h4 className="text-sm font-semibold text-white">Browser</h4>
+						<h4 className="text-sm font-semibold text-zinc-50">Browser</h4>
 						<p className="text-xs text-zinc-500">Client-side</p>
 					</div>
 					<div className="space-y-2">
@@ -199,7 +199,7 @@ export function SSRDeepDive() {
 									}}
 									onClick={() => handleStepClick(globalIndex)}
 								>
-									<div className="text-xs font-semibold text-white mb-1">
+									<div className="text-xs font-semibold text-zinc-50 mb-1">
 										{step.label}
 									</div>
 									<div className="text-[10px] text-zinc-400">
@@ -215,7 +215,7 @@ export function SSRDeepDive() {
 				<div className="p-4 rounded-xl border border-zinc-700 bg-zinc-800/30 flex flex-col justify-center">
 					<div className="text-center mb-4">
 						<div className="text-3xl mb-2">🌐</div>
-						<h4 className="text-sm font-semibold text-white">Network</h4>
+						<h4 className="text-sm font-semibold text-zinc-50">Network</h4>
 						<p className="text-xs text-zinc-500">Internet transit</p>
 					</div>
 					<div className="space-y-2">
@@ -238,7 +238,7 @@ export function SSRDeepDive() {
 									}`}
 									onClick={() => handleStepClick(globalIndex)}
 								>
-									<div className="text-xs font-semibold text-white mb-1">
+									<div className="text-xs font-semibold text-zinc-50 mb-1">
 										{step.label}
 									</div>
 									{isActive && (
@@ -259,7 +259,7 @@ export function SSRDeepDive() {
 				<div className="p-4 rounded-xl border border-zinc-700 bg-zinc-800/30">
 					<div className="text-center mb-4">
 						<div className="text-3xl mb-2">🖥️</div>
-						<h4 className="text-sm font-semibold text-white">Server</h4>
+						<h4 className="text-sm font-semibold text-zinc-50">Server</h4>
 						<p className="text-xs text-zinc-500">Origin backend</p>
 					</div>
 					<div className="space-y-2">
@@ -287,7 +287,7 @@ export function SSRDeepDive() {
 									}}
 									onClick={() => handleStepClick(globalIndex)}
 								>
-									<div className="text-xs font-semibold text-white mb-1">
+									<div className="text-xs font-semibold text-zinc-50 mb-1">
 										{step.label}
 									</div>
 									<div className="text-[10px] text-zinc-400">
@@ -321,7 +321,7 @@ export function SSRDeepDive() {
 									}`}
 									style={{
 										backgroundColor:
-											isPast || isActive ? step.color : "#3f3f46",
+											isPast || isActive ? step.color : "var(--color-zinc-700)",
 										borderColor: step.color,
 									}}
 									animate={{
@@ -334,7 +334,7 @@ export function SSRDeepDive() {
 					{/* Progress Line */}
 					<div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-0.5 bg-zinc-700">
 						<motion.div
-							className="h-full bg-violet-500"
+							className="h-full bg-violet-500 text-on-accent"
 							style={{
 								width: `${(currentStep / (SSR_STEPS.length - 1)) * 100}%`,
 							}}

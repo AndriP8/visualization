@@ -49,7 +49,7 @@ function Scatter({
 	const sn = selected !== null ? neighbors[selected] : [];
 	return (
 		<div className="bg-zinc-950 border border-zinc-800 rounded-lg p-4">
-			<p className="text-sm font-semibold text-white">{title}</p>
+			<p className="text-sm font-semibold text-zinc-50">{title}</p>
 			<p className="text-xs text-zinc-500 mb-3">{subtitle}</p>
 			<svg
 				viewBox={`0 0 ${VIEWBOX.w} ${VIEWBOX.h}`}
@@ -99,7 +99,13 @@ function Scatter({
 								initial={{ r: 0 }}
 								animate={{ r: isSel ? 8 : isNb ? 6 : 5 }}
 								transition={{ duration: 0.2 }}
-								fill={isSel ? "#fff" : isNb ? accent : "rgba(161,161,170,0.7)"}
+								fill={
+									isSel
+										? "#fff"
+										: isNb
+											? accent
+											: "color-mix(in oklab, var(--color-zinc-400) 70%, transparent)"
+								}
 								stroke={accent}
 								strokeWidth={isSel ? 2 : 1}
 							/>
@@ -155,7 +161,7 @@ export function ModelComparisonDemo() {
 						neighbors={COMPARISON_MINILM_NEIGHBORS}
 						selected={selected}
 						onSelect={setSelected}
-						accent="#22d3ee"
+						accent="var(--color-cyan-400)"
 					/>
 					<Scatter
 						title={MODEL_INFO.bge.name}
@@ -164,7 +170,7 @@ export function ModelComparisonDemo() {
 						neighbors={COMPARISON_MPNET_NEIGHBORS}
 						selected={selected}
 						onSelect={setSelected}
-						accent="#a78bfa"
+						accent="var(--color-violet-400)"
 					/>
 				</div>
 

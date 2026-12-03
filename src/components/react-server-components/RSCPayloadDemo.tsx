@@ -219,7 +219,7 @@ export function RSCPayloadDemo() {
 									setPreset(key);
 									setSelectedRow(null);
 								}}
-								className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${preset === key ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" : "bg-zinc-800 text-zinc-400 border-zinc-700 hover:text-white"}`}
+								className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${preset === key ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" : "bg-zinc-800 text-zinc-400 border-zinc-700 hover:text-zinc-50"}`}
 							>
 								{cfg.label}
 							</button>
@@ -241,7 +241,7 @@ export function RSCPayloadDemo() {
 							key={v}
 							type="button"
 							onClick={() => setMode(v)}
-							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === v ? "bg-zinc-700 text-white" : "text-zinc-400 hover:text-white"}`}
+							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === v ? "bg-zinc-700 text-zinc-50" : "text-zinc-400 hover:text-zinc-50"}`}
 						>
 							{label}
 						</button>

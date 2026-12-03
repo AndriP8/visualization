@@ -124,7 +124,7 @@ function ChoiceCard({
 					<div className="mt-1 text-xs text-zinc-500">{detail}</div>
 				</div>
 				<span
-					className={`mt-1 h-4 w-4 rounded border ${active ? (accent === "cyan" ? "border-cyan-400 bg-cyan-400" : "border-violet-400 bg-violet-400") : "border-zinc-600"}`}
+					className={`mt-1 h-4 w-4 rounded border ${active ? (accent === "cyan" ? "border-cyan-400 bg-cyan-400 text-on-accent" : "border-violet-400 bg-violet-400 text-on-accent") : "border-zinc-600"} text-on-accent`}
 				/>
 			</div>
 		</button>

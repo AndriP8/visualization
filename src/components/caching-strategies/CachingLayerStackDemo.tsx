@@ -224,7 +224,7 @@ export function CachingLayerStackDemo() {
 						className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
 							sim.running
 								? "bg-zinc-700 text-zinc-300 hover:bg-zinc-600"
-								: "bg-violet-600 hover:bg-violet-500 text-white"
+								: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 						}`}
 					>
 						{match({ running: sim.running, done: sim.done })
@@ -268,7 +268,7 @@ export function CachingLayerStackDemo() {
 												layoutId="request-ball"
 												initial={{ scale: 0 }}
 												animate={{ scale: 1 }}
-												className="absolute w-6 h-6 rounded-full bg-white shadow-[0_0_12px_white] z-20"
+												className="absolute w-6 h-6 rounded-full bg-violet-400 shadow-lg shadow-violet-500/50 z-20 text-on-accent"
 											/>
 										)}
 										{!isBallHere && (
@@ -284,7 +284,7 @@ export function CachingLayerStackDemo() {
 										}}
 										className={`flex-1 flex items-center gap-4 px-4 py-3 rounded-xl border transition-colors ${layer.bgColor} ${layer.borderColor} ${
 											status === "hit" ? "ring-2 ring-green-500/40" : ""
-										} ${status === "active" ? "ring-2 ring-white/20" : ""}`}
+										} ${status === "active" ? "ring-2 ring-zinc-500/50" : ""}`}
 									>
 										{/* Layer info */}
 										<div className="flex-1 min-w-0">
@@ -365,7 +365,7 @@ export function CachingLayerStackDemo() {
 						</h4>
 						<div className="space-y-2.5 text-sm text-zinc-400">
 							<div className="flex gap-2.5">
-								<span className="text-white mt-0.5">→</span>
+								<span className="text-zinc-50 mt-0.5">→</span>
 								<p>
 									Toggle each layer between{" "}
 									<span className="text-green-400 font-medium">🔥 warm</span>{" "}
@@ -375,7 +375,7 @@ export function CachingLayerStackDemo() {
 								</p>
 							</div>
 							<div className="flex gap-2.5">
-								<span className="text-white mt-0.5">→</span>
+								<span className="text-zinc-50 mt-0.5">→</span>
 								<p>
 									The request ball drops through each layer. A{" "}
 									<span className="text-green-400 font-medium">warm</span> layer
@@ -385,7 +385,7 @@ export function CachingLayerStackDemo() {
 								</p>
 							</div>
 							<div className="flex gap-2.5">
-								<span className="text-white mt-0.5">→</span>
+								<span className="text-zinc-50 mt-0.5">→</span>
 								<p>
 									The cumulative latency grows with each miss — reaching the DB
 									costs ~

@@ -175,7 +175,7 @@ export function DeferredValueDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "immediate"
 									? "bg-red-500/20 text-red-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							Immediate
@@ -189,7 +189,7 @@ export function DeferredValueDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "deferred"
 									? "bg-emerald-500/20 text-emerald-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							Deferred
@@ -213,7 +213,7 @@ export function DeferredValueDemo() {
 					value={query}
 					onChange={(e) => handleInput(e.target.value)}
 					placeholder="Type fast (try 'useEffect', 'useState')..."
-					className="w-full px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+					className="w-full px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-50 placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
 				/>
 
 				{/* Live divergence tracker */}
@@ -223,7 +223,7 @@ export function DeferredValueDemo() {
 							<span className="text-zinc-500">Input:</span>
 							<code className="text-violet-300 font-mono">"{query}"</code>
 						</div>
-						<div className="text-zinc-700">→</div>
+						<div className="text-zinc-500">→</div>
 						<div className="flex items-center gap-2">
 							<span className="text-zinc-500">List filtering:</span>
 							<code
@@ -234,7 +234,7 @@ export function DeferredValueDemo() {
 								"{deferredQuery}"
 							</code>
 							{isStale && (
-								<span className="text-amber-500/70 text-[10px]">
+								<span className="text-amber-500 text-[10px]">
 									(deferred value catching up...)
 								</span>
 							)}
@@ -259,7 +259,7 @@ export function DeferredValueDemo() {
 									.map((e) => (
 										<motion.div
 											key={e.id}
-											className="absolute top-1 w-1.5 h-6 bg-violet-500 rounded-full"
+											className="absolute top-1 w-1.5 h-6 bg-violet-500 rounded-full text-on-accent"
 											style={{
 												left: `${(e.timestamp / maxTime) * 95 + 5}%`,
 											}}
@@ -279,7 +279,7 @@ export function DeferredValueDemo() {
 									.map((e) => (
 										<motion.div
 											key={e.id}
-											className="absolute bottom-1 w-1.5 h-6 bg-emerald-500 rounded-full"
+											className="absolute bottom-1 w-1.5 h-6 bg-emerald-500 rounded-full text-on-accent"
 											style={{
 												left: `${(e.timestamp / maxTime) * 95 + 5}%`,
 											}}

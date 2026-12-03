@@ -342,7 +342,7 @@ export function RealTimeStrategiesDemo() {
 						{/* Stock price widget */}
 						<div className="bg-zinc-900 border border-zinc-700 rounded-xl p-6">
 							<div className="text-xs text-zinc-500 mb-2">ACME Stock Price</div>
-							<div className="text-4xl font-bold text-white mb-4">
+							<div className="text-4xl font-bold text-zinc-50 mb-4">
 								${stockPrice}
 							</div>
 							<div className="h-24 bg-zinc-800 rounded flex items-end gap-1 px-2 overflow-hidden">
@@ -351,7 +351,7 @@ export function RealTimeStrategiesDemo() {
 										key={act.id}
 										initial={{ height: 0 }}
 										animate={{ height: `${20 + Math.random() * 80}%` }}
-										className="w-2 bg-cyan-400 rounded-t"
+										className="w-2 bg-cyan-400 rounded-t text-on-accent"
 									/>
 								))}
 							</div>
@@ -361,19 +361,19 @@ export function RealTimeStrategiesDemo() {
 						<div className="grid grid-cols-3 gap-3">
 							<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 								<div className="text-xs text-zinc-500 mb-1">Latency</div>
-								<div className="text-lg font-bold text-white">
+								<div className="text-lg font-bold text-zinc-50">
 									{strategy.latency}
 								</div>
 							</div>
 							<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 								<div className="text-xs text-zinc-500 mb-1">Bandwidth</div>
-								<div className="text-lg font-bold text-white">
+								<div className="text-lg font-bold text-zinc-50">
 									{strategy.bandwidth}
 								</div>
 							</div>
 							<div className="bg-zinc-900 border border-zinc-700 rounded-lg p-3">
 								<div className="text-xs text-zinc-500 mb-1">Time</div>
-								<div className="text-lg font-bold text-white">
+								<div className="text-lg font-bold text-zinc-50">
 									{elapsedTime}s
 								</div>
 							</div>
@@ -427,7 +427,7 @@ export function RealTimeStrategiesDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								running
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-violet-600 hover:bg-violet-500 text-white"
+									: "bg-violet-600 hover:bg-violet-500 text-on-accent"
 							}`}
 						>
 							{running ? "⏹ Stop" : "▶ Start Monitoring"}

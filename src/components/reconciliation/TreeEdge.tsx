@@ -9,11 +9,11 @@ interface TreeEdgeProps {
 }
 
 const STATUS_STROKE: Record<string, string> = {
-	unchanged: "#3f3f46",
-	updated: "#ca8a04",
-	added: "#16a34a",
-	removed: "#dc2626",
-	destroyed: "#991b1b",
+	unchanged: "var(--color-zinc-700)",
+	updated: "var(--color-yellow-600)",
+	added: "var(--color-green-600)",
+	removed: "var(--color-red-600)",
+	destroyed: "var(--color-red-800)",
 };
 
 export function TreeEdge({

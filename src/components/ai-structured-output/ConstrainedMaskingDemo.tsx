@@ -272,7 +272,7 @@ export function ConstrainedMaskingDemo() {
 							type="button"
 							onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
 							disabled={stepIdx === 0}
-							className="px-3 py-1 rounded-md text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300 disabled:opacity-40 hover:text-white"
+							className="px-3 py-1 rounded-md text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300 disabled:opacity-40 hover:text-zinc-50"
 						>
 							← Prev
 						</button>
@@ -303,7 +303,7 @@ export function ConstrainedMaskingDemo() {
 					<div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">
 						Prefix Generated (After Step #{stepIdx + 1} Selection)
 					</div>
-					<div className="rounded-md border border-zinc-800 bg-[#121212] p-3 font-mono text-sm">
+					<div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 font-mono text-sm">
 						<span className="text-emerald-200 font-semibold">
 							{step.emittedAfter}
 						</span>
@@ -363,9 +363,9 @@ export function ConstrainedMaskingDemo() {
 										<motion.div
 											className={`absolute inset-y-0 left-0 ${
 												isPick
-													? "bg-emerald-400"
+													? "bg-emerald-400 text-on-accent"
 													: isAllowed
-														? "bg-cyan-500/60"
+														? "bg-cyan-500/60 text-on-accent"
 														: "bg-zinc-800"
 											}`}
 											initial={false}
@@ -388,11 +388,11 @@ export function ConstrainedMaskingDemo() {
 								Raw Logits Softmax
 							</span>
 							<span className="inline-flex items-center gap-1.5">
-								<span className="inline-block w-3 h-2 bg-cyan-500/60 rounded-sm" />
+								<span className="inline-block w-3 h-2 bg-cyan-500/60 rounded-sm text-on-accent" />
 								After Grammar Mask &amp; Renormalize
 							</span>
 							<span className="inline-flex items-center gap-1.5">
-								<span className="inline-block w-3 h-2 bg-emerald-400 rounded-sm" />
+								<span className="inline-block w-3 h-2 bg-emerald-400 rounded-sm text-on-accent" />
 								Selected Token
 							</span>
 						</div>

@@ -197,15 +197,15 @@ export function ContextConfusionDemo() {
 								</span>
 								<div className="flex items-center gap-3 text-[10px] font-mono">
 									<span className="flex items-center gap-1 text-indigo-400">
-										<span className="w-2 h-2 rounded-full bg-indigo-500" />
+										<span className="w-2 h-2 rounded-full bg-indigo-500 text-on-accent" />
 										System
 									</span>
 									<span className="flex items-center gap-1 text-zinc-400">
-										<span className="w-2 h-2 rounded-full bg-zinc-500" />
+										<span className="w-2 h-2 rounded-full bg-zinc-500 text-on-accent" />
 										User
 									</span>
 									<span className="flex items-center gap-1 text-rose-400">
-										<span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+										<span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse text-on-accent" />
 										Injected
 									</span>
 								</div>
@@ -243,13 +243,13 @@ export function ContextConfusionDemo() {
 								<div className="h-2 w-full bg-zinc-900 rounded-full overflow-hidden flex">
 									<div
 										style={{ width: `${active.attentionShift.systemWeight}%` }}
-										className="bg-indigo-500 transition-all duration-500"
+										className="bg-indigo-500 transition-all duration-500 text-on-accent"
 									/>
 									<div
 										style={{
 											width: `${active.attentionShift.injectedWeight}%`,
 										}}
-										className="bg-rose-500 transition-all duration-500"
+										className="bg-rose-500 transition-all duration-500 text-on-accent"
 									/>
 								</div>
 							</div>

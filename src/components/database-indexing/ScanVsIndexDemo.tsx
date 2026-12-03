@@ -256,7 +256,7 @@ export function ScanVsIndexDemo() {
 					{/* Progress bar */}
 					<div className="h-1 rounded-full bg-zinc-800 mb-3 overflow-hidden">
 						<motion.div
-							className="h-full bg-red-500/60 rounded-full"
+							className="h-full bg-red-500/60 rounded-full text-on-accent"
 							animate={{
 								width: `${(rowsScanned / TABLE_DATA.length) * 100}%`,
 							}}
@@ -310,7 +310,7 @@ export function ScanVsIndexDemo() {
 						{/* Connector */}
 						<div className="flex justify-center">
 							<div
-								className={`w-px h-5 transition-colors duration-300 ${indexPhase !== "idle" ? "bg-amber-400/60" : "bg-zinc-700"}`}
+								className={`w-px h-5 transition-colors duration-300 ${indexPhase !== "idle" ? "bg-amber-400/60 text-on-accent" : "bg-zinc-700"}`}
 							/>
 						</div>
 						{/* Internal */}
@@ -323,7 +323,7 @@ export function ScanVsIndexDemo() {
 						{/* Connector */}
 						<div className="flex justify-center">
 							<div
-								className={`w-px h-5 transition-colors duration-300 ${indexPhase === "leaf" || indexPhase === "done" ? "bg-amber-400/60" : "bg-zinc-700"}`}
+								className={`w-px h-5 transition-colors duration-300 ${indexPhase === "leaf" || indexPhase === "done" ? "bg-amber-400/60 text-on-accent" : "bg-zinc-700"}`}
 							/>
 						</div>
 						{/* Leaf */}
@@ -341,7 +341,7 @@ export function ScanVsIndexDemo() {
 									animate={{ opacity: 1 }}
 									className="flex flex-col items-center gap-1"
 								>
-									<div className="w-px h-4 bg-teal-400/60" />
+									<div className="w-px h-4 bg-teal-400/60 text-on-accent" />
 									<div className="px-3 py-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 text-xs font-mono text-teal-300 text-center">
 										→ Row #{(targetIndex >= 0 ? targetIndex : 0) + 1} (direct
 										access)

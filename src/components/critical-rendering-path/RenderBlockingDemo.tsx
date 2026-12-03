@@ -26,7 +26,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "html",
 		label: "HTML Parsing",
 		shortLabel: "HTML",
-		color: "#60a5fa",
+		color: "var(--color-blue-400)",
 		blockingType: "none",
 		description:
 			"The browser parses HTML in a streaming fashion — it can start processing before receiving the full document.",
@@ -35,7 +35,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "css",
 		label: '<link rel="stylesheet">',
 		shortLabel: "CSS",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		blockingType: "render-blocking",
 		description:
 			"CSS is render-blocking: the browser pauses rendering until the stylesheet is downloaded and processed. However, the parser can continue looking for other resources while waiting.",
@@ -44,7 +44,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "js-sync",
 		label: "<script src>",
 		shortLabel: "JS (sync)",
-		color: "#ef4444",
+		color: "var(--color-red-500)",
 		blockingType: "parser-blocking",
 		description:
 			"Synchronous scripts are parser-blocking: the HTML parser is completely stopped until the script is downloaded, parsed, and executed. This is worse than render-blocking — nothing else can proceed. Parser-blocking resources are also implicitly render-blocking.",
@@ -53,7 +53,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "js-defer",
 		label: "<script defer>",
 		shortLabel: "JS (defer)",
-		color: "#a78bfa",
+		color: "var(--color-violet-400)",
 		blockingType: "none",
 		description:
 			"Deferred scripts download in parallel with HTML parsing and execute in order after the DOM is fully parsed. They don't block parsing or rendering.",
@@ -62,7 +62,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "js-async",
 		label: "<script async>",
 		shortLabel: "JS (async)",
-		color: "#34d399",
+		color: "var(--color-emerald-400)",
 		blockingType: "none",
 		description:
 			"Async scripts download in parallel and execute as soon as ready (no guaranteed order). They briefly pause the parser during execution but don't block initial rendering.",
@@ -71,7 +71,7 @@ const ALL_RESOURCES: TimelineResource[] = [
 		id: "css-preload",
 		label: '<link rel="preload">',
 		shortLabel: "Preload",
-		color: "#22d3ee",
+		color: "var(--color-cyan-400)",
 		blockingType: "none",
 		description:
 			"Preload hints tell the browser to fetch a resource early without blocking rendering or parsing. Useful for fonts, images, or critical resources discovered late in the HTML.",
@@ -254,7 +254,7 @@ export function RenderBlockingDemo() {
 				<div className="flex items-start gap-3">
 					<div className="flex-1 space-y-1.5">
 						<div className="flex items-center gap-2">
-							<span className="w-2.5 h-2.5 rounded-sm bg-amber-400" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-amber-400 text-on-accent" />
 							<span className="text-xs font-semibold text-amber-400">
 								Render-blocking
 							</span>
@@ -269,7 +269,7 @@ export function RenderBlockingDemo() {
 					</div>
 					<div className="flex-1 space-y-1.5">
 						<div className="flex items-center gap-2">
-							<span className="w-2.5 h-2.5 rounded-sm bg-red-400" />
+							<span className="w-2.5 h-2.5 rounded-sm bg-red-400 text-on-accent" />
 							<span className="text-xs font-semibold text-red-400">
 								Parser-blocking
 							</span>
@@ -298,14 +298,16 @@ export function RenderBlockingDemo() {
 							onClick={() => toggleResource(resource.id)}
 							className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all border flex items-center gap-2 ${
 								isOn
-									? "border-white/20 bg-zinc-800 text-white"
+									? "border-zinc-500/50 bg-zinc-800 text-zinc-50"
 									: "border-zinc-800 bg-zinc-900/50 text-zinc-600"
 							}`}
 						>
 							<span
 								className="w-2.5 h-2.5 rounded-sm"
 								style={{
-									backgroundColor: isOn ? resource.color : "#3f3f46",
+									backgroundColor: isOn
+										? resource.color
+										: "var(--color-zinc-700)",
 								}}
 							/>
 							{resource.label}
@@ -358,7 +360,7 @@ export function RenderBlockingDemo() {
 										}}
 										className="absolute top-0 h-full rounded"
 										style={{
-											backgroundColor: `${bar.resource.color}33`,
+											backgroundColor: `color-mix(in oklab, ${bar.resource.color} 20%, transparent)`,
 											borderLeft: `3px solid ${bar.resource.color}`,
 										}}
 									>
@@ -392,17 +394,12 @@ export function RenderBlockingDemo() {
 											}}
 											className="absolute top-0 h-full rounded"
 											style={{
-												backgroundColor: `${bar.resource.color}55`,
+												backgroundColor: `color-mix(in oklab, ${bar.resource.color} 33%, transparent)`,
 												borderLeft: `2px dashed ${bar.resource.color}`,
 											}}
 										>
 											<div className="absolute inset-0 flex items-center justify-center">
-												<span
-													className="text-[9px] font-mono"
-													style={{
-														color: bar.resource.color,
-													}}
-												>
+												<span className="text-[9px] font-mono text-zinc-50">
 													exec
 												</span>
 											</div>
@@ -425,9 +422,9 @@ export function RenderBlockingDemo() {
 										left: `${(firstPaint / totalWidth) * 100}%`,
 									}}
 									transition={{ duration: 0.5, delay: 0.6 }}
-									className="absolute top-0 h-full w-0.5 bg-emerald-400"
+									className="absolute top-0 h-full w-0.5 bg-emerald-400 text-on-accent"
 								>
-									<div className="absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-emerald-400" />
+									<div className="absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-emerald-400 text-on-accent" />
 									<motion.span
 										initial={{ opacity: 0 }}
 										animate={{ opacity: 1 }}

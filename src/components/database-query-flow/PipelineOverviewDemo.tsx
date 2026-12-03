@@ -159,7 +159,7 @@ export function PipelineOverviewDemo() {
 									<div className="h-8 w-1 flex flex-col justify-center items-center my-1 relative">
 										{/* Animated dot moving down the line */}
 										<motion.div
-											className="absolute w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"
+											className="absolute w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] text-on-accent"
 											animate={{
 												y: [-16, 16],
 												opacity: [0, 1, 0],

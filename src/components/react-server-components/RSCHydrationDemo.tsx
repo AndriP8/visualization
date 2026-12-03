@@ -193,11 +193,23 @@ export function RSCHydrationDemo() {
 									className={`h-1.5 rounded-full transition-all duration-500 ${
 										PHASE_SEQUENCE.indexOf(phase) >= PHASE_SEQUENCE.indexOf(p)
 											? match(p)
-													.with("streaming", () => "bg-cyan-400 w-16")
-													.with("reconciling", () => "bg-amber-400 w-16")
-													.with("hydrating", () => "bg-violet-400 w-16")
-													.with("done", () => "bg-emerald-400 w-16")
-													.otherwise(() => "bg-zinc-600 w-8")
+													.with(
+														"streaming",
+														() => "bg-cyan-400 w-16 text-on-accent",
+													)
+													.with(
+														"reconciling",
+														() => "bg-amber-400 w-16 text-on-accent",
+													)
+													.with(
+														"hydrating",
+														() => "bg-violet-400 w-16 text-on-accent",
+													)
+													.with(
+														"done",
+														() => "bg-emerald-400 w-16 text-on-accent",
+													)
+													.otherwise(() => "bg-zinc-600 w-8 text-on-accent")
 											: "bg-zinc-700 w-8"
 									}`}
 								/>
@@ -227,7 +239,7 @@ export function RSCHydrationDemo() {
 							<button
 								type="button"
 								onClick={clearAll}
-								className="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-400 border border-zinc-700 text-sm hover:text-white transition-colors"
+								className="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-400 border border-zinc-700 text-sm hover:text-zinc-50 transition-colors"
 							>
 								Reset
 							</button>
@@ -273,7 +285,7 @@ export function RSCHydrationDemo() {
 									)}
 								</AnimatePresence>
 								{visibleChunks.size === 0 && (
-									<p className="text-zinc-700 text-xs italic">
+									<p className="text-zinc-500 text-xs italic">
 										waiting for payload…
 									</p>
 								)}
@@ -416,14 +428,14 @@ export function RSCHydrationDemo() {
 						<button
 							type="button"
 							onClick={() => setNavMode("rsc")}
-							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${navMode === "rsc" ? "bg-emerald-500/20 text-emerald-400" : "text-zinc-400 hover:text-white"}`}
+							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${navMode === "rsc" ? "bg-emerald-500/20 text-emerald-400" : "text-zinc-400 hover:text-zinc-50"}`}
 						>
 							RSC Navigation
 						</button>
 						<button
 							type="button"
 							onClick={() => setNavMode("full")}
-							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${navMode === "full" ? "bg-red-500/20 text-red-400" : "text-zinc-400 hover:text-white"}`}
+							className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors ${navMode === "full" ? "bg-red-500/20 text-red-400" : "text-zinc-400 hover:text-zinc-50"}`}
 						>
 							Full Page Nav
 						</button>
@@ -439,7 +451,7 @@ export function RSCHydrationDemo() {
 									type="text"
 									value={formValue}
 									onChange={(e) => setFormValue(e.target.value)}
-									className="w-full bg-zinc-800 border border-zinc-600 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-violet-500"
+									className="w-full bg-zinc-800 border border-zinc-600 rounded px-3 py-1.5 text-sm text-zinc-50 focus:outline-none focus:border-violet-500"
 								/>
 							</div>
 							<div>

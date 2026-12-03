@@ -187,7 +187,7 @@ export function TTFBDemo() {
 					type="button"
 					onClick={running ? reset : runScenario}
 					disabled={running}
-					className="px-6 py-2 rounded-lg bg-violet-500 text-white font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
+					className="px-6 py-2 rounded-lg bg-violet-500 text-on-accent font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
 				>
 					{running ? "Running..." : "Run Scenario"}
 				</button>
@@ -205,7 +205,9 @@ export function TTFBDemo() {
 						>
 							{/* Browser (starting point) */}
 							<div className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-center">
-								<div className="text-sm font-semibold text-white">Browser</div>
+								<div className="text-sm font-semibold text-zinc-50">
+									Browser
+								</div>
 								<div className="text-xs text-zinc-500 mt-1">
 									Request initiated
 								</div>
@@ -229,7 +231,7 @@ export function TTFBDemo() {
 													animate={{ y: 0, opacity: 1 }}
 													exit={{ y: 30, opacity: 0 }}
 													transition={{ duration: 0.3 }}
-													className="absolute left-1/2 -translate-x-1/2 -top-6 w-4 h-4 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 z-10"
+													className="absolute left-1/2 -translate-x-1/2 -top-6 w-4 h-4 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 z-10 text-on-accent"
 												/>
 											)}
 										</AnimatePresence>
@@ -238,21 +240,21 @@ export function TTFBDemo() {
 										<motion.div
 											animate={{
 												borderColor: isActive
-													? "rgb(251 191 36)"
+													? "var(--color-amber-400)"
 													: isPassed
-														? "rgb(34 197 94 / 0.3)"
-														: "rgb(63 63 70)",
+														? "color-mix(in oklab, var(--color-green-500) 30%, transparent)"
+														: "var(--color-zinc-700)",
 												backgroundColor: isActive
-													? "rgb(139 92 246 / 0.2)"
+													? "color-mix(in oklab, var(--color-violet-500) 20%, transparent)"
 													: isPassed
-														? "rgb(34 197 94 / 0.1)"
-														: "rgb(24 24 27)",
+														? "color-mix(in oklab, var(--color-green-500) 10%, transparent)"
+														: "var(--color-zinc-900)",
 											}}
 											className="w-full px-4 py-3 border rounded-lg transition-all"
 										>
 											<div className="flex items-center justify-between">
 												<div>
-													<div className="text-sm font-semibold text-white">
+													<div className="text-sm font-semibold text-zinc-50">
 														{layer.name}
 													</div>
 													<div className="text-xs text-zinc-500 mt-1">
@@ -263,7 +265,7 @@ export function TTFBDemo() {
 													<motion.div
 														initial={{ scale: 0 }}
 														animate={{ scale: 1 }}
-														className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-white text-xs"
+														className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-on-accent text-xs"
 													>
 														✓
 													</motion.div>
@@ -359,17 +361,17 @@ export function TTFBDemo() {
 					{/* Threshold guide */}
 					<div className="flex gap-4 text-xs">
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-green-500" />
+							<div className="w-3 h-3 rounded-full bg-green-500 text-on-accent" />
 							<span className="text-zinc-400">Good: ≤800ms</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-yellow-500" />
+							<div className="w-3 h-3 rounded-full bg-yellow-500 text-on-accent" />
 							<span className="text-zinc-400">
 								Needs Improvement: 800-1800ms
 							</span>
 						</div>
 						<div className="flex items-center gap-2">
-							<div className="w-3 h-3 rounded-full bg-rose-500" />
+							<div className="w-3 h-3 rounded-full bg-rose-500 text-on-accent" />
 							<span className="text-zinc-400">Poor: &gt;1800ms</span>
 						</div>
 					</div>

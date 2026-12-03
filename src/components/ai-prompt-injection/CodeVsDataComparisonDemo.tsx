@@ -205,7 +205,7 @@ export function CodeVsDataComparisonDemo() {
 						</div>
 
 						{/* Architectural Conclusion */}
-						<div className="rounded-xl border border-indigo-900/30 bg-indigo-950/20 p-4 space-y-2 text-xs text-indigo-200/90 leading-relaxed">
+						<div className="rounded-xl border border-indigo-900/30 bg-indigo-950/20 p-4 space-y-2 text-xs text-indigo-200 leading-relaxed">
 							<span className="font-semibold text-indigo-300">
 								Engineering Conclusion:{" "}
 							</span>

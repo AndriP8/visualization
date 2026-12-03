@@ -301,10 +301,10 @@ export function JudgeRubricEvaluatorDemo() {
 										<motion.div
 											className={`h-full ${
 												percentage >= 80
-													? "bg-emerald-500"
+													? "bg-emerald-500 text-on-accent"
 													: percentage >= 60
-														? "bg-amber-500"
-														: "bg-rose-500"
+														? "bg-amber-500 text-on-accent"
+														: "bg-rose-500 text-on-accent"
 											}`}
 											initial={{ width: 0 }}
 											animate={{ width: `${percentage}%` }}

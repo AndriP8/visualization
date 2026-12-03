@@ -94,7 +94,7 @@ export function ReasoningModelsDemo() {
 						</p>
 					</div>
 
-					<div className="p-3 bg-black/40 rounded-md border border-zinc-800 min-h-[160px] font-mono text-sm">
+					<div className="p-3 bg-zinc-950 rounded-md border border-zinc-800 min-h-[160px] font-mono text-sm">
 						<p className="text-xs text-emerald-400 mb-2 font-semibold uppercase tracking-wider">
 							Output Stream
 						</p>
@@ -113,14 +113,14 @@ export function ReasoningModelsDemo() {
 										key={`${line}-${isThought ? "thought" : "answer"}`}
 										initial={{ opacity: 0, x: -5 }}
 										animate={{ opacity: 1, x: 0 }}
-										className={`block ${isThinkTag ? "text-amber-500 font-bold" : ""} ${isThought ? "text-amber-200/70 border-l-2 border-amber-500/30 pl-2 my-1" : ""}`}
+										className={`block ${isThinkTag ? "text-amber-500 font-bold" : ""} ${isThought ? "text-amber-200 border-l-2 border-amber-500/30 pl-2 my-1" : ""}`}
 									>
 										{line}
 									</motion.span>
 								);
 							})}
 							{isGenerating && (
-								<span className="inline-block w-2 h-4 bg-emerald-500 animate-pulse mt-1" />
+								<span className="inline-block w-2 h-4 bg-emerald-500 animate-pulse mt-1 text-on-accent" />
 							)}
 						</div>
 					</div>

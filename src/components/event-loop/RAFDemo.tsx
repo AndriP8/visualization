@@ -13,28 +13,28 @@ const LOOP_PHASES: LoopPhase[] = [
 	{
 		id: "macrotask",
 		label: "Macrotask",
-		color: "#f97316",
+		color: "var(--color-orange-500)",
 		description:
 			"One macrotask (e.g. setTimeout callback, click handler, script) is picked from the task queue and executed.",
 	},
 	{
 		id: "microtasks",
 		label: "Microtasks",
-		color: "#22d3ee",
+		color: "var(--color-cyan-400)",
 		description:
 			"ALL microtasks are drained (Promise.then, queueMicrotask, MutationObserver). New microtasks added during this phase also run.",
 	},
 	{
 		id: "raf",
 		label: "rAF Callbacks",
-		color: "#34d399",
+		color: "var(--color-emerald-400)",
 		description:
 			"requestAnimationFrame callbacks run here — after microtasks, before the browser renders. Only callbacks queued before this point run (not ones added during).",
 	},
 	{
 		id: "render",
 		label: "Style / Layout / Paint",
-		color: "#ec4899",
+		color: "var(--color-pink-500)",
 		description:
 			"The browser recalculates styles, performs layout (reflow), and paints pixels to the screen. This may be skipped if there are no visual changes.",
 	},
@@ -69,7 +69,7 @@ function LoopDiagram({
 				cy={cy}
 				r={r}
 				fill="none"
-				stroke="#27272a"
+				stroke="var(--color-zinc-800)"
 				strokeWidth={2}
 				strokeDasharray="6 3"
 			/>
@@ -78,7 +78,7 @@ function LoopDiagram({
 			<motion.path
 				d={`M ${cx + r - 5} ${cy - 15} L ${cx + r} ${cy - 5} L ${cx + r - 10} ${cy - 5}`}
 				fill="none"
-				stroke="#52525b"
+				stroke="var(--color-zinc-600)"
 				strokeWidth={1.5}
 				animate={{ opacity: [0.3, 1, 0.3] }}
 				transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
@@ -100,7 +100,7 @@ function LoopDiagram({
 							cx={x}
 							cy={y}
 							r={isActive ? 28 : 22}
-							fill={isActive ? `${phase.color}33` : "#18181b"}
+							fill={isActive ? `${phase.color}33` : "var(--color-zinc-900)"}
 							stroke={phase.color}
 							strokeWidth={isActive ? 2.5 : 1.5}
 							animate={{
@@ -123,7 +123,7 @@ function LoopDiagram({
 							y={y + 1}
 							textAnchor="middle"
 							dominantBaseline="middle"
-							fill={isActive ? phase.color : "#a1a1aa"}
+							fill={isActive ? phase.color : "var(--color-zinc-400)"}
 							fontSize={8}
 							fontWeight={isActive ? "700" : "500"}
 							fontFamily="system-ui"
@@ -139,7 +139,7 @@ function LoopDiagram({
 				x={cx}
 				y={cy - 6}
 				textAnchor="middle"
-				fill="#52525b"
+				fill="var(--color-zinc-600)"
 				fontSize={10}
 				fontFamily="system-ui"
 			>
@@ -149,7 +149,7 @@ function LoopDiagram({
 				x={cx}
 				y={cy + 8}
 				textAnchor="middle"
-				fill="#52525b"
+				fill="var(--color-zinc-600)"
 				fontSize={10}
 				fontFamily="system-ui"
 			>
@@ -227,7 +227,7 @@ function AnimationComparison() {
 					<div className="h-6 bg-zinc-800/50 rounded relative overflow-hidden">
 						<div
 							ref={setTimeoutRef}
-							className="absolute top-0.5 left-0 w-5 h-5 rounded bg-orange-500"
+							className="absolute top-0.5 left-0 w-5 h-5 rounded bg-orange-500 text-on-accent"
 						/>
 					</div>
 				</div>
@@ -239,7 +239,7 @@ function AnimationComparison() {
 					<div className="h-6 bg-zinc-800/50 rounded relative overflow-hidden">
 						<div
 							ref={rafRef}
-							className="absolute top-0.5 left-0 w-5 h-5 rounded bg-emerald-500"
+							className="absolute top-0.5 left-0 w-5 h-5 rounded bg-emerald-500 text-on-accent"
 						/>
 					</div>
 				</div>
@@ -317,7 +317,9 @@ export function RAFDemo() {
 									setActivePhase(-1);
 								}}
 								className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-									hasRaf ? "bg-emerald-500" : "bg-zinc-600"
+									hasRaf
+										? "bg-emerald-500 text-on-accent"
+										: "bg-zinc-600 text-on-accent"
 								}`}
 							>
 								<span

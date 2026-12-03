@@ -267,7 +267,7 @@ export function PreventionMatrixDemo() {
 										<button
 											type="button"
 											onClick={() => toggleExpanded(c.id)}
-											className="flex-1 text-left text-sm text-zinc-200 hover:text-white transition-colors"
+											className="flex-1 text-left text-sm text-zinc-200 hover:text-zinc-50 transition-colors"
 										>
 											{c.label}
 											<span className="ml-2 text-xs text-zinc-500">

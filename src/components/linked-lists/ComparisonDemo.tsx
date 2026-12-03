@@ -288,7 +288,7 @@ export function ComparisonDemo() {
 						</div>
 						{(activeOp === "insert-head" || activeOp === "insert-mid") &&
 							animStep >= 2 && (
-								<p className="mt-2 text-xs text-amber-300/80">
+								<p className="mt-2 text-xs text-amber-300">
 									E falls off the end of this fixed view — a real array would
 									grow to make room.
 								</p>

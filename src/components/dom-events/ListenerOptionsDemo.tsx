@@ -84,7 +84,8 @@ export function ListenerOptionsDemo() {
 						</button>
 						<div className="flex items-center gap-3 text-xs">
 							<span className="text-zinc-400">
-								Handler ran <strong className="text-white">{hits}</strong> time
+								Handler ran <strong className="text-zinc-50">{hits}</strong>{" "}
+								time
 								{hits === 1 ? "" : "s"}
 							</span>
 							{option === "signal" && (

@@ -275,11 +275,11 @@ export function RaceConditionsDemo() {
 											<motion.div
 												className={`absolute inset-y-0 left-0 rounded ${
 													req.cancelled
-														? "bg-zinc-600"
+														? "bg-zinc-600 text-on-accent"
 														: req.stale
-															? "bg-rose-500/70"
+															? "bg-rose-500/70 text-on-accent"
 															: req.resolvedAt
-																? "bg-emerald-500/70"
+																? "bg-emerald-500/70 text-on-accent"
 																: "bg-cyan-500/50"
 												}`}
 												initial={{ width: 0 }}

@@ -158,7 +158,7 @@ export function LCPDemo() {
 					type="button"
 					onClick={running ? reset : runScenario}
 					disabled={running}
-					className="px-6 py-2 rounded-lg bg-violet-500 text-white font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
+					className="px-6 py-2 rounded-lg bg-violet-500 text-on-accent font-semibold hover:bg-violet-600 disabled:opacity-50 transition-all"
 				>
 					{running ? "Running..." : "Run Scenario"}
 				</button>
@@ -171,7 +171,7 @@ export function LCPDemo() {
 							Viewport Simulation
 						</h4>
 						<div
-							className="relative bg-white rounded-lg overflow-hidden"
+							className="relative bg-white ring-1 ring-black/10 rounded-lg overflow-hidden"
 							style={{ aspectRatio: "16/9", maxWidth: "800px" }}
 						>
 							{/* Background */}
@@ -206,7 +206,7 @@ export function LCPDemo() {
 									<h1 className="text-3xl font-bold text-gray-900">
 										Welcome to Our Site
 									</h1>
-									<p className="text-gray-600 mt-2">
+									<p className="text-zinc-600 mt-2">
 										Experience the future of web
 									</p>
 								</motion.div>
@@ -231,7 +231,7 @@ export function LCPDemo() {
 									className="absolute inset-0 top-24 bg-linear-to-br from-blue-500 via-purple-500 to-pink-500 border-4 border-amber-400"
 								>
 									<div className="absolute inset-0 flex items-center justify-center">
-										<div className="text-white text-6xl font-bold drop-shadow-lg">
+										<div className="text-on-accent text-6xl font-bold drop-shadow-lg">
 											HERO
 										</div>
 									</div>
@@ -288,10 +288,10 @@ export function LCPDemo() {
 								<motion.div
 									initial={{ scaleX: 0 }}
 									animate={{ scaleX: 1 }}
-									className="absolute bottom-2 left-0 h-8 bg-violet-500 rounded-r"
+									className="absolute bottom-2 left-0 h-8 bg-violet-500 rounded-r text-on-accent"
 									style={{ width: `${Math.min((lcpTime / 4000) * 100, 100)}%` }}
 								>
-									<div className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-white">
+									<div className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-on-accent">
 										{lcpTime}ms
 									</div>
 								</motion.div>
@@ -308,16 +308,16 @@ export function LCPDemo() {
 							style={{
 								backgroundColor:
 									lcpTime <= 2500
-										? "rgb(34 197 94 / 0.1)"
+										? "color-mix(in oklab, var(--color-green-500) 10%, transparent)"
 										: lcpTime <= 4000
-											? "rgb(234 179 8 / 0.1)"
-											: "rgb(244 63 94 / 0.1)",
+											? "color-mix(in oklab, var(--color-yellow-500) 10%, transparent)"
+											: "color-mix(in oklab, var(--color-rose-500) 10%, transparent)",
 								borderColor:
 									lcpTime <= 2500
-										? "rgb(34 197 94 / 0.3)"
+										? "color-mix(in oklab, var(--color-green-500) 30%, transparent)"
 										: lcpTime <= 4000
-											? "rgb(234 179 8 / 0.3)"
-											: "rgb(244 63 94 / 0.3)",
+											? "color-mix(in oklab, var(--color-yellow-500) 30%, transparent)"
+											: "color-mix(in oklab, var(--color-rose-500) 30%, transparent)",
 							}}
 						>
 							<div>

@@ -267,7 +267,7 @@ export function OpenAddressingDemo() {
 						)}
 					</div>
 					{!tableClear && (
-						<p className="text-xs text-amber-400/80">
+						<p className="text-xs text-amber-400">
 							Reset to switch strategy — the current slots were placed using the
 							old walk pattern, so they would be unfindable under a new one.
 						</p>

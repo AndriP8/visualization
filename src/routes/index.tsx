@@ -646,7 +646,7 @@ function Index() {
 							transition={{ duration: 0.4, delay: 0.1 + groupIndex * 0.05 }}
 							className="mb-4"
 						>
-							<h3 className="text-xl font-bold text-white mb-1">
+							<h3 className="text-xl font-bold text-zinc-50 mb-1">
 								{group.title}
 							</h3>
 							<p className="text-zinc-400 text-sm">{group.description}</p>

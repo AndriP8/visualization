@@ -152,10 +152,10 @@ export function DecisionTreeDemo() {
 												<div
 													className={`w-2 h-2 rounded-full transition-colors ${
 														isAnswered
-															? "bg-green-400"
+															? "bg-green-400 text-on-accent"
 															: isCurrent
-																? "bg-violet-400 animate-pulse"
-																: "bg-zinc-600"
+																? "bg-violet-400 animate-pulse text-on-accent"
+																: "bg-zinc-600 text-on-accent"
 													}`}
 												/>
 												{idx < Object.keys(QUESTIONS).length - 1 && (
@@ -168,7 +168,7 @@ export function DecisionTreeDemo() {
 
 								{/* Question */}
 								<div className="text-center mb-8">
-									<h3 className="text-2xl font-semibold text-white mb-2">
+									<h3 className="text-2xl font-semibold text-zinc-50 mb-2">
 										{question.text}
 									</h3>
 								</div>
@@ -201,7 +201,7 @@ export function DecisionTreeDemo() {
 								{/* Result */}
 								<div className="text-center mb-8">
 									<div className="text-6xl mb-4">{result?.icon}</div>
-									<h3 className="text-3xl font-bold text-white mb-2">
+									<h3 className="text-3xl font-bold text-zinc-50 mb-2">
 										{result?.technology}
 									</h3>
 									<p className="text-zinc-400">{result?.description}</p>
@@ -222,12 +222,12 @@ export function DecisionTreeDemo() {
 												<>
 													<div className="flex items-center gap-2">
 														<span className="text-green-400">→</span>
-														<div className="w-24 h-1 bg-green-400 rounded" />
+														<div className="w-24 h-1 bg-green-400 rounded text-on-accent" />
 														<span className="text-green-400">→</span>
 													</div>
 													<div className="flex items-center gap-2">
 														<span className="text-cyan-400">←</span>
-														<div className="w-24 h-1 bg-cyan-400 rounded" />
+														<div className="w-24 h-1 bg-cyan-400 rounded text-on-accent" />
 														<span className="text-cyan-400">←</span>
 													</div>
 													<span className="text-xs text-zinc-500">
@@ -239,7 +239,7 @@ export function DecisionTreeDemo() {
 													<div className="w-24 h-1 bg-zinc-700 rounded" />
 													<div className="flex items-center gap-2">
 														<span className="text-cyan-400">←</span>
-														<div className="w-24 h-1 bg-cyan-400 rounded" />
+														<div className="w-24 h-1 bg-cyan-400 rounded text-on-accent" />
 														<span className="text-cyan-400">←</span>
 													</div>
 													<span className="text-xs text-zinc-500">
@@ -250,11 +250,11 @@ export function DecisionTreeDemo() {
 												<>
 													<div className="flex items-center gap-2">
 														<span className="text-amber-400">→</span>
-														<div className="w-24 h-1 bg-amber-400 rounded animate-pulse" />
+														<div className="w-24 h-1 bg-amber-400 rounded animate-pulse text-on-accent" />
 													</div>
 													<div className="flex items-center gap-2">
 														<span className="text-cyan-400">←</span>
-														<div className="w-24 h-1 bg-cyan-400 rounded animate-pulse" />
+														<div className="w-24 h-1 bg-cyan-400 rounded animate-pulse text-on-accent" />
 													</div>
 													<span className="text-xs text-zinc-500">
 														Periodic Requests
@@ -296,7 +296,7 @@ export function DecisionTreeDemo() {
 								<button
 									type="button"
 									onClick={reset}
-									className="w-full py-3 bg-violet-600 hover:bg-violet-500 rounded-lg text-white font-semibold transition-colors"
+									className="w-full py-3 bg-violet-600 hover:bg-violet-500 rounded-lg text-on-accent font-semibold transition-colors"
 								>
 									↺ Start Over
 								</button>
@@ -414,14 +414,14 @@ app.get('/api/status', async (req, res) => {
 				{/* Decision summary */}
 				{!finalResult && (
 					<div className="bg-zinc-800/30 border border-zinc-700 rounded-lg p-5">
-						<h4 className="text-sm font-semibold text-white mb-3">
+						<h4 className="text-sm font-semibold text-zinc-50 mb-3">
 							Quick Guide
 						</h4>
 						<div className="space-y-2 text-sm text-zinc-400">
 							<div className="flex gap-2">
 								<span className="text-green-400">⚡</span>
 								<span>
-									<strong className="text-white">WebSocket:</strong> Chat,
+									<strong className="text-zinc-50">WebSocket:</strong> Chat,
 									gaming, collaborative tools, or any bidirectional real-time
 									communication
 								</span>
@@ -429,14 +429,14 @@ app.get('/api/status', async (req, res) => {
 							<div className="flex gap-2">
 								<span className="text-cyan-400">📡</span>
 								<span>
-									<strong className="text-white">SSE:</strong> Notifications,
+									<strong className="text-zinc-50">SSE:</strong> Notifications,
 									logs, dashboards - when server pushes updates to client only
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-amber-400">🔄</span>
 								<span>
-									<strong className="text-white">Polling:</strong> Background
+									<strong className="text-zinc-50">Polling:</strong> Background
 									sync, email checks - when updates are infrequent (&lt;1/min)
 								</span>
 							</div>

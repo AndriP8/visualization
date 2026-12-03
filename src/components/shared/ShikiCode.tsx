@@ -62,7 +62,7 @@ export function ShikiCode({
 	return (
 		<div
 			ref={containerRef}
-			className={`shiki-wrapper relative rounded-lg overflow-x-auto bg-[#121212] border border-zinc-800 text-xs font-mono p-4 ${className} ${
+			className={`shiki-wrapper relative rounded-lg overflow-x-auto bg-[#121212] border border-white/10 text-xs font-mono text-on-dark p-4 ${className} ${
 				highlightLine >= 0 ? "shiki-has-highlight" : ""
 			} ${showLineNumbers ? "shiki-show-line-numbers" : ""}`}
 			// Using dangerouslySetInnerHTML is ok here since code and html originate locally

@@ -5,6 +5,7 @@ import {
 	useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "../components/shared/ThemeToggle";
 
 const NAV_GROUPS = [
 	{
@@ -357,7 +358,7 @@ function RootLayout() {
 	}, [pathname]);
 
 	return (
-		<div className="min-h-screen bg-zinc-950 text-gray-100">
+		<div className="min-h-screen bg-zinc-950 text-zinc-100">
 			{/* Mobile overlay */}
 			{sidebarOpen && (
 				<button
@@ -379,9 +380,12 @@ function RootLayout() {
 				`}
 			>
 				<div className="p-5 border-b border-zinc-800">
-					<h1 className="text-lg font-bold bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
-						⚡ Under the Hood
-					</h1>
+					<div className="flex items-center justify-between gap-2">
+						<h1 className="text-lg font-bold bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+							⚡ Under the Hood
+						</h1>
+						<ThemeToggle />
+					</div>
 					<p className="text-xs text-zinc-500 mt-1">
 						See every layer come alive
 					</p>
@@ -398,7 +402,7 @@ function RootLayout() {
 									<Link
 										key={item.to}
 										to={item.to}
-										className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-zinc-400 hover:text-white hover:bg-zinc-800/70"
+										className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800/70"
 										activeProps={{
 											className:
 												"flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors bg-violet-500/10 text-violet-300 border border-violet-500/20",
@@ -443,6 +447,9 @@ function RootLayout() {
 					<span className="text-sm font-semibold bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
 						⚡ Under the Hood
 					</span>
+					<div className="ml-auto">
+						<ThemeToggle />
+					</div>
 				</header>
 
 				<main className="flex-1 p-6 lg:p-8 overflow-y-auto">

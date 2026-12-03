@@ -79,7 +79,7 @@ This project is a **general-purpose visualization hub** for software engineering
 - **Syntax Highlighting**: [Shiki](https://shiki.style/)
 - **State Pattern**: [ts-pattern](https://github.com/garritej/ts-pattern)
 - **Linting & Formatting**: [Biome](https://biomejs.dev/)
-- **Testing**: [Vitest](https://vitest.dev/)
+- **Testing**: [Vitest](https://vitest.dev/) + [Playwright](https://playwright.dev/) with [axe-core](https://github.com/dequelabs/axe-core)
 
 ## 🚀 Getting Started
 
@@ -117,6 +117,7 @@ pnpm dev
 | `pnpm preview` | Preview the production build |
 | `pnpm lint` | Run Biome linter & formatter (with auto-fix) |
 | `pnpm test` | Run Vitest test suite |
+| `pnpm test:e2e` | Run Playwright theme/contrast checks on every route (first run: `pnpm exec playwright install chromium`) |
 
 ## 🏗️ Project Structure
 

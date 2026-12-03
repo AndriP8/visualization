@@ -22,9 +22,9 @@ const PROMOTION_THRESHOLD = 2; // survives this many minor GCs → promoted
 
 // Color encodes survival count, not identity
 function survivalColor(survivals: number, generation: "young" | "old"): string {
-	if (generation === "old") return "#f59e0b"; // amber — promoted
-	if (survivals === 0) return "#6366f1"; // dim violet — fresh
-	return "#a78bfa"; // bright violet — survived ≥1 GC
+	if (generation === "old") return "var(--color-amber-500)"; // amber — promoted
+	if (survivals === 0) return "var(--color-indigo-500)"; // dim violet — fresh
+	return "var(--color-violet-400)"; // bright violet — survived ≥1 GC
 }
 
 let nextId = 0;
@@ -236,11 +236,11 @@ export function GenerationalGCDemo() {
 			{/* Legend strip */}
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 px-1 text-[11px] text-zinc-400">
 				<span>
-					<span className="inline-block w-2.5 h-2.5 rounded-full bg-[#6366f1] mr-1 align-middle" />
+					<span className="inline-block w-2.5 h-2.5 rounded-full bg-indigo-500 mr-1 align-middle text-on-accent" />
 					0 survivals
 				</span>
 				<span>
-					<span className="inline-block w-2.5 h-2.5 rounded-full bg-[#a78bfa] mr-1 align-middle" />
+					<span className="inline-block w-2.5 h-2.5 rounded-full bg-violet-400 mr-1 align-middle text-on-accent" />
 					survived ≥1 GC
 				</span>
 				<span className="text-zinc-600">·</span>
@@ -249,7 +249,7 @@ export function GenerationalGCDemo() {
 				</span>
 				<span className="text-zinc-600">·</span>
 				<span>
-					<span className="inline-block w-2.5 h-2.5 rounded-full bg-[#f59e0b] mr-1 align-middle" />
+					<span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-1 align-middle text-on-accent" />
 					promoted to Old (at {PROMOTION_THRESHOLD} survivals)
 				</span>
 			</div>
@@ -260,8 +260,8 @@ export function GenerationalGCDemo() {
 				<GenLane
 					title="Young Space (New Space)"
 					subtitle={`${youngObjects.length} objects — collected frequently`}
-					borderColor="#6366f1"
-					bgColor="#6366f108"
+					borderColor="var(--color-indigo-500)"
+					bgColor="color-mix(in oklab, var(--color-indigo-500) 3%, transparent)"
 					objects={youngObjects}
 					emptyText="All cleared by GC"
 				/>
@@ -269,8 +269,8 @@ export function GenerationalGCDemo() {
 				<GenLane
 					title="Old Space"
 					subtitle={`${oldObjects.length} objects — promoted after ${PROMOTION_THRESHOLD} survivals`}
-					borderColor="#f59e0b"
-					bgColor="#f59e0b08"
+					borderColor="var(--color-amber-500)"
+					bgColor="color-mix(in oklab, var(--color-amber-500) 3%, transparent)"
 					objects={oldObjects}
 					emptyText="Nothing promoted yet"
 				/>
@@ -405,7 +405,7 @@ function GenLane({
 								</div>
 								<div
 									className="text-[9px] font-mono mt-0.5"
-									style={{ color: "#71717a" }}
+									style={{ color: "var(--color-zinc-500)" }}
 								>
 									{obj.label}
 								</div>

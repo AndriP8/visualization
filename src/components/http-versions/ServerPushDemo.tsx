@@ -25,7 +25,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: 0,
 			duration: rtt,
-			color: "bg-blue-500",
+			color: "bg-blue-500 text-on-accent",
 		},
 		{
 			id: "res-html",
@@ -33,7 +33,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt,
 			duration: rtt * 0.4,
-			color: "bg-blue-400",
+			color: "bg-blue-400 text-on-accent",
 		},
 		{
 			id: "req-css",
@@ -41,7 +41,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: rtt * 1.5,
 			duration: rtt,
-			color: "bg-orange-500",
+			color: "bg-orange-500 text-on-accent",
 		},
 		{
 			id: "res-css",
@@ -49,7 +49,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 2.6,
 			duration: rtt * 0.3,
-			color: "bg-orange-400",
+			color: "bg-orange-400 text-on-accent",
 		},
 		{
 			id: "req-js",
@@ -57,7 +57,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: rtt * 3.0,
 			duration: rtt,
-			color: "bg-violet-500",
+			color: "bg-violet-500 text-on-accent",
 		},
 		{
 			id: "res-js",
@@ -65,7 +65,7 @@ function buildTraditionalWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 4.1,
 			duration: rtt * 0.4,
-			color: "bg-violet-400",
+			color: "bg-violet-400 text-on-accent",
 		},
 	];
 }
@@ -79,7 +79,7 @@ function buildPushWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: 0,
 			duration: rtt,
-			color: "bg-blue-500",
+			color: "bg-blue-500 text-on-accent",
 		},
 		{
 			id: "res-html",
@@ -87,7 +87,7 @@ function buildPushWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt,
 			duration: rtt * 0.4,
-			color: "bg-blue-400",
+			color: "bg-blue-400 text-on-accent",
 		},
 		{
 			id: "push-css",
@@ -95,7 +95,7 @@ function buildPushWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 1.1,
 			duration: rtt * 0.3,
-			color: "bg-orange-500",
+			color: "bg-orange-500 text-on-accent",
 		},
 		{
 			id: "push-js",
@@ -103,7 +103,7 @@ function buildPushWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 1.2,
 			duration: rtt * 0.4,
-			color: "bg-violet-500",
+			color: "bg-violet-500 text-on-accent",
 		},
 	];
 }
@@ -117,7 +117,7 @@ function buildEarlyHintsWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: 0,
 			duration: rtt,
-			color: "bg-blue-500",
+			color: "bg-blue-500 text-on-accent",
 		},
 		{
 			id: "103",
@@ -125,7 +125,7 @@ function buildEarlyHintsWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 0.3,
 			duration: rtt * 0.1,
-			color: "bg-emerald-500",
+			color: "bg-emerald-500 text-on-accent",
 		},
 		{
 			id: "fetch-css",
@@ -133,7 +133,7 @@ function buildEarlyHintsWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: rtt * 0.45,
 			duration: rtt,
-			color: "bg-orange-400",
+			color: "bg-orange-400 text-on-accent",
 		},
 		{
 			id: "fetch-js",
@@ -141,7 +141,7 @@ function buildEarlyHintsWaterfall(latency: number): WaterfallStep[] {
 			actor: "client",
 			start: rtt * 0.45,
 			duration: rtt * 1.1,
-			color: "bg-violet-400",
+			color: "bg-violet-400 text-on-accent",
 		},
 		{
 			id: "200",
@@ -149,7 +149,7 @@ function buildEarlyHintsWaterfall(latency: number): WaterfallStep[] {
 			actor: "server",
 			start: rtt * 1.1,
 			duration: rtt * 0.2,
-			color: "bg-blue-400",
+			color: "bg-blue-400 text-on-accent",
 		},
 	];
 }
@@ -255,7 +255,7 @@ export function ServerPushDemo() {
 								onClick={() => setLatency(ms)}
 								className={`px-2 py-1 rounded text-xs font-mono border transition-all ${
 									latency === ms
-										? "bg-zinc-600 text-white border-zinc-500"
+										? "bg-zinc-600 text-on-accent border-zinc-500"
 										: "bg-zinc-800 text-zinc-400 border-zinc-700"
 								}`}
 							>
@@ -322,7 +322,7 @@ export function ServerPushDemo() {
 															transition={{ duration: 0.05 }}
 														/>
 													)}
-													<span className="absolute inset-0 flex items-center px-2 text-[10px] text-white/70 font-mono truncate">
+													<span className="absolute inset-0 flex items-center px-2 text-[10px] text-zinc-50 font-mono truncate">
 														{step.label}
 													</span>
 												</div>
@@ -338,10 +338,10 @@ export function ServerPushDemo() {
 									<motion.div
 										className={`absolute top-0 left-0 h-full rounded-full ${
 											mode === "traditional"
-												? "bg-orange-400"
+												? "bg-orange-400 text-on-accent"
 												: mode === "push"
-													? "bg-cyan-400"
-													: "bg-emerald-400"
+													? "bg-cyan-400 text-on-accent"
+													: "bg-emerald-400 text-on-accent"
 										}`}
 										animate={{ width: `${progress * 100}%` }}
 										transition={{ duration: 0.05 }}
@@ -386,7 +386,7 @@ export function ServerPushDemo() {
 							className={`w-full py-2 rounded-lg text-sm font-semibold transition-colors ${
 								animating
 									? "bg-zinc-700 text-zinc-300"
-									: "bg-teal-600 hover:bg-teal-500 text-white"
+									: "bg-teal-600 hover:bg-teal-500 text-on-accent"
 							}`}
 						>
 							{animating ? "Stop" : progress > 0 ? "Replay" : "Animate"}

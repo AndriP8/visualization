@@ -52,7 +52,7 @@ function PageContent({ title }: { title: string }) {
 				<p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
 					Docs
 				</p>
-				<h4 className="mt-1 text-xl font-bold text-white">{title}</h4>
+				<h4 className="mt-1 text-xl font-bold text-zinc-50">{title}</h4>
 				<p className="mt-1 text-sm text-zinc-400">
 					This fake article is tall enough to scroll. Move the slider to set the
 					user's position.

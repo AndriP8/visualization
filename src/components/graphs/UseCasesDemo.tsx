@@ -48,7 +48,9 @@ function ScenarioMap({
 							y1={from.y}
 							x2={to.x}
 							y2={to.y}
-							stroke={active ? "#059669" : "#52525b"}
+							stroke={
+								active ? "var(--color-emerald-600)" : "var(--color-zinc-600)"
+							}
 							strokeWidth={active ? 3.5 : 2.5}
 						/>
 						{showWeights && (
@@ -58,7 +60,9 @@ function ScenarioMap({
 								textAnchor="middle"
 								fontSize="10"
 								fontFamily="monospace"
-								fill={active ? "#6ee7b7" : "#71717a"}
+								fill={
+									active ? "var(--color-emerald-300)" : "var(--color-zinc-500)"
+								}
 							>
 								{weight}
 							</text>
@@ -74,8 +78,12 @@ function ScenarioMap({
 							cx={x}
 							cy={y}
 							r="24"
-							fill={active ? "#065f46" : "#27272a"}
-							stroke={active ? "#6ee7b7" : "#71717a"}
+							fill={
+								active ? "var(--color-emerald-800)" : "var(--color-zinc-800)"
+							}
+							stroke={
+								active ? "var(--color-emerald-300)" : "var(--color-zinc-500)"
+							}
 							strokeWidth="2"
 						/>
 						<text
@@ -84,7 +92,7 @@ function ScenarioMap({
 							textAnchor="middle"
 							fontSize={id.length > 4 ? 9 : 12}
 							fontFamily="monospace"
-							fill="#f4f4f5"
+							fill="var(--color-zinc-100)"
 						>
 							{id}
 						</text>

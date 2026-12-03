@@ -184,7 +184,7 @@ export function UseCaseMatcherDemo({
 											"w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0",
 											answered
 												? "bg-zinc-700 text-zinc-300"
-												: "bg-violet-600 text-white",
+												: "bg-violet-600 text-on-accent",
 										)}
 									>
 										{i + 1}

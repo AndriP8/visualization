@@ -155,7 +155,7 @@ export function HeaderCompressionDemo() {
 												<div
 													className={`w-3 h-3 rounded-full border ${
 														h.enabled
-															? "bg-cyan-400 border-cyan-400"
+															? "bg-cyan-400 border-cyan-400 text-on-accent"
 															: "bg-transparent border-zinc-600"
 													}`}
 												/>
@@ -173,7 +173,7 @@ export function HeaderCompressionDemo() {
 							<div className="pt-2 border-t border-zinc-700 flex items-center justify-between">
 								<span className="text-xs text-zinc-400">
 									First request:{" "}
-									<span className="text-white font-mono">
+									<span className="text-zinc-50 font-mono">
 										{firstRequestBytes}B
 									</span>
 								</span>
@@ -235,7 +235,7 @@ export function HeaderCompressionDemo() {
 															{/* HTTP/1.1 bar */}
 															<div className="h-2.5 bg-zinc-800 rounded-full overflow-hidden">
 																<motion.div
-																	className="h-full bg-orange-500 rounded-full"
+																	className="h-full bg-orange-500 rounded-full text-on-accent"
 																	initial={{ width: 0 }}
 																	animate={{ width: `${http1Pct}%` }}
 																	transition={{
@@ -247,7 +247,7 @@ export function HeaderCompressionDemo() {
 															{/* HTTP/2 bar */}
 															<div className="h-2.5 bg-zinc-800 rounded-full overflow-hidden">
 																<motion.div
-																	className={`h-full rounded-full ${isFirst ? "bg-cyan-500" : "bg-cyan-700"}`}
+																	className={`h-full rounded-full ${isFirst ? "bg-cyan-500 text-on-accent" : "bg-cyan-700 text-on-accent"}`}
 																	initial={{ width: 0 }}
 																	animate={{ width: `${http2Pct}%` }}
 																	transition={{
@@ -271,11 +271,11 @@ export function HeaderCompressionDemo() {
 									{/* Legend */}
 									<div className="flex items-center gap-4 text-xs text-zinc-400 pt-1">
 										<div className="flex items-center gap-1.5">
-											<div className="w-3 h-2 bg-orange-500 rounded-full" />
+											<div className="w-3 h-2 bg-orange-500 rounded-full text-on-accent" />
 											HTTP/1.1
 										</div>
 										<div className="flex items-center gap-1.5">
-											<div className="w-3 h-2 bg-cyan-500 rounded-full" />
+											<div className="w-3 h-2 bg-cyan-500 rounded-full text-on-accent" />
 											HTTP/2 (HPACK)
 										</div>
 									</div>

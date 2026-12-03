@@ -153,7 +153,7 @@ export function MessagingDemo() {
 					<button
 						type="button"
 						onClick={broadcast}
-						className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs text-white hover:border-zinc-600"
+						className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs text-zinc-50 hover:border-zinc-600"
 					>
 						Broadcast to all clients
 					</button>

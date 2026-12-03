@@ -63,9 +63,9 @@ export function StorageDecisionTreeDemo() {
 												<div
 													className={`h-2 w-2 rounded-full transition-colors ${
 														answered
-															? "bg-emerald-400"
+															? "bg-emerald-400 text-on-accent"
 															: current
-																? "bg-orange-400 animate-pulse"
+																? "bg-orange-400 animate-pulse text-on-accent"
 																: "bg-zinc-700"
 													}`}
 												/>
@@ -77,7 +77,7 @@ export function StorageDecisionTreeDemo() {
 									})}
 								</div>
 
-								<h3 className="mb-8 text-center text-2xl font-semibold text-white">
+								<h3 className="mb-8 text-center text-2xl font-semibold text-zinc-50">
 									{question.text}
 								</h3>
 
@@ -107,7 +107,7 @@ export function StorageDecisionTreeDemo() {
 							>
 								<div className="mb-6 text-center">
 									<div className="mb-3 text-5xl">{result.icon}</div>
-									<h3 className="text-3xl font-bold text-white">
+									<h3 className="text-3xl font-bold text-zinc-50">
 										{result.headline}
 									</h3>
 									<p className="mt-2 text-zinc-400">{result.description}</p>
@@ -140,7 +140,7 @@ export function StorageDecisionTreeDemo() {
 								<button
 									type="button"
 									onClick={reset}
-									className="mt-6 w-full rounded-lg bg-orange-600 py-3 font-semibold text-white transition-colors hover:bg-orange-500"
+									className="mt-6 w-full rounded-lg bg-orange-600 py-3 font-semibold text-on-accent transition-colors hover:bg-orange-500"
 								>
 									↺ Start Over
 								</button>
@@ -151,42 +151,42 @@ export function StorageDecisionTreeDemo() {
 
 				{!result ? (
 					<div className="rounded-lg border border-zinc-800 bg-zinc-800/30 p-5">
-						<h4 className="mb-3 text-sm font-semibold text-white">
+						<h4 className="mb-3 text-sm font-semibold text-zinc-50">
 							Quick guide
 						</h4>
 						<div className="space-y-2 text-sm text-zinc-400">
 							<div className="flex gap-2">
 								<span className="text-amber-400">🍪</span>
 								<span>
-									<strong className="text-white">Cookie:</strong> the server has
-									to read it on its own
+									<strong className="text-zinc-50">Cookie:</strong> the server
+									has to read it on its own
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-orange-400">💾</span>
 								<span>
-									<strong className="text-white">localStorage:</strong> small
+									<strong className="text-zinc-50">localStorage:</strong> small
 									values that outlive the tab
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-cyan-400">🕒</span>
 								<span>
-									<strong className="text-white">sessionStorage:</strong>{" "}
+									<strong className="text-zinc-50">sessionStorage:</strong>{" "}
 									temporary values for one tab
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-sky-400">🗄️</span>
 								<span>
-									<strong className="text-white">IndexedDB:</strong> structured
-									records and large datasets
+									<strong className="text-zinc-50">IndexedDB:</strong>{" "}
+									structured records and large datasets
 								</span>
 							</div>
 							<div className="flex gap-2">
 								<span className="text-emerald-400">📦</span>
 								<span>
-									<strong className="text-white">Cache API:</strong> whole
+									<strong className="text-zinc-50">Cache API:</strong> whole
 									responses keyed by URL
 								</span>
 							</div>

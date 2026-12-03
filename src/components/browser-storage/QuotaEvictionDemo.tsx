@@ -69,7 +69,7 @@ export function QuotaEvictionDemo() {
 						</div>
 						<div className="mt-3 h-3 overflow-hidden rounded-full bg-zinc-800">
 							<div
-								className={`h-full transition-all ${usage > 85 ? "bg-rose-400" : "bg-cyan-400"}`}
+								className={`h-full transition-all ${usage > 85 ? "bg-rose-400 text-on-accent" : "bg-cyan-400 text-on-accent"}`}
 								style={{ width: `${usage}%` }}
 							/>
 						</div>

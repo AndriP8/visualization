@@ -168,13 +168,13 @@ const STRATEGIES: StrategyDef[] = [
 ];
 
 const colorMap: Record<string, string> = {
-	violet: "#a78bfa",
-	cyan: "#67e8f9",
-	amber: "#fbbf24",
-	rose: "#fb7185",
-	green: "#4ade80",
-	orange: "#fb923c",
-	zinc: "#71717a",
+	violet: "var(--color-violet-400)",
+	cyan: "var(--color-cyan-300)",
+	amber: "var(--color-amber-400)",
+	rose: "var(--color-rose-400)",
+	green: "var(--color-green-400)",
+	orange: "var(--color-orange-400)",
+	zinc: "var(--color-zinc-500)",
 };
 
 const buttonColorClasses: Record<string, { active: string; inactive: string }> =
@@ -230,8 +230,9 @@ function getNodeAnimation(
 			}),
 		)
 		.otherwise(() => ({
-			borderColor: "#3f3f46",
-			backgroundColor: "#27272a99",
+			borderColor: "var(--color-zinc-700)",
+			backgroundColor:
+				"color-mix(in oklab, var(--color-zinc-800) 60%, transparent)",
 		}));
 }
 
@@ -246,7 +247,7 @@ function getStepAnimation(state: StepState) {
 function getBorderColor(step: FlowStep, state: StepState): string {
 	return match(state)
 		.with("past", "current", () => colorMap[step.color])
-		.with("future", () => "#3f3f46")
+		.with("future", () => "var(--color-zinc-700)")
 		.exhaustive();
 }
 
@@ -475,7 +476,7 @@ export function CacheInvalidationDemo() {
 										.with(
 											true,
 											() =>
-												"bg-violet-600 text-white rounded-md shadow-xs font-semibold",
+												"bg-violet-600 text-on-accent rounded-md shadow-xs font-semibold",
 										)
 										.with(
 											false,
@@ -534,7 +535,7 @@ export function CacheInvalidationDemo() {
 								.with(true, () => "bg-zinc-700 text-zinc-300")
 								.with(
 									false,
-									() => "bg-violet-600 hover:bg-violet-500 text-white",
+									() => "bg-violet-600 hover:bg-violet-500 text-on-accent",
 								)
 								.exhaustive()}`}
 						>

@@ -116,7 +116,7 @@ export function PromptEngineeringDemo() {
 					<h4 className="text-sm font-medium text-zinc-400 mb-4">
 						Model Output
 					</h4>
-					<div className="flex-1 flex flex-col justify-center p-4 bg-black/40 rounded-md border border-zinc-800 font-mono text-sm text-emerald-400">
+					<div className="flex-1 flex flex-col justify-center p-4 bg-zinc-950 rounded-md border border-zinc-800 font-mono text-sm text-emerald-400">
 						<motion.span
 							key={promptMode}
 							initial={{ opacity: 0, filter: "blur(4px)" }}

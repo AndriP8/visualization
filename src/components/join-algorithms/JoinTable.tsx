@@ -8,7 +8,7 @@ const ROW_STYLES: Record<RowVisual, string> = {
 	idle: "border-zinc-800 bg-zinc-900/60 text-zinc-300",
 	active: "border-amber-500/60 bg-amber-500/10 text-amber-200",
 	matched: "border-emerald-500/50 bg-emerald-500/10 text-emerald-200",
-	done: "border-teal-500/30 bg-teal-500/5 text-teal-200/80",
+	done: "border-teal-500/30 bg-teal-500/5 text-teal-200",
 	dimmed: "border-zinc-800/60 bg-zinc-950/40 text-zinc-600",
 };
 
@@ -108,7 +108,7 @@ export function JoinResultList({ matches, left, right }: JoinResultListProps) {
 							key={`${match.leftId}-${match.rightId}`}
 							className="inline-flex items-center gap-1 rounded-md border border-zinc-700/60 bg-zinc-800/60 px-1.5 py-1 text-[10px] text-zinc-300"
 						>
-							<span className="font-mono text-emerald-400/80">{match.key}</span>
+							<span className="font-mono text-emerald-400">{match.key}</span>
 							{leftById.get(match.leftId)?.label ?? "?"}
 							<span className="text-zinc-600">↔</span>
 							{rightById.get(match.rightId)?.label ?? "?"}

@@ -68,7 +68,7 @@ export function AgentLoopsDemo() {
 								setStepIdx(Math.min(STEPS.length - 1, stepIdx + 1))
 							}
 							disabled={stepIdx === STEPS.length - 1}
-							className="px-3 py-1.5 bg-violet-600 hover:bg-violet-500 text-white rounded-md disabled:opacity-50 text-sm cursor-pointer"
+							className="px-3 py-1.5 bg-violet-600 hover:bg-violet-500 text-on-accent rounded-md disabled:opacity-50 text-sm cursor-pointer"
 						>
 							Next Step
 						</button>

@@ -73,10 +73,10 @@ function ClusteredPanel({ phase }: { phase: LookupPhase }) {
 							animate={{
 								backgroundColor: isActive
 									? "rgba(139,92,246,0.2)"
-									: "rgba(39,39,42,0.4)",
+									: "color-mix(in oklab, var(--color-zinc-800) 40%, transparent)",
 								borderColor: isActive
 									? "rgba(139,92,246,0.5)"
-									: "rgba(63,63,70,0.3)",
+									: "color-mix(in oklab, var(--color-zinc-700) 30%, transparent)",
 							}}
 							transition={{ duration: 0.3, delay: isActive ? i * 0.02 : 0 }}
 							className="flex gap-3 px-2 py-1 rounded border text-xs font-mono"
@@ -142,10 +142,10 @@ function NonClusteredPanel({ phase }: { phase: LookupPhase }) {
 							animate={{
 								backgroundColor: isActive
 									? "rgba(245,158,11,0.2)"
-									: "rgba(39,39,42,0.4)",
+									: "color-mix(in oklab, var(--color-zinc-800) 40%, transparent)",
 								borderColor: isActive
 									? "rgba(245,158,11,0.5)"
-									: "rgba(63,63,70,0.3)",
+									: "color-mix(in oklab, var(--color-zinc-700) 30%, transparent)",
 							}}
 							transition={{ duration: 0.3 }}
 							className="flex gap-2 px-2 py-0.5 rounded border text-xs font-mono items-center"
@@ -194,10 +194,10 @@ function NonClusteredPanel({ phase }: { phase: LookupPhase }) {
 							animate={{
 								backgroundColor: isHighlighted
 									? "rgba(245,158,11,0.2)"
-									: "rgba(39,39,42,0.3)",
+									: "color-mix(in oklab, var(--color-zinc-800) 30%, transparent)",
 								borderColor: isHighlighted
 									? "rgba(245,158,11,0.5)"
-									: "rgba(63,63,70,0.2)",
+									: "color-mix(in oklab, var(--color-zinc-700) 20%, transparent)",
 							}}
 							transition={{ duration: 0.3 }}
 							className="flex gap-3 px-2 py-0.5 rounded border text-xs font-mono"

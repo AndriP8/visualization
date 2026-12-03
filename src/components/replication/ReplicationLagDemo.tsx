@@ -106,14 +106,14 @@ export function ReplicationLagDemo() {
 					<button
 						type="button"
 						onClick={appendWrite}
-						className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+						className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-blue-500"
 					>
 						Append write
 					</button>
 					<button
 						type="button"
 						onClick={() => setPaused((value) => !value)}
-						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-600"
+						className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-50 transition-colors hover:bg-zinc-600"
 					>
 						{paused ? "Resume replication" : "Pause replication"}
 					</button>
@@ -181,7 +181,9 @@ export function ReplicationLagDemo() {
 								accepts writes
 							</span>
 						</div>
-						<p className="mt-3 font-mono text-2xl text-white">{leaderOffset}</p>
+						<p className="mt-3 font-mono text-2xl text-zinc-50">
+							{leaderOffset}
+						</p>
 						<p className="text-xs text-zinc-400">writes in the log</p>
 						<p className="mt-3 truncate font-mono text-sm text-blue-300">
 							latest:{" "}
@@ -214,11 +216,11 @@ export function ReplicationLagDemo() {
 										{lag === 0 ? "up to date" : `${lag} behind`}
 									</span>
 								</div>
-								<p className="mt-3 font-mono text-2xl text-white">{offset}</p>
+								<p className="mt-3 font-mono text-2xl text-zinc-50">{offset}</p>
 								<p className="text-xs text-zinc-400">writes applied</p>
 								<div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800">
 									<div
-										className="h-full rounded-full bg-cyan-400 transition-all"
+										className="h-full rounded-full bg-cyan-400 transition-all text-on-accent"
 										style={{ width: `${appliedPercent}%` }}
 									/>
 								</div>

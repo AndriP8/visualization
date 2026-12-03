@@ -352,7 +352,7 @@ export function ExfiltrationChainDemo() {
 				</div>
 
 				{/* Invariant Footer */}
-				<div className="rounded-xl border border-rose-900/30 bg-rose-950/20 p-3.5 text-xs text-rose-300/90 leading-relaxed">
+				<div className="rounded-xl border border-rose-900/30 bg-rose-950/20 p-3.5 text-xs text-rose-300 leading-relaxed">
 					<span className="font-semibold text-rose-200">
 						The Danger of RAG:{" "}
 					</span>

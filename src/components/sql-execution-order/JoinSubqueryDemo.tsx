@@ -130,9 +130,9 @@ function SubSection({
 			>
 				<h3 className="text-lg font-semibold text-blue-400">{title}</h3>
 				{isExpanded ? (
-					<ChevronDown className="w-5 h-5 text-gray-400" />
+					<ChevronDown className="w-5 h-5 text-zinc-400" />
 				) : (
-					<ChevronRight className="w-5 h-5 text-gray-400" />
+					<ChevronRight className="w-5 h-5 text-zinc-400" />
 				)}
 			</button>
 
@@ -416,7 +416,7 @@ function JoinVisualization() {
 			{/* Controls */}
 			<div className="flex flex-wrap items-center gap-4">
 				<div className="flex items-center gap-2">
-					<span className="text-sm text-gray-400">JOIN Type:</span>
+					<span className="text-sm text-zinc-400">JOIN Type:</span>
 					<select
 						value={joinType}
 						onChange={(e) => {
@@ -428,7 +428,7 @@ function JoinVisualization() {
 							setScannedRight(0);
 						}}
 						disabled={isAnimating}
-						className="px-3 py-1.5 rounded bg-zinc-800 border border-zinc-700 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
+						className="px-3 py-1.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300 text-sm focus:outline-none focus:border-blue-500"
 					>
 						<option value="INNER">INNER JOIN</option>
 						<option value="LEFT">LEFT JOIN</option>
@@ -438,7 +438,7 @@ function JoinVisualization() {
 				</div>
 
 				<div className="flex items-center gap-2">
-					<span className="text-sm text-gray-400">Speed:</span>
+					<span className="text-sm text-zinc-400">Speed:</span>
 					<div className="flex gap-1">
 						{([0.5, 1, 2] as const).map((speed) => (
 							<button
@@ -448,8 +448,8 @@ function JoinVisualization() {
 								disabled={isAnimating}
 								className={`px-2 py-1 rounded text-xs ${
 									animSpeed === speed
-										? "bg-blue-500 text-white"
-										: "bg-zinc-800 text-gray-400 hover:bg-zinc-700"
+										? "bg-blue-500 text-on-accent"
+										: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 								}`}
 							>
 								{speed}x
@@ -462,7 +462,7 @@ function JoinVisualization() {
 					type="button"
 					onClick={animateJoin}
 					disabled={isAnimating}
-					className="flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium"
+					className="flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-on-accent text-sm font-medium"
 				>
 					<Play className="w-4 h-4" />
 					Animate JOIN
@@ -472,7 +472,7 @@ function JoinVisualization() {
 					type="button"
 					onClick={skipToResult}
 					disabled={!isAnimating}
-					className="flex items-center gap-2 px-4 py-2 rounded bg-purple-600 hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium"
+					className="flex items-center gap-2 px-4 py-2 rounded bg-purple-600 hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed text-on-accent text-sm font-medium"
 				>
 					<FastForward className="w-4 h-4" />
 					Skip to Result
@@ -490,13 +490,13 @@ function JoinVisualization() {
 						<table className="w-full text-sm">
 							<thead className="bg-zinc-800">
 								<tr>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										order_id
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										user_id
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										amount
 									</th>
 								</tr>
@@ -514,7 +514,7 @@ function JoinVisualization() {
 											backgroundColor:
 												currentLeftIdx === idx
 													? "rgba(59, 130, 246, 0.2)"
-													: "rgba(24, 24, 27, 0.5)",
+													: "color-mix(in oklab, var(--color-zinc-900) 50%, transparent)",
 										}}
 									>
 										<td className="px-3 py-2 font-mono">{order.order_id}</td>
@@ -536,13 +536,13 @@ function JoinVisualization() {
 						<table className="w-full text-sm">
 							<thead className="bg-zinc-800">
 								<tr>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										user_id
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										name
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										country
 									</th>
 								</tr>
@@ -560,7 +560,7 @@ function JoinVisualization() {
 											backgroundColor:
 												currentRightIdx === idx
 													? "rgba(16, 185, 129, 0.2)"
-													: "rgba(24, 24, 27, 0.5)",
+													: "color-mix(in oklab, var(--color-zinc-900) 50%, transparent)",
 										}}
 									>
 										<td className="px-3 py-2 font-mono">{user.user_id}</td>
@@ -576,12 +576,12 @@ function JoinVisualization() {
 
 			{/* Metrics */}
 			<div className="flex items-center gap-6 text-sm">
-				<div className="text-gray-400">
+				<div className="text-zinc-400">
 					<span className="text-emerald-400 font-semibold">Scanned:</span>{" "}
 					{scannedLeft} orders × {scannedRight}{" "}
 					{joinType === "CROSS" ? "combinations" : "users"}
 				</div>
-				<div className="text-gray-400">
+				<div className="text-zinc-400">
 					<span className="text-blue-400 font-semibold">Result:</span>{" "}
 					{resultRows.length} rows
 				</div>
@@ -597,19 +597,19 @@ function JoinVisualization() {
 						<table className="w-full text-sm">
 							<thead className="bg-zinc-800 sticky top-0">
 								<tr>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										order_id
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										user_id
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										amount
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										name
 									</th>
-									<th className="px-3 py-2 text-left text-gray-400 font-mono">
+									<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 										country
 									</th>
 								</tr>
@@ -625,7 +625,7 @@ function JoinVisualization() {
 										>
 											<td className="px-3 py-2 font-mono">
 												{row.order_id ?? (
-													<span className="text-gray-600">NULL</span>
+													<span className="text-zinc-600">NULL</span>
 												)}
 											</td>
 											<td className="px-3 py-2 font-mono">{row.user_id}</td>
@@ -633,17 +633,17 @@ function JoinVisualization() {
 												{row.amount !== null ? (
 													`$${row.amount}`
 												) : (
-													<span className="text-gray-600">NULL</span>
+													<span className="text-zinc-600">NULL</span>
 												)}
 											</td>
 											<td className="px-3 py-2 font-mono">
 												{row.name ?? (
-													<span className="text-gray-600">NULL</span>
+													<span className="text-zinc-600">NULL</span>
 												)}
 											</td>
 											<td className="px-3 py-2 font-mono">
 												{row.country ?? (
-													<span className="text-gray-600">NULL</span>
+													<span className="text-zinc-600">NULL</span>
 												)}
 											</td>
 										</motion.tr>
@@ -653,7 +653,7 @@ function JoinVisualization() {
 						</table>
 					</div>
 					{joinType === "CROSS" && resultRows.length === 3 && isAnimating && (
-						<p className="text-xs text-gray-500 mt-2 italic">
+						<p className="text-xs text-zinc-500 mt-2 italic">
 							... {ORDERS.length * USERS.length - 3} more rows (animation
 							skipped for brevity)
 						</p>
@@ -798,8 +798,8 @@ function SubqueryVisualization() {
 					disabled={isAnimating}
 					className={`px-4 py-2 rounded text-sm font-medium ${
 						activeDemo === "non-correlated"
-							? "bg-blue-600 text-white"
-							: "bg-zinc-800 text-gray-400 hover:bg-zinc-700"
+							? "bg-blue-600 text-on-accent"
+							: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 					}`}
 				>
 					Non-Correlated Subquery
@@ -816,8 +816,8 @@ function SubqueryVisualization() {
 					disabled={isAnimating}
 					className={`px-4 py-2 rounded text-sm font-medium ${
 						activeDemo === "correlated"
-							? "bg-purple-600 text-white"
-							: "bg-zinc-800 text-gray-400 hover:bg-zinc-700"
+							? "bg-purple-600 text-on-accent"
+							: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 					}`}
 				>
 					Correlated Subquery
@@ -828,7 +828,7 @@ function SubqueryVisualization() {
 			{activeDemo === "non-correlated" && (
 				<div className="space-y-4">
 					<div className="border border-zinc-700 rounded-lg p-4 bg-zinc-900/50">
-						<pre className="text-sm text-gray-300 font-mono">
+						<pre className="text-sm text-zinc-300 font-mono">
 							<span className="text-blue-400">SELECT</span> name, salary{"\n"}
 							<span className="text-blue-400">FROM</span> employees{"\n"}
 							<span className="text-blue-400">WHERE</span> salary {">"}{" "}
@@ -843,7 +843,7 @@ function SubqueryVisualization() {
 						type="button"
 						onClick={animateNonCorrelated}
 						disabled={isAnimating}
-						className="flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-medium"
+						className="flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-on-accent text-sm font-medium"
 					>
 						<Play className="w-4 h-4" />
 						Animate Execution
@@ -859,13 +859,13 @@ function SubqueryVisualization() {
 								<table className="w-full text-sm">
 									<thead className="bg-zinc-800">
 										<tr>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												name
 											</th>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												dept
 											</th>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												salary
 											</th>
 										</tr>
@@ -897,14 +897,14 @@ function SubqueryVisualization() {
 							<div className="border border-zinc-700 rounded-lg p-4 bg-zinc-900/50">
 								<div className="text-sm space-y-2">
 									<div className="flex items-center justify-between">
-										<span className="text-gray-400">Subquery Executions:</span>
+										<span className="text-zinc-400">Subquery Executions:</span>
 										<span className="text-emerald-400 font-bold text-lg">
 											{subqueryExecCount}
 										</span>
 									</div>
 									{cachedAvg !== null && (
 										<div className="flex items-center justify-between">
-											<span className="text-gray-400">AVG(salary):</span>
+											<span className="text-zinc-400">AVG(salary):</span>
 											<span className="text-purple-400 font-mono">
 												${cachedAvg.toLocaleString()}
 											</span>
@@ -922,10 +922,10 @@ function SubqueryVisualization() {
 										<table className="w-full text-sm">
 											<thead className="bg-zinc-800">
 												<tr>
-													<th className="px-3 py-2 text-left text-gray-400 font-mono">
+													<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 														name
 													</th>
-													<th className="px-3 py-2 text-left text-gray-400 font-mono">
+													<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 														salary
 													</th>
 												</tr>
@@ -956,7 +956,7 @@ function SubqueryVisualization() {
 						</div>
 					</div>
 
-					<div className="text-xs text-gray-500 italic border-l-2 border-blue-500 pl-3">
+					<div className="text-xs text-zinc-500 italic border-l-2 border-blue-500 pl-3">
 						✓ Subquery executed once, result cached and reused for each row
 					</div>
 				</div>
@@ -966,7 +966,7 @@ function SubqueryVisualization() {
 			{activeDemo === "correlated" && (
 				<div className="space-y-4">
 					<div className="border border-zinc-700 rounded-lg p-4 bg-zinc-900/50">
-						<pre className="text-sm text-gray-300 font-mono">
+						<pre className="text-sm text-zinc-300 font-mono">
 							<span className="text-blue-400">SELECT</span> name, salary{"\n"}
 							<span className="text-blue-400">FROM</span> employees e1{"\n"}
 							<span className="text-blue-400">WHERE</span> salary {">"}{" "}
@@ -981,7 +981,7 @@ function SubqueryVisualization() {
 						type="button"
 						onClick={animateCorrelated}
 						disabled={isAnimating}
-						className="flex items-center gap-2 px-4 py-2 rounded bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-sm font-medium"
+						className="flex items-center gap-2 px-4 py-2 rounded bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-on-accent text-sm font-medium"
 					>
 						<Play className="w-4 h-4" />
 						Animate Execution
@@ -997,13 +997,13 @@ function SubqueryVisualization() {
 								<table className="w-full text-sm">
 									<thead className="bg-zinc-800">
 										<tr>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												name
 											</th>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												dept
 											</th>
-											<th className="px-3 py-2 text-left text-gray-400 font-mono">
+											<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 												salary
 											</th>
 										</tr>
@@ -1035,14 +1035,14 @@ function SubqueryVisualization() {
 							<div className="border border-zinc-700 rounded-lg p-4 bg-zinc-900/50">
 								<div className="text-sm space-y-2">
 									<div className="flex items-center justify-between">
-										<span className="text-gray-400">Subquery Executions:</span>
+										<span className="text-zinc-400">Subquery Executions:</span>
 										<span className="text-rose-400 font-bold text-lg">
 											{subqueryExecCount}
 										</span>
 									</div>
 									{currentDept && (
 										<div className="flex items-center justify-between">
-											<span className="text-gray-400">Current Dept:</span>
+											<span className="text-zinc-400">Current Dept:</span>
 											<span className="text-purple-400 font-mono">
 												{currentDept}
 											</span>
@@ -1050,7 +1050,7 @@ function SubqueryVisualization() {
 									)}
 									{deptAvg !== null && (
 										<div className="flex items-center justify-between">
-											<span className="text-gray-400">Dept AVG(salary):</span>
+											<span className="text-zinc-400">Dept AVG(salary):</span>
 											<span className="text-purple-400 font-mono">
 												${deptAvg.toLocaleString()}
 											</span>
@@ -1068,10 +1068,10 @@ function SubqueryVisualization() {
 										<table className="w-full text-sm">
 											<thead className="bg-zinc-800">
 												<tr>
-													<th className="px-3 py-2 text-left text-gray-400 font-mono">
+													<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 														name
 													</th>
-													<th className="px-3 py-2 text-left text-gray-400 font-mono">
+													<th className="px-3 py-2 text-left text-zinc-400 font-mono">
 														salary
 													</th>
 												</tr>
@@ -1102,7 +1102,7 @@ function SubqueryVisualization() {
 						</div>
 					</div>
 
-					<div className="text-xs text-gray-500 italic border-l-2 border-rose-500 pl-3">
+					<div className="text-xs text-zinc-500 italic border-l-2 border-rose-500 pl-3">
 						⚠ Subquery re-executed for each outer row — potentially expensive!
 						Modern databases may optimize with semi-joins or materialization.
 					</div>

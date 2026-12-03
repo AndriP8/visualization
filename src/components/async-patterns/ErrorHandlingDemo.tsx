@@ -210,7 +210,7 @@ export function ErrorHandlingDemo() {
 									</motion.div>
 									{i < CHAIN_STAGES.length - 1 && (
 										<span
-											className={`text-xs ${errorStage !== "none" && i + 1 >= stageIndex ? "text-zinc-700" : "text-zinc-500"}`}
+											className={`text-xs ${errorStage !== "none" && i + 1 >= stageIndex ? "text-zinc-500" : "text-zinc-500"}`}
 										>
 											→
 										</span>
@@ -294,9 +294,9 @@ export function ErrorHandlingDemo() {
 									<motion.div
 										className={`absolute inset-y-0 left-0 ${
 											a.status === "success"
-												? "bg-emerald-500/60"
+												? "bg-emerald-500/60 text-on-accent"
 												: a.status === "failed"
-													? "bg-rose-500/60"
+													? "bg-rose-500/60 text-on-accent"
 													: "bg-amber-500/40"
 										}`}
 										initial={{ width: 0 }}

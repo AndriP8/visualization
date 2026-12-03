@@ -153,7 +153,7 @@ export function PostMessageDemo() {
 						{/* Main Thread */}
 						<div className="bg-zinc-900 border border-violet-500 rounded-lg p-6">
 							<div className="flex items-center gap-3 mb-4">
-								<div className="w-3 h-3 rounded-full bg-violet-500 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-violet-500 animate-pulse text-on-accent" />
 								<h3 className="text-lg font-semibold text-violet-300">
 									Main Thread
 								</h3>
@@ -168,7 +168,7 @@ export function PostMessageDemo() {
 						{/* Worker Thread */}
 						<div className="bg-zinc-900 border border-emerald-500 rounded-lg p-6">
 							<div className="flex items-center gap-3 mb-4">
-								<div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+								<div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse text-on-accent" />
 								<h3 className="text-lg font-semibold text-emerald-300">
 									Worker Thread
 								</h3>
@@ -206,7 +206,7 @@ export function PostMessageDemo() {
 									transition={{ duration: 0.5 }}
 									className="absolute top-1/2 -translate-y-1/2"
 								>
-									<div className="w-4 h-4 bg-cyan-400 rounded-full shadow-lg shadow-cyan-400/50" />
+									<div className="w-4 h-4 bg-cyan-400 rounded-full shadow-lg shadow-cyan-400/50 text-on-accent" />
 								</motion.div>
 							))}
 						</AnimatePresence>
@@ -231,7 +231,7 @@ export function PostMessageDemo() {
 						<button
 							type="button"
 							onClick={handleCustomSend}
-							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-medium transition-colors"
+							className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-medium transition-colors text-on-accent"
 						>
 							Send
 						</button>
@@ -267,7 +267,7 @@ export function PostMessageDemo() {
 							<button
 								type="button"
 								onClick={handleTestSend}
-								className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded text-sm font-medium transition-colors"
+								className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded text-sm font-medium transition-colors text-zinc-50"
 							>
 								Test
 							</button>

@@ -35,9 +35,9 @@ const FACTORS: Factor[] = [
 
 /** Score → color on the dot bar */
 function scoreColor(score: number): string {
-	if (score >= 4) return "#4ade80";
-	if (score === 3) return "#fbbf24";
-	return "#f87171";
+	if (score >= 4) return "var(--color-green-400)";
+	if (score === 3) return "var(--color-amber-400)";
+	return "var(--color-red-400)";
 }
 
 const MATRIX: MatrixData = {
@@ -271,7 +271,10 @@ function ScoreDots({ score }: { score: number }) {
 					// biome-ignore lint/suspicious/noArrayIndexKey: static dots
 					key={i}
 					className="w-2 h-2 rounded-full transition-colors"
-					style={{ backgroundColor: i < score ? scoreColor(score) : "#27272a" }}
+					style={{
+						backgroundColor:
+							i < score ? scoreColor(score) : "var(--color-zinc-800)",
+					}}
 				/>
 			))}
 		</div>
@@ -347,7 +350,7 @@ export function TradeoffMatrixDemo() {
 													className={clsx(
 														"flex flex-col items-center gap-1 w-full p-2 rounded-lg transition-all cursor-pointer",
 														isSelected
-															? "bg-zinc-700/80 ring-1 ring-white/20"
+															? "bg-zinc-700/80 ring-1 ring-zinc-500/40"
 															: "hover:bg-zinc-800/50",
 													)}
 													title={rating.label}

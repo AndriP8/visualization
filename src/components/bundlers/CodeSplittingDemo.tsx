@@ -99,13 +99,13 @@ export function CodeSplittingDemo() {
 					</div>
 					<div className="mt-2 flex h-4 overflow-hidden rounded-full border border-zinc-700 bg-amber-500/15">
 						<div
-							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-white transition-all duration-300"
+							className="flex items-center justify-center bg-indigo-500 text-[10px] font-semibold text-on-accent transition-all duration-300"
 							style={{ width: `${initialPercent}%` }}
 						>
 							{initialPercent > 25 ? `${plan.initialKb} KB` : ""}
 						</div>
 						<div
-							className="flex items-center justify-center bg-emerald-500 text-[10px] font-semibold text-white transition-all duration-300"
+							className="flex items-center justify-center bg-emerald-500 text-[10px] font-semibold text-on-accent transition-all duration-300"
 							style={{ width: `${loadedPercent}%` }}
 						>
 							{loadedPercent > 25 ? `${loadedKb} KB` : ""}
@@ -152,7 +152,7 @@ export function CodeSplittingDemo() {
 				<div className="rounded-lg border border-zinc-700 bg-zinc-900 p-4">
 					<div className="flex flex-wrap items-center justify-between gap-3">
 						<div>
-							<p className="text-sm font-semibold text-white">
+							<p className="text-sm font-semibold text-zinc-50">
 								{mode === "single"
 									? "Chart panel: in the main bundle"
 									: "Chart panel: dynamic import"}

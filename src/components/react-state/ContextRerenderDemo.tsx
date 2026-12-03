@@ -42,15 +42,35 @@ function ConsumerNode({ consumer, rerenderTarget, mode }: ConsumerNodeProps) {
 
 	const readsBadgeColor =
 		consumer.reads === "theme"
-			? { bg: "#1e1b4b", border: "#6366f1", text: "#a5b4fc" }
-			: { bg: "#042f2e", border: "#0d9488", text: "#5eead4" };
+			? {
+					bg: "var(--color-indigo-950)",
+					border: "var(--color-indigo-500)",
+					text: "var(--color-indigo-300)",
+				}
+			: {
+					bg: "var(--color-teal-950)",
+					border: "var(--color-teal-600)",
+					text: "var(--color-teal-200)",
+				};
 
 	const flashColor =
 		rerenderTarget === "user"
-			? { bg: "#042f2e", border: "#10b981", text: "#34d399" }
-			: { bg: "#431407", border: "#f97316", text: "#fb923c" };
+			? {
+					bg: "var(--color-teal-950)",
+					border: "var(--color-emerald-500)",
+					text: "var(--color-emerald-400)",
+				}
+			: {
+					bg: "var(--color-orange-950)",
+					border: "var(--color-orange-500)",
+					text: "var(--color-orange-400)",
+				};
 
-	const stableColor = { bg: "#18181b", border: "#3f3f46", text: "#71717a" };
+	const stableColor = {
+		bg: "var(--color-zinc-900)",
+		border: "var(--color-zinc-700)",
+		text: "var(--color-zinc-500)",
+	};
 
 	const active = willRerender && rerenderTarget !== null;
 	const colors = active ? flashColor : stableColor;
@@ -66,7 +86,7 @@ function ConsumerNode({ consumer, rerenderTarget, mode }: ConsumerNodeProps) {
 		>
 			<span
 				className="text-xs font-bold"
-				style={{ color: active ? colors.text : "#a1a1aa" }}
+				style={{ color: active ? colors.text : "var(--color-zinc-400)" }}
 			>
 				{consumer.label}
 			</span>
@@ -125,19 +145,23 @@ function ProviderBox({
 	return (
 		<motion.div
 			className="rounded-xl border-2 p-3 space-y-2"
-			animate={{ borderColor: isActive ? borderColor : "#3f3f46" }}
+			animate={{
+				borderColor: isActive ? borderColor : "var(--color-zinc-700)",
+			}}
 			transition={{ duration: 0.2 }}
 			style={{ backgroundColor: bgColor }}
 		>
 			<div className="flex items-center gap-2">
 				<motion.span
 					className="w-2 h-2 rounded-full"
-					animate={{ backgroundColor: isActive ? borderColor : "#52525b" }}
+					animate={{
+						backgroundColor: isActive ? borderColor : "var(--color-zinc-600)",
+					}}
 					transition={{ duration: 0.2 }}
 				/>
 				<span
 					className="text-xs font-mono font-semibold"
-					style={{ color: isActive ? textColor : "#71717a" }}
+					style={{ color: isActive ? textColor : "var(--color-zinc-500)" }}
 				>
 					{label}
 				</span>
@@ -239,14 +263,18 @@ export function ContextRerenderDemo() {
 						style={
 							mode === "trap"
 								? {
-										backgroundColor: "#450a0a44",
-										borderColor: "#dc262644",
-										color: "#f87171",
+										backgroundColor:
+											"color-mix(in oklab, var(--color-red-950) 27%, transparent)",
+										borderColor:
+											"color-mix(in oklab, var(--color-red-600) 27%, transparent)",
+										color: "var(--color-red-400)",
 									}
 								: {
-										backgroundColor: "#05202044",
-										borderColor: "#10b98144",
-										color: "#34d399",
+										backgroundColor:
+											"color-mix(in oklab, var(--color-teal-950) 27%, transparent)",
+										borderColor:
+											"color-mix(in oklab, var(--color-emerald-500) 27%, transparent)",
+										color: "var(--color-emerald-400)",
 									}
 						}
 					>
@@ -270,9 +298,9 @@ export function ContextRerenderDemo() {
 			{mode === "trap" ? (
 				<ProviderBox
 					label="<AppContext.Provider value={{ theme, user }}>"
-					borderColor="#f97316"
-					bgColor="#1c1008"
-					textColor="#fb923c"
+					borderColor="var(--color-orange-500)"
+					bgColor="var(--color-orange-950)"
+					textColor="var(--color-orange-400)"
 					isActive={rerenderTarget !== null}
 				>
 					{CONSUMERS.map((c) => (
@@ -288,9 +316,9 @@ export function ContextRerenderDemo() {
 				<div className="space-y-3">
 					<ProviderBox
 						label="<ThemeContext.Provider value={theme}>"
-						borderColor="#f97316"
-						bgColor="#1c1008"
-						textColor="#fb923c"
+						borderColor="var(--color-orange-500)"
+						bgColor="var(--color-orange-950)"
+						textColor="var(--color-orange-400)"
 						isActive={rerenderTarget === "theme"}
 					>
 						{CONSUMERS.filter((c) => c.reads === "theme").map((c) => (
@@ -304,9 +332,9 @@ export function ContextRerenderDemo() {
 					</ProviderBox>
 					<ProviderBox
 						label="<UserContext.Provider value={user}>"
-						borderColor="#0d9488"
-						bgColor="#041c1a"
-						textColor="#5eead4"
+						borderColor="var(--color-teal-600)"
+						bgColor="var(--color-teal-950)"
+						textColor="var(--color-teal-200)"
 						isActive={rerenderTarget === "user"}
 					>
 						{CONSUMERS.filter((c) => c.reads === "user").map((c) => (

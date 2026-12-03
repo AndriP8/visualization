@@ -161,11 +161,11 @@ export function MarkAndSweepDemo() {
 
 	const nodeColor = (id: string): string => {
 		const n = nodes.find((x) => x.id === id);
-		if (n?.isRoot) return "#f59e0b"; // amber – GC root
+		if (n?.isRoot) return "var(--color-amber-500)"; // amber – GC root
 		const s = statuses[id];
-		if (s === "marked") return "#22c55e"; // green – alive
-		if (s === "swept") return "#52525b"; // grey – swept
-		return "#6366f1"; // indigo – unreachable (unvisited)
+		if (s === "marked") return "var(--color-green-500)"; // green – alive
+		if (s === "swept") return "var(--color-zinc-600)"; // grey – swept
+		return "var(--color-indigo-500)"; // indigo – unreachable (unvisited)
 	};
 
 	return (
@@ -176,10 +176,16 @@ export function MarkAndSweepDemo() {
 			{/* Legend */}
 			<div className="flex flex-wrap gap-4 mb-4 text-xs font-mono">
 				{[
-					{ color: "#f59e0b", label: "GC Root (global/stack)" },
-					{ color: "#6366f1", label: "Unreachable (not yet visited)" },
-					{ color: "#22c55e", label: "Reachable (marked alive)" },
-					{ color: "#52525b", label: "Swept (reclaimed)" },
+					{ color: "var(--color-amber-500)", label: "GC Root (global/stack)" },
+					{
+						color: "var(--color-indigo-500)",
+						label: "Unreachable (not yet visited)",
+					},
+					{
+						color: "var(--color-green-500)",
+						label: "Reachable (marked alive)",
+					},
+					{ color: "var(--color-zinc-600)", label: "Swept (reclaimed)" },
 				].map(({ color, label }) => (
 					<div key={label} className="flex items-center gap-1.5">
 						<div
@@ -203,32 +209,38 @@ export function MarkAndSweepDemo() {
 						style={
 							phase === "marking"
 								? {
-										background: "#6366f130",
-										borderColor: "#6366f155",
-										color: "#a5b4fc",
+										background:
+											"color-mix(in oklab, var(--color-indigo-500) 19%, transparent)",
+										borderColor:
+											"color-mix(in oklab, var(--color-indigo-500) 33%, transparent)",
+										color: "var(--color-indigo-300)",
 									}
 								: phase === "sweeping"
 									? {
-											background: "#f59e0b20",
-											borderColor: "#f59e0b55",
-											color: "#fcd34d",
+											background:
+												"color-mix(in oklab, var(--color-amber-500) 13%, transparent)",
+											borderColor:
+												"color-mix(in oklab, var(--color-amber-500) 33%, transparent)",
+											color: "var(--color-amber-300)",
 										}
 									: {
-											background: "#22c55e20",
-											borderColor: "#22c55e55",
-											color: "#86efac",
+											background:
+												"color-mix(in oklab, var(--color-green-500) 13%, transparent)",
+											borderColor:
+												"color-mix(in oklab, var(--color-green-500) 33%, transparent)",
+											color: "var(--color-green-300)",
 										}
 						}
 					>
 						{phase === "marking" && (
 							<>
-								<span className="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+								<span className="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse text-on-accent" />
 								Mark Phase — traversing from roots via BFS…
 							</>
 						)}
 						{phase === "sweeping" && (
 							<>
-								<span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+								<span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse text-on-accent" />
 								Sweep Phase — reclaiming unreachable objects…
 							</>
 						)}
@@ -299,10 +311,18 @@ export function MarkAndSweepDemo() {
 										y1={fy}
 										x2={ex2}
 										y2={ey2}
-										stroke={isHovered ? "#ef4444" : "#3f3f46"}
+										stroke={
+											isHovered
+												? "var(--color-red-500)"
+												: "var(--color-zinc-700)"
+										}
 										strokeWidth={isHovered ? 2.5 : 1.5}
 										markerEnd={`url(#arrowhead)`}
-										animate={{ stroke: isHovered ? "#ef4444" : "#3f3f46" }}
+										animate={{
+											stroke: isHovered
+												? "var(--color-red-500)"
+												: "var(--color-zinc-700)",
+										}}
 										transition={{ duration: 0.15 }}
 									/>
 									{isHovered && (
@@ -311,7 +331,7 @@ export function MarkAndSweepDemo() {
 											y={(fy + ey2) / 2 - 8}
 											textAnchor="middle"
 											fontSize={9}
-											fill="#ef4444"
+											fill="var(--color-red-500)"
 											fontFamily="monospace"
 										>
 											click to sever
@@ -330,7 +350,7 @@ export function MarkAndSweepDemo() {
 							refY="3"
 							orient="auto"
 						>
-							<path d="M0,0 L6,3 L0,6 Z" fill="#3f3f46" />
+							<path d="M0,0 L6,3 L0,6 Z" fill="var(--color-zinc-700)" />
 						</marker>
 					</defs>
 
@@ -370,8 +390,8 @@ export function MarkAndSweepDemo() {
 												width={36}
 												height={13}
 												rx={4}
-												fill="#f59e0b33"
-												stroke="#f59e0b55"
+												fill="color-mix(in oklab, var(--color-amber-500) 20%, transparent)"
+												stroke="color-mix(in oklab, var(--color-amber-500) 33%, transparent)"
 											/>
 										)}
 										{node.isRoot && (
@@ -380,7 +400,7 @@ export function MarkAndSweepDemo() {
 												y={cy - NR - 4}
 												textAnchor="middle"
 												fontSize={8}
-												fill="#f59e0b"
+												fill="var(--color-amber-500)"
 												fontFamily="monospace"
 												fontWeight="bold"
 											>

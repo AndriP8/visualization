@@ -15,7 +15,7 @@ const PHASES: Phase[] = [
 		label: "1. Trigger",
 		description: "setState() is called — React schedules a re-render",
 		nodes: ["App"],
-		color: "#a78bfa",
+		color: "var(--color-violet-400)",
 		interruptible: false,
 	},
 	{
@@ -23,7 +23,7 @@ const PHASES: Phase[] = [
 		description:
 			"React calls your component functions top-down, building a new fiber tree. This phase is INTERRUPTIBLE.",
 		nodes: ["App", "Header", "Main"],
-		color: "#60a5fa",
+		color: "var(--color-blue-400)",
 		interruptible: true,
 	},
 	{
@@ -31,7 +31,7 @@ const PHASES: Phase[] = [
 		description:
 			"React compares new fibers with the current tree. Marks nodes that need DOM changes as 'effects'.",
 		nodes: ["h1 (update)", "p (delete)", "p (insert)"],
-		color: "#fbbf24",
+		color: "var(--color-amber-400)",
 		interruptible: true,
 	},
 	{
@@ -39,7 +39,7 @@ const PHASES: Phase[] = [
 		description:
 			"React applies all collected effects to the real DOM in one synchronous batch. This phase is NOT interruptible.",
 		nodes: ["DOM: h1.textContent", "DOM: remove p", "DOM: insert p"],
-		color: "#34d399",
+		color: "var(--color-emerald-400)",
 		interruptible: false,
 	},
 	{
@@ -47,7 +47,7 @@ const PHASES: Phase[] = [
 		description:
 			"useLayoutEffect runs synchronously. Then useEffect runs asynchronously after paint.",
 		nodes: ["useLayoutEffect", "paint", "useEffect"],
-		color: "#f472b6",
+		color: "var(--color-pink-400)",
 		interruptible: false,
 	},
 ];
@@ -120,7 +120,7 @@ export function PhasesDemo() {
 							transition={{ duration: 0.3 }}
 							className={`p-4 rounded-lg border relative overflow-hidden ${
 								isActive
-									? "border-white/20 bg-zinc-800"
+									? "border-zinc-500/50 bg-zinc-800"
 									: isPast
 										? "border-zinc-700/50 bg-zinc-800/30"
 										: "border-zinc-800 bg-zinc-900/30"
@@ -141,7 +141,10 @@ export function PhasesDemo() {
 										<span
 											className="text-sm font-semibold"
 											style={{
-												color: isActive || isPast ? phase.color : "#71717a",
+												color:
+													isActive || isPast
+														? phase.color
+														: "var(--color-zinc-500)",
 											}}
 										>
 											{phase.label}
@@ -193,7 +196,7 @@ export function PhasesDemo() {
 									animate={{ opacity: 1 }}
 									className="mt-3 pl-3 text-xs text-blue-400 flex items-center gap-2"
 								>
-									<span className="inline-block w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+									<span className="inline-block w-2 h-2 rounded-full bg-blue-400 animate-pulse text-on-accent" />
 									Paused — browser can handle events & paint frames here
 								</motion.div>
 							)}

@@ -74,7 +74,7 @@ function MessageQueuesPage() {
 				<OutboxDemo />
 
 				<section className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
-					<h3 className="text-lg font-semibold text-white">
+					<h3 className="text-lg font-semibold text-zinc-50">
 						When a queue helps — and when it does not
 					</h3>
 					<div className="mt-4 grid gap-6 md:grid-cols-2">

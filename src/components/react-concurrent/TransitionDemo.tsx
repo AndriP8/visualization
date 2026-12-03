@@ -112,7 +112,7 @@ export function TransitionDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "without"
 									? "bg-red-500/20 text-red-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							Without useTransition
@@ -123,7 +123,7 @@ export function TransitionDemo() {
 							className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
 								mode === "with"
 									? "bg-emerald-500/20 text-emerald-400"
-									: "text-zinc-400 hover:text-white"
+									: "text-zinc-400 hover:text-zinc-50"
 							}`}
 						>
 							With useTransition
@@ -165,7 +165,7 @@ export function TransitionDemo() {
 								>
 									Render 2000 items (frozen)
 								</motion.div>
-								<div className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-400 w-[15%]">
+								<div className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-50 w-[15%]">
 									Done
 								</div>
 							</div>
@@ -183,7 +183,7 @@ export function TransitionDemo() {
 									Click
 								</div>
 								<motion.div
-									className="bg-amber-500/30 border border-amber-500/50 flex items-center justify-center text-[10px] text-amber-300 w-[20%]"
+									className="bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-[10px] text-amber-300 w-[20%]"
 									initial={{ scaleX: 0 }}
 									animate={{ scaleX: 1 }}
 									transition={{ duration: 0.3, delay: 0.1 }}
@@ -191,7 +191,7 @@ export function TransitionDemo() {
 									isPending = true
 								</motion.div>
 								<motion.div
-									className="bg-emerald-500/30 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[50%]"
+									className="bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-[10px] text-emerald-300 w-[50%]"
 									initial={{ scaleX: 0 }}
 									animate={{ scaleX: 1 }}
 									transition={{ duration: 0.4, delay: 0.3 }}
@@ -199,7 +199,7 @@ export function TransitionDemo() {
 									Render 2000 items (yields to clicks)
 								</motion.div>
 								<motion.div
-									className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-400 w-[20%]"
+									className="bg-zinc-600/50 flex items-center justify-center text-[10px] text-zinc-50 w-[20%]"
 									initial={{ scaleX: 0 }}
 									animate={{ scaleX: 1 }}
 									transition={{ duration: 0.2, delay: 0.6 }}
@@ -237,11 +237,11 @@ export function TransitionDemo() {
 							className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
 								activeTab === key
 									? `${config.activeBg} ${config.activeText} border ${config.activeBorder}`
-									: "bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-700"
+									: "bg-zinc-800 text-zinc-400 hover:text-zinc-50 border border-zinc-700"
 							}`}
 						>
 							{isPending && mode === "with" && pendingTab === key && (
-								<span className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+								<span className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full animate-pulse text-on-accent" />
 							)}
 							{config.label}
 							<span className="ml-2 text-xs text-zinc-500">

@@ -166,7 +166,7 @@ export function PriorityQueueDemo() {
 						onClick={() => setProtocol("http1")}
 						className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
 							protocol === "http1"
-								? "bg-violet-500 text-white"
+								? "bg-violet-500 text-on-accent"
 								: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 						}`}
 					>
@@ -177,7 +177,7 @@ export function PriorityQueueDemo() {
 						onClick={() => setProtocol("http2")}
 						className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
 							protocol === "http2"
-								? "bg-violet-500 text-white"
+								? "bg-violet-500 text-on-accent"
 								: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 						}`}
 					>
@@ -188,8 +188,8 @@ export function PriorityQueueDemo() {
 				{/* Explanation */}
 				<div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-lg text-sm text-zinc-400">
 					<p className="mb-2">
-						<span className="text-white font-medium">How it works:</span> Toggle
-						attributes on resources to see how browsers prioritize them.
+						<span className="text-zinc-50 font-medium">How it works:</span>{" "}
+						Toggle attributes on resources to see how browsers prioritize them.
 						Resources automatically move to different priority buckets based on
 						their type and hints.
 					</p>
@@ -362,7 +362,7 @@ export function PriorityQueueDemo() {
 					<button
 						type="button"
 						onClick={() => setShowWaterfall(!showWaterfall)}
-						className="px-4 py-2 bg-violet-500 text-white rounded-md text-sm font-medium hover:bg-violet-600 transition-colors"
+						className="px-4 py-2 bg-violet-500 text-on-accent rounded-md text-sm font-medium hover:bg-violet-600 transition-colors"
 					>
 						{showWaterfall ? "Hide Waterfall" : "Show Waterfall"}
 					</button>

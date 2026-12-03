@@ -20,20 +20,20 @@ const PIPELINE_STAGES: {
 	{
 		id: "layout",
 		label: "Layout (Reflow)",
-		color: "#ef4444",
+		color: "var(--color-red-500)",
 		description:
 			"Recalculates geometry — position, size, and how elements affect each other",
 	},
 	{
 		id: "paint",
 		label: "Paint (Repaint)",
-		color: "#f59e0b",
+		color: "var(--color-amber-500)",
 		description: "Redraws pixels — colors, borders, shadows, text rendering",
 	},
 	{
 		id: "composite",
 		label: "Composite",
-		color: "#22c55e",
+		color: "var(--color-green-600)",
 		description:
 			"Rearranges pre-painted layers on the GPU — cheapest operation",
 	},
@@ -127,9 +127,9 @@ const CSS_PROPERTIES: CssPropertyInfo[] = [
 ];
 
 const COST_COLORS: Record<CostLevel, string> = {
-	layout: "#ef4444",
-	paint: "#f59e0b",
-	composite: "#22c55e",
+	layout: "var(--color-red-500)",
+	paint: "var(--color-amber-500)",
+	composite: "var(--color-green-500)",
 };
 
 const COST_LABELS: Record<CostLevel, string> = {
@@ -247,7 +247,7 @@ export function ReflowRepaintDemo() {
 							whileTap={{ scale: 0.97 }}
 							className={`p-3 rounded-lg text-left transition-all border ${
 								isActive
-									? "bg-zinc-800 border-white/20"
+									? "bg-zinc-800 border-zinc-500/50"
 									: "bg-zinc-900/50 border-zinc-800 hover:border-zinc-700"
 							}`}
 						>
@@ -256,7 +256,7 @@ export function ReflowRepaintDemo() {
 									className="w-2 h-2 rounded-full"
 									style={{ backgroundColor: costColor }}
 								/>
-								<span className="text-sm font-mono text-white">
+								<span className="text-sm font-mono text-zinc-50">
 									{prop.property}
 								</span>
 							</div>
