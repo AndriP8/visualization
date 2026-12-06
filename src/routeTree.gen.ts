@@ -13,6 +13,7 @@ import { Route as XssCsrfRouteImport } from './routes/xss-csrf'
 import { Route as WebrtcRouteImport } from './routes/webrtc'
 import { Route as WebWorkersRouteImport } from './routes/web-workers'
 import { Route as WebPerformanceMetricsRouteImport } from './routes/web-performance-metrics'
+import { Route as WebComponentsRouteImport } from './routes/web-components'
 import { Route as WalCrashRecoveryRouteImport } from './routes/wal-crash-recovery'
 import { Route as UrlToPageRouteImport } from './routes/url-to-page'
 import { Route as TreesRouteImport } from './routes/trees'
@@ -90,6 +91,11 @@ const WebWorkersRoute = WebWorkersRouteImport.update({
 const WebPerformanceMetricsRoute = WebPerformanceMetricsRouteImport.update({
   id: '/web-performance-metrics',
   path: '/web-performance-metrics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebComponentsRoute = WebComponentsRouteImport.update({
+  id: '/web-components',
+  path: '/web-components',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WalCrashRecoveryRoute = WalCrashRecoveryRouteImport.update({
@@ -442,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
   '/wal-crash-recovery': typeof WalCrashRecoveryRoute
+  '/web-components': typeof WebComponentsRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -506,6 +513,7 @@ export interface FileRoutesByTo {
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
   '/wal-crash-recovery': typeof WalCrashRecoveryRoute
+  '/web-components': typeof WebComponentsRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -571,6 +579,7 @@ export interface FileRoutesById {
   '/trees': typeof TreesRoute
   '/url-to-page': typeof UrlToPageRoute
   '/wal-crash-recovery': typeof WalCrashRecoveryRoute
+  '/web-components': typeof WebComponentsRoute
   '/web-performance-metrics': typeof WebPerformanceMetricsRoute
   '/web-workers': typeof WebWorkersRoute
   '/webrtc': typeof WebrtcRoute
@@ -637,6 +646,7 @@ export interface FileRouteTypes {
     | '/trees'
     | '/url-to-page'
     | '/wal-crash-recovery'
+    | '/web-components'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -701,6 +711,7 @@ export interface FileRouteTypes {
     | '/trees'
     | '/url-to-page'
     | '/wal-crash-recovery'
+    | '/web-components'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -765,6 +776,7 @@ export interface FileRouteTypes {
     | '/trees'
     | '/url-to-page'
     | '/wal-crash-recovery'
+    | '/web-components'
     | '/web-performance-metrics'
     | '/web-workers'
     | '/webrtc'
@@ -830,6 +842,7 @@ export interface RootRouteChildren {
   TreesRoute: typeof TreesRoute
   UrlToPageRoute: typeof UrlToPageRoute
   WalCrashRecoveryRoute: typeof WalCrashRecoveryRoute
+  WebComponentsRoute: typeof WebComponentsRoute
   WebPerformanceMetricsRoute: typeof WebPerformanceMetricsRoute
   WebWorkersRoute: typeof WebWorkersRoute
   WebrtcRoute: typeof WebrtcRoute
@@ -864,6 +877,13 @@ declare module '@tanstack/react-router' {
       path: '/web-performance-metrics'
       fullPath: '/web-performance-metrics'
       preLoaderRoute: typeof WebPerformanceMetricsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-components': {
+      id: '/web-components'
+      path: '/web-components'
+      fullPath: '/web-components'
+      preLoaderRoute: typeof WebComponentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wal-crash-recovery': {
@@ -1334,6 +1354,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreesRoute: TreesRoute,
   UrlToPageRoute: UrlToPageRoute,
   WalCrashRecoveryRoute: WalCrashRecoveryRoute,
+  WebComponentsRoute: WebComponentsRoute,
   WebPerformanceMetricsRoute: WebPerformanceMetricsRoute,
   WebWorkersRoute: WebWorkersRoute,
   WebrtcRoute: WebrtcRoute,

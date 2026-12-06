@@ -89,6 +89,11 @@ const NAV_GROUPS = [
 				icon: "🫧",
 			},
 			{
+				to: "/web-components" as const,
+				label: "Web Components",
+				icon: "🧩",
+			},
+			{
 				to: "/service-workers" as const,
 				label: "Service Workers",
 				icon: "📴",

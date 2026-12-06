@@ -170,6 +170,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["Capture", "Target", "Bubbling", "Delegation"],
 			},
 			{
+				to: "/web-components",
+				title: "Web Components",
+				icon: "🧩",
+				description:
+					"Define your own HTML elements with a browser-managed lifecycle, encapsulate their styles in a shadow root, and compose them with templates and slots.",
+				tags: ["Custom Elements", "Shadow DOM", "Templates", "Slots"],
+			},
+			{
 				to: "/service-workers",
 				title: "Service Workers & Offline Support",
 				icon: "📴",
