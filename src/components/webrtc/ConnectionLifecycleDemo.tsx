@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { match } from "ts-pattern";
 import { DemoSection } from "../shared/DemoSection";
 import { ShikiCode } from "../shared/ShikiCode";
+import { DEFAULT_PEER_CONFIG, relayIceCandidates } from "./peer";
 
 type IceState = RTCIceConnectionState;
 
@@ -18,6 +19,11 @@ const ICE_NODES: { state: IceState; label: string; desc: string }[] = [
 	{ state: "checking", label: "checking", desc: "Probing candidate pairs" },
 	{ state: "connected", label: "connected", desc: "A pair works" },
 	{
+		state: "completed",
+		label: "completed",
+		desc: "All checks done; pair selected",
+	},
+	{
 		state: "disconnected",
 		label: "disconnected",
 		desc: "Temporarily lost — may recover on real networks",
@@ -29,9 +35,12 @@ const ICE_NODES: { state: IceState; label: string; desc: string }[] = [
 export function ConnectionLifecycleDemo() {
 	const [iceState, setIceState] = useState<IceState>("new");
 	const [connState, setConnState] = useState<RTCPeerConnectionState>("new");
+	const [peerBClosed, setPeerBClosed] = useState(false);
 	const [log, setLog] = useState<LogEntry[]>([]);
 	const pcARef = useRef<RTCPeerConnection | null>(null);
 	const pcBRef = useRef<RTCPeerConnection | null>(null);
+	const flushARef = useRef<(() => void) | null>(null);
+	const flushBRef = useRef<(() => void) | null>(null);
 	const idRef = useRef(0);
 
 	const push = useCallback((entry: Omit<LogEntry, "id" | "at">) => {
@@ -45,6 +54,8 @@ export function ConnectionLifecycleDemo() {
 		pcBRef.current?.close();
 		pcARef.current = null;
 		pcBRef.current = null;
+		flushARef.current = null;
+		flushBRef.current = null;
 	}, []);
 
 	useEffect(() => teardown, [teardown]);
@@ -53,17 +64,16 @@ export function ConnectionLifecycleDemo() {
 		teardown();
 		setIceState("new");
 		setConnState("new");
+		setPeerBClosed(false);
 		setLog([]);
 		push({ kind: "action", value: "connect()" });
 
-		const pcA = new RTCPeerConnection({
-			iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
-		});
-		const pcB = new RTCPeerConnection({
-			iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
-		});
+		const pcA = new RTCPeerConnection(DEFAULT_PEER_CONFIG);
+		const pcB = new RTCPeerConnection(DEFAULT_PEER_CONFIG);
 		pcARef.current = pcA;
 		pcBRef.current = pcB;
+		flushBRef.current = relayIceCandidates(pcA, pcB);
+		flushARef.current = relayIceCandidates(pcB, pcA);
 
 		pcA.oniceconnectionstatechange = () => {
 			setIceState(pcA.iceConnectionState);
@@ -74,61 +84,86 @@ export function ConnectionLifecycleDemo() {
 			push({ kind: "conn", value: pcA.connectionState });
 		};
 
-		pcA.onicecandidate = (e) =>
-			e.candidate && pcB.addIceCandidate(e.candidate).catch(() => undefined);
-		pcB.onicecandidate = (e) =>
-			e.candidate && pcA.addIceCandidate(e.candidate).catch(() => undefined);
-
 		pcA.createDataChannel("alive");
-		const offer = await pcA.createOffer();
-		await pcA.setLocalDescription(offer);
-		await pcB.setRemoteDescription(offer);
-		const answer = await pcB.createAnswer();
-		await pcB.setLocalDescription(answer);
-		await pcA.setRemoteDescription(answer);
+
+		try {
+			const offer = await pcA.createOffer();
+			await pcA.setLocalDescription(offer);
+			await pcB.setRemoteDescription(offer);
+			flushBRef.current?.();
+			const answer = await pcB.createAnswer();
+			await pcB.setLocalDescription(answer);
+			await pcA.setRemoteDescription(answer);
+			flushARef.current?.();
+		} catch (error) {
+			push({
+				kind: "action",
+				value: `connect failed: ${error instanceof Error ? error.message : String(error)}`,
+			});
+		}
 	}, [push, teardown]);
 
 	const closePeerB = useCallback(() => {
 		const pcB = pcBRef.current;
-		if (!pcB) return;
+		if (!pcB || peerBClosed) return;
+		setPeerBClosed(true);
 		push({
 			kind: "action",
 			value: "pcB.close() — permanent teardown, no recovery",
 		});
 		pcB.close();
-	}, [push]);
+	}, [peerBClosed, push]);
 
 	const showRestartFlow = useCallback(async () => {
 		const pcA = pcARef.current;
 		const pcB = pcBRef.current;
-		if (!pcA || !pcB || pcA.connectionState === "closed") {
+		if (
+			!pcA ||
+			!pcB ||
+			peerBClosed ||
+			pcA.connectionState === "closed" ||
+			pcB.connectionState === "closed" ||
+			pcA.signalingState === "closed"
+		) {
 			push({
 				kind: "action",
-				value: "showRestartFlow() — click Connect first",
+				value: "restart unavailable — connect both peers first",
 			});
 			return;
 		}
+
 		push({
 			kind: "action",
 			value:
 				"restartIce() on existing pcA — same channels, new ICE credentials",
 		});
-		// restartIce() schedules new ufrag/password; next createOffer picks them up.
-		pcA.restartIce();
-		const offer = await pcA.createOffer();
-		await pcA.setLocalDescription(offer);
-		await pcB.setRemoteDescription(offer);
-		const answer = await pcB.createAnswer();
-		await pcB.setLocalDescription(answer);
-		await pcA.setRemoteDescription(answer);
-		push({
-			kind: "action",
-			value: "renegotiation done — watch ICE cycle checking → connected",
-		});
-	}, [push]);
+
+		try {
+			// restartIce() schedules new ufrag/password; the next offer picks them up.
+			pcA.restartIce();
+			const offer = await pcA.createOffer();
+			await pcA.setLocalDescription(offer);
+			await pcB.setRemoteDescription(offer);
+			flushBRef.current?.();
+			const answer = await pcB.createAnswer();
+			await pcB.setLocalDescription(answer);
+			await pcA.setRemoteDescription(answer);
+			flushARef.current?.();
+			push({
+				kind: "action",
+				value: "renegotiation done — new ICE credentials negotiated",
+			});
+		} catch (error) {
+			push({
+				kind: "action",
+				value: `restart failed: ${error instanceof Error ? error.message : String(error)}`,
+			});
+		}
+	}, [peerBClosed, push]);
 
 	const close = useCallback(() => {
 		push({ kind: "action", value: "pc.close()" });
+		setPeerBClosed(true);
 		teardown();
 		setIceState("closed");
 		setConnState("closed");
@@ -161,17 +196,20 @@ export function ConnectionLifecycleDemo() {
 			.with("closed", () => "border-zinc-700 bg-zinc-900 text-zinc-500")
 			.exhaustive();
 
+	const canRestart =
+		!peerBClosed && connState !== "new" && connState !== "closed";
+
 	return (
 		<DemoSection
-			title="Demo 5: Connection Lifecycle & ICE Restart"
-			description="iceConnectionState and connectionState transitions, driven by real events. Simulate a drop and trigger ICE restart to see recovery."
+			title="Demo 6: Connection Lifecycle & ICE Restart"
+			description="iceConnectionState and connectionState transitions, driven by real events. Trigger an ICE restart on a live connection, or close peer B to see a permanent teardown."
 		>
 			<div className="space-y-6">
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<div className="flex flex-wrap gap-2">
 						<button
 							type="button"
-							onClick={connect}
+							onClick={() => void connect()}
 							className="px-3 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-xs font-medium transition-colors text-on-accent"
 						>
 							Connect
@@ -179,15 +217,19 @@ export function ConnectionLifecycleDemo() {
 						<button
 							type="button"
 							onClick={closePeerB}
-							disabled={iceState !== "connected" && iceState !== "completed"}
+							disabled={
+								peerBClosed ||
+								(iceState !== "connected" && iceState !== "completed")
+							}
 							className="px-3 py-2 bg-amber-500/30 hover:bg-amber-500/40 disabled:bg-zinc-800 disabled:text-zinc-600 rounded text-xs font-medium transition-colors"
 						>
 							Close peer B
 						</button>
 						<button
 							type="button"
-							onClick={showRestartFlow}
-							className="px-3 py-2 bg-violet-500/30 hover:bg-violet-500/40 rounded text-xs font-medium transition-colors"
+							onClick={() => void showRestartFlow()}
+							disabled={!canRestart}
+							className="px-3 py-2 bg-violet-500/30 hover:bg-violet-500/40 disabled:bg-zinc-800 disabled:text-zinc-600 rounded text-xs font-medium transition-colors"
 						>
 							Show restart flow
 						</button>
@@ -219,7 +261,7 @@ export function ConnectionLifecycleDemo() {
 					</div>
 				</div>
 
-				<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+				<div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
 					{ICE_NODES.map((node) => {
 						const active = iceState === node.state;
 						return (

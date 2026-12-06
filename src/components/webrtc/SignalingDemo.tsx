@@ -24,6 +24,37 @@ const STEP_ORDER: Step[] = [
 	"done",
 ];
 
+const SDP_LINES = [
+	{
+		token: "m=",
+		detail: "media line: kind, port, transport, payload types",
+	},
+	{
+		token: "a=mid",
+		detail: "identifies the m-line so renegotiation can match it",
+	},
+	{
+		token: "a=ice-ufrag / a=ice-pwd",
+		detail: "credentials used to authenticate connectivity checks",
+	},
+	{
+		token: "a=fingerprint",
+		detail: "hash of the DTLS certificate; binds encryption to this SDP",
+	},
+	{
+		token: "a=setup",
+		detail: "DTLS role: actpass negotiates active/passive",
+	},
+	{
+		token: "a=group:BUNDLE",
+		detail: "muxes media and data onto one transport",
+	},
+	{
+		token: "a=sctp-port",
+		detail: "data channels run over SCTP on DTLS",
+	},
+];
+
 function summarizeSdp(sdp: string): string {
 	const lines = sdp.split("\r\n");
 	const kept = lines.filter((line) =>
@@ -154,9 +185,14 @@ export function SignalingDemo() {
 				</div>
 
 				<div className="relative">
-					<div className="grid grid-cols-2 gap-12">
+					<p className="text-center text-[10px] text-zinc-500 mb-2">
+						signaling channel —{" "}
+						<span className="text-amber-400">(your problem, not WebRTC's)</span>
+					</p>
+
+					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-16">
 						<div className="bg-zinc-900 border border-sky-500/40 rounded-lg p-5">
-							<div className="flex items-center gap-3 mb-3">
+							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
 								<div className="w-3 h-3 rounded-full bg-sky-400 animate-pulse text-on-accent" />
 								<h4 className="text-base font-semibold text-sky-300">Peer A</h4>
 								<span className="ml-auto text-[10px] uppercase tracking-wide text-zinc-500">
@@ -172,7 +208,7 @@ export function SignalingDemo() {
 						</div>
 
 						<div className="bg-zinc-900 border border-teal-500/40 rounded-lg p-5">
-							<div className="flex items-center gap-3 mb-3">
+							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
 								<div className="w-3 h-3 rounded-full bg-teal-400 animate-pulse text-on-accent" />
 								<h4 className="text-base font-semibold text-teal-300">
 									Peer B
@@ -190,15 +226,6 @@ export function SignalingDemo() {
 						</div>
 					</div>
 
-					<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
-						<span className="text-[10px] text-zinc-500 whitespace-nowrap mb-1">
-							signaling channel
-						</span>
-						<span className="text-[10px] text-amber-400 whitespace-nowrap">
-							(your problem, not WebRTC's)
-						</span>
-					</div>
-
 					<AnimatePresence>
 						{arrowActive && (
 							<motion.div
@@ -213,7 +240,7 @@ export function SignalingDemo() {
 								}}
 								exit={{ opacity: 0 }}
 								transition={{ duration: 0.8 }}
-								className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8"
+								className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8 hidden sm:block"
 							>
 								<div className="px-2 py-1 bg-amber-400/20 border border-amber-400/50 rounded text-[10px] text-amber-200 whitespace-nowrap">
 									{arrowDirection === "A-to-B" ? "offer →" : "← answer"}
@@ -222,6 +249,14 @@ export function SignalingDemo() {
 						)}
 					</AnimatePresence>
 				</div>
+
+				<p className="text-xs text-zinc-500">
+					A <code className="text-zinc-300">stable</code> signaling state only
+					means the SDP exchange is done. No ICE candidates were exchanged in
+					this demo, so the transport stays{" "}
+					<code className="text-zinc-300">new</code>. Demo 2 builds the actual
+					path.
+				</p>
 
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 					<div>
@@ -239,7 +274,7 @@ export function SignalingDemo() {
 						</div>
 						{offerSdp ? (
 							<ShikiCode
-								language="yaml"
+								language="ini"
 								code={showFull ? offerSdp : summarizeSdp(offerSdp)}
 								showLineNumbers={false}
 								className="text-[10px]"
@@ -256,7 +291,7 @@ export function SignalingDemo() {
 						</h5>
 						{answerSdp ? (
 							<ShikiCode
-								language="yaml"
+								language="ini"
 								code={showFull ? answerSdp : summarizeSdp(answerSdp)}
 								showLineNumbers={false}
 								className="text-[10px]"
@@ -269,11 +304,36 @@ export function SignalingDemo() {
 					</div>
 				</div>
 
-				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100">
-					<strong className="text-amber-300">Key insight:</strong> the signaling
-					channel is not part of WebRTC. The spec defines what to exchange (SDP,
-					ICE), not how. You build it with WebSocket, HTTP long-polling, or even
-					QR codes — anything that gets bytes from A to B.
+				<div className="bg-zinc-900/60 border border-zinc-800 rounded-lg p-4">
+					<h5 className="text-xs font-semibold text-zinc-300 mb-2">
+						Reading the SDP
+					</h5>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+						{SDP_LINES.map((line) => (
+							<div key={line.token} className="flex gap-2">
+								<code className="text-cyan-300 font-mono shrink-0">
+									{line.token}
+								</code>
+								<span className="text-zinc-400">{line.detail}</span>
+							</div>
+						))}
+					</div>
+				</div>
+
+				<div className="bg-amber-500/5 border border-amber-500/30 rounded-lg p-4 text-xs text-amber-100 space-y-2">
+					<p>
+						<strong className="text-amber-300">Key insight:</strong> the
+						signaling channel is not part of WebRTC. The spec defines what to
+						exchange (SDP, ICE), not how. You build it with WebSocket, HTTP
+						long-polling, or even QR codes — anything that gets bytes from A to
+						B.
+					</p>
+					<p className="text-amber-200/80">
+						SDP is not encrypted. It carries ICE credentials, IP addresses, and
+						the DTLS fingerprint, so signaling must run over TLS and
+						authenticate both peers. Otherwise an attacker can swap the
+						fingerprint and sit in the middle.
+					</p>
 				</div>
 
 				<ShikiCode

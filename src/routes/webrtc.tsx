@@ -6,7 +6,10 @@ import { DataChannelDemo } from "../components/webrtc/DataChannelDemo";
 import { Glossary } from "../components/webrtc/Glossary";
 import { IceNatDemo } from "../components/webrtc/IceNatDemo";
 import { MediaVsDataDemo } from "../components/webrtc/MediaVsDataDemo";
+import { PerfectNegotiationDemo } from "../components/webrtc/PerfectNegotiationDemo";
 import { SignalingDemo } from "../components/webrtc/SignalingDemo";
+import { TopologyDemo } from "../components/webrtc/TopologyDemo";
+import { WebRTCBoundaries } from "../components/webrtc/WebRTCBoundaries";
 
 export const Route = createFileRoute("/webrtc")({
 	component: WebRTCPage,
@@ -18,14 +21,14 @@ function WebRTCPage() {
 			<PageHeader
 				topic={{ label: "Network", color: "teal" }}
 				title="WebRTC"
-				subtitle="Browsers behind NATs can't directly address each other. WebRTC negotiates a peer-to-peer path through signaling, ICE, and SDP — then streams media or data without going through your server."
+				subtitle="Browsers behind NATs can't directly address each other. WebRTC negotiates a path through signaling, ICE, and SDP, then streams media or data directly when possible — through TURN when a direct path fails; group calls add an SFU to fan out media."
 				gradient={{ from: "teal-400", to: "cyan-400" }}
 				explanation={{
 					content: (
 						<div className="space-y-2 text-sm text-zinc-300">
 							<p>
 								Two browsers behind NATs can't simply open a socket to each
-								other. There are no public addresses to dial, and firewalls drop
+								other: there are no public addresses to dial, and firewalls drop
 								unsolicited inbound packets. The browsers need an out-of-band
 								channel just to exchange the information required to start
 								talking — that channel is{" "}
@@ -44,13 +47,15 @@ function WebRTCPage() {
 								over <span className="text-teal-300 font-medium">SRTP</span> and
 								data over{" "}
 								<span className="text-teal-300 font-medium">SCTP/DTLS</span> —
-								directly between peers when possible.
+								always encrypted, and directly between peers when possible.
 							</p>
 							<p className="text-zinc-400">
-								The demos below cover the offer/answer handshake, ICE candidate
-								gathering and NAT traversal, data channels with reliability
-								modes, media tracks vs data channels, and how to react to
-								connection lifecycle events including ICE restart.
+								The demos cover offer/answer and SDP, ICE candidate gathering
+								and NAT traversal, data channels with reliability and
+								backpressure, media tracks vs data channels, glare and perfect
+								negotiation, connection lifecycle and ICE restart, and P2P mesh
+								vs SFU. The closing section covers the security model and when
+								WebRTC is the wrong tool.
 							</p>
 						</div>
 					),
@@ -68,7 +73,10 @@ function WebRTCPage() {
 				<IceNatDemo />
 				<DataChannelDemo />
 				<MediaVsDataDemo />
+				<PerfectNegotiationDemo />
 				<ConnectionLifecycleDemo />
+				<TopologyDemo />
+				<WebRTCBoundaries />
 			</motion.div>
 		</div>
 	);

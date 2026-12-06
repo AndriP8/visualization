@@ -6,6 +6,17 @@ import { ShikiCode } from "../shared/ShikiCode";
 
 type CandidateType = "host" | "srflx" | "prflx" | "relay" | "unknown";
 
+interface CandidatePairStats extends RTCIceCandidatePairStats {
+	selected?: boolean;
+}
+
+interface CandidateStats extends RTCStats {
+	address?: string;
+	ip?: string;
+	port?: number;
+	candidateType?: string;
+}
+
 interface GatheredCandidate {
 	id: number;
 	peer: "A" | "B";
@@ -177,25 +188,23 @@ export function IceNatDemo() {
 				const stats = await pcA.getStats();
 				let pair: { local?: string; remote?: string } = {};
 				stats.forEach((report) => {
+					if (report.type !== "candidate-pair") return;
+					const candidatePair = report as CandidatePairStats;
 					if (
-						report.type === "candidate-pair" &&
-						((report as RTCIceCandidatePairStats).nominated ||
-							(report as RTCIceCandidatePairStats).selected) &&
-						(report as RTCIceCandidatePairStats).state === "succeeded"
+						(candidatePair.nominated || candidatePair.selected) &&
+						candidatePair.state === "succeeded"
 					) {
 						pair = {
-							local: (report as RTCIceCandidatePairStats).localCandidateId,
-							remote: (report as RTCIceCandidatePairStats).remoteCandidateId,
+							local: candidatePair.localCandidateId,
+							remote: candidatePair.remoteCandidateId,
 						};
 					}
 				});
-				let localCand: RTCIceCandidateStats | undefined;
-				let remoteCand: RTCIceCandidateStats | undefined;
+				let localCand: CandidateStats | undefined;
+				let remoteCand: CandidateStats | undefined;
 				stats.forEach((report) => {
-					if (report.id === pair.local)
-						localCand = report as RTCIceCandidateStats;
-					if (report.id === pair.remote)
-						remoteCand = report as RTCIceCandidateStats;
+					if (report.id === pair.local) localCand = report as CandidateStats;
+					if (report.id === pair.remote) remoteCand = report as CandidateStats;
 				});
 				if (localCand && remoteCand) {
 					setSelected({
@@ -223,9 +232,14 @@ export function IceNatDemo() {
 	const candidatesByPeer = (peer: "A" | "B") =>
 		candidates.filter((c) => c.peer === peer);
 
-	const gatheringLabel = match({ running, count: candidates.length })
+	const gatheringLabel = match({
+		running,
+		count: candidates.length,
+		hasSelected: selected !== null,
+	})
 		.with({ running: true, count: 0 }, () => "Starting ICE agents…")
 		.with({ running: true }, () => "Gathering candidates…")
+		.with({ hasSelected: true }, () => "Connected — candidate pair selected")
 		.with({ count: 0 }, () => "Click Start to gather ICE candidates")
 		.otherwise(() => "Gathering complete");
 
@@ -361,7 +375,7 @@ export function IceNatDemo() {
 						Candidate types
 					</h5>
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-						{(["host", "srflx", "relay"] as const).map((t) => {
+						{(["host", "srflx", "prflx", "relay"] as const).map((t) => {
 							const colors = TYPE_COLORS[t];
 							return (
 								<div
@@ -379,11 +393,14 @@ export function IceNatDemo() {
 						})}
 					</div>
 					<p className="text-[11px] text-amber-300 pt-1">
-						Note: in this loopback demo both peers run in your browser, so all
-						real candidates are <code>host</code>. In production you'd see{" "}
-						<code>srflx</code> (your public IP from STUN) and, when symmetric
-						NATs block direct connection, <code>relay</code> (forwarded through
-						TURN — bandwidth comes out of your pocket).
+						Note: both peers run in this tab, so <code>host</code> candidates
+						are local mDNS addresses. When STUN is reachable it also returns
+						your public <code>srflx</code> address. A <code>relay</code>{" "}
+						candidate is gathered whenever a reachable TURN server is
+						configured; ICE selects the relayed path only when direct pairs
+						fail, or when <code>iceTransportPolicy</code> is{" "}
+						<code>"relay"</code>. Production checks can also discover{" "}
+						<code>prflx</code> candidates mid-flight.
 					</p>
 				</div>
 

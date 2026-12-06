@@ -2,8 +2,27 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { match } from "ts-pattern";
 import { DemoSection } from "../shared/DemoSection";
 import { ShikiCode } from "../shared/ShikiCode";
+import { DEFAULT_PEER_CONFIG, relayIceCandidates } from "./peer";
 
 type Mode = "media" | "data";
+
+interface OutboundVideoStats extends RTCStats {
+	kind?: string;
+	bytesSent?: number;
+}
+
+async function readOutboundVideoBytes(pc: RTCPeerConnection): Promise<number> {
+	const stats = await pc.getStats();
+	let bytes = 0;
+
+	stats.forEach((report) => {
+		if (report.type !== "outbound-rtp") return;
+		const outbound = report as OutboundVideoStats;
+		if (outbound.kind === "video") bytes += outbound.bytesSent ?? 0;
+	});
+
+	return bytes;
+}
 
 export function MediaVsDataDemo() {
 	const [mode, setMode] = useState<Mode>("media");
@@ -17,12 +36,10 @@ export function MediaVsDataDemo() {
 	const receiverCanvasRef = useRef<HTMLCanvasElement | null>(null);
 	const pcARef = useRef<RTCPeerConnection | null>(null);
 	const pcBRef = useRef<RTCPeerConnection | null>(null);
-	const dcARef = useRef<RTCDataChannel | null>(null);
 	const rafRef = useRef<number | null>(null);
 	const sampleRafRef = useRef<number | null>(null);
 	const animationRef = useRef<number | null>(null);
 	const bytesRef = useRef(0);
-	const lastSampleRef = useRef(performance.now());
 
 	const teardown = useCallback(() => {
 		if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -30,10 +47,8 @@ export function MediaVsDataDemo() {
 			cancelAnimationFrame(sampleRafRef.current);
 		if (animationRef.current !== null)
 			cancelAnimationFrame(animationRef.current);
-		dcARef.current?.close();
 		pcARef.current?.close();
 		pcBRef.current?.close();
-		dcARef.current = null;
 		pcARef.current = null;
 		pcBRef.current = null;
 		setStats({ bytes: 0, rate: 0 });
@@ -77,22 +92,24 @@ export function MediaVsDataDemo() {
 	const start = useCallback(async () => {
 		teardown();
 		setRunning(true);
-		await new Promise((r) => setTimeout(r, 0));
+		await new Promise((resolve) => setTimeout(resolve, 0));
+
+		const senderCanvas = senderCanvasRef.current;
+		if (!senderCanvas) {
+			setRunning(false);
+			return;
+		}
 
 		drawSenderFrame();
 
-		const pcA = new RTCPeerConnection();
-		const pcB = new RTCPeerConnection();
+		const pcA = new RTCPeerConnection(DEFAULT_PEER_CONFIG);
+		const pcB = new RTCPeerConnection(DEFAULT_PEER_CONFIG);
 		pcARef.current = pcA;
 		pcBRef.current = pcB;
-		pcA.onicecandidate = (e) =>
-			e.candidate && pcB.addIceCandidate(e.candidate).catch(() => undefined);
-		pcB.onicecandidate = (e) =>
-			e.candidate && pcA.addIceCandidate(e.candidate).catch(() => undefined);
+		const flushB = relayIceCandidates(pcA, pcB);
+		const flushA = relayIceCandidates(pcB, pcA);
 
 		if (mode === "media") {
-			const senderCanvas = senderCanvasRef.current;
-			if (!senderCanvas) return;
 			const stream = senderCanvas.captureStream(30);
 			for (const track of stream.getVideoTracks()) {
 				pcA.addTrack(track, stream);
@@ -103,13 +120,12 @@ export function MediaVsDataDemo() {
 			};
 		} else {
 			const dc = pcA.createDataChannel("frames", { ordered: true });
-			dcARef.current = dc;
 			pcB.ondatachannel = (event) => {
 				const channel = event.channel;
 				channel.binaryType = "arraybuffer";
-				channel.onmessage = async (e: MessageEvent<ArrayBuffer>) => {
+				channel.onmessage = async (message: MessageEvent<ArrayBuffer>) => {
 					try {
-						const blob = new Blob([e.data], { type: "image/jpeg" });
+						const blob = new Blob([message.data], { type: "image/jpeg" });
 						const bitmap = await createImageBitmap(blob);
 						drawDataFrame(bitmap);
 					} catch {
@@ -118,44 +134,61 @@ export function MediaVsDataDemo() {
 				};
 			};
 			dc.onopen = () => {
-				const sendLoop = async () => {
+				let lastFrameAt = 0;
+				const sendLoop = async (now: number) => {
 					if (dc.readyState !== "open") return;
-					const senderCanvas = senderCanvasRef.current;
-					if (senderCanvas) {
+					const canSend = now - lastFrameAt >= 33;
+					if (canSend && dc.bufferedAmount < 256 * 1024) {
+						lastFrameAt = now;
 						const blob: Blob | null = await new Promise((resolve) =>
 							senderCanvas.toBlob(resolve, "image/jpeg", 0.6),
 						);
 						if (blob && dc.readyState === "open") {
-							const buf = await blob.arrayBuffer();
-							dc.send(buf);
-							bytesRef.current += buf.byteLength;
+							const buffer = await blob.arrayBuffer();
+							dc.send(buffer);
+							bytesRef.current += buffer.byteLength;
 						}
 					}
 					rafRef.current = requestAnimationFrame(sendLoop);
 				};
-				sendLoop();
+				rafRef.current = requestAnimationFrame(sendLoop);
 			};
 		}
 
 		const offer = await pcA.createOffer();
 		await pcA.setLocalDescription(offer);
 		await pcB.setRemoteDescription(offer);
+		flushB();
 		const answer = await pcB.createAnswer();
 		await pcB.setLocalDescription(answer);
 		await pcA.setRemoteDescription(answer);
+		flushA();
 
-		lastSampleRef.current = performance.now();
-		const sampleRate = () => {
+		let lastSample = performance.now();
+		let lastMediaBytes = 0;
+		const sampleRate = async () => {
 			const now = performance.now();
-			const elapsed = (now - lastSampleRef.current) / 1000;
+			const elapsed = (now - lastSample) / 1000;
 			if (elapsed >= 1) {
-				const bytes = bytesRef.current;
-				setStats({ bytes, rate: bytes / elapsed });
-				bytesRef.current = 0;
-				lastSampleRef.current = now;
+				if (mode === "media" && pcARef.current) {
+					try {
+						const total = await readOutboundVideoBytes(pcARef.current);
+						const bytes = Math.max(0, total - lastMediaBytes);
+						lastMediaBytes = total;
+						setStats({ bytes, rate: bytes / elapsed });
+					} catch {
+						/* connection closed while sampling */
+					}
+				} else {
+					const bytes = bytesRef.current;
+					setStats({ bytes, rate: bytes / elapsed });
+					bytesRef.current = 0;
+				}
+				lastSample = now;
 			}
-			if (pcARef.current)
+			if (pcARef.current) {
 				sampleRafRef.current = requestAnimationFrame(sampleRate);
+			}
 		};
 		sampleRate();
 	}, [drawDataFrame, drawSenderFrame, mode, teardown]);
@@ -176,26 +209,26 @@ export function MediaVsDataDemo() {
 	return (
 		<DemoSection
 			title="Demo 4: Media Tracks vs Data Channels"
-			description="When to use a media track vs a data channel. The sender is a canvas (no camera prompt) so you can see both paths side by side."
+			description="When to use a media track vs a data channel. The sender is a canvas (no camera prompt) so you can see both paths side by side — and compare their real send rates."
 		>
 			<div className="space-y-6">
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<div className="flex gap-2">
-						{(["media", "data"] as const).map((m) => (
+						{(["media", "data"] as const).map((option) => (
 							<button
-								key={m}
+								key={option}
 								type="button"
 								onClick={() => {
 									if (running) stop();
-									setMode(m);
+									setMode(option);
 								}}
 								className={`px-3 py-2 rounded text-xs font-medium transition-colors ${
-									mode === m
+									mode === option
 										? "bg-cyan-500 text-on-accent"
 										: "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
 								}`}
 							>
-								{m === "media" ? "Media track" : "Data channel (JPEG)"}
+								{option === "media" ? "Media track" : "Data channel (JPEG)"}
 							</button>
 						))}
 					</div>
@@ -255,11 +288,16 @@ export function MediaVsDataDemo() {
 						</p>
 					</div>
 					<div>
-						<p className="text-zinc-500">Total this window</p>
+						<p className="text-zinc-500">Bytes in last sample</p>
 						<p className="text-zinc-200 font-mono">
 							{(stats.bytes / 1024).toFixed(1)} KB
 						</p>
 					</div>
+					<p className="col-span-2 text-[10px] text-zinc-600">
+						{mode === "media"
+							? "Measured with getStats(): outbound-rtp bytesSent."
+							: "Measured from dc.send() bytes; the send loop stops above 256 KB buffered."}
+					</p>
 				</div>
 
 				<div className="overflow-x-auto">
@@ -318,8 +356,9 @@ export function MediaVsDataDemo() {
 					<strong className="text-amber-300">Rule of thumb:</strong> if it's
 					audio/video, use a media track — the browser handles encoding, jitter,
 					and adaptive bitrate. Use a data channel for anything else. Sending
-					video as JPEGs over a data channel (like this demo's right mode)
-					wastes bandwidth and loses adaptive bitrate.
+					video as JPEGs over a data channel (like this demo's right mode) means
+					you own encoding and pacing; it looks cheaper only when you drop
+					frames, and it loses adaptive bitrate.
 				</div>
 
 				<ShikiCode
