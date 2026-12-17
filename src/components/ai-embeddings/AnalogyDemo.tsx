@@ -132,11 +132,14 @@ export function AnalogyDemo() {
 						<span className="text-violet-300 font-medium">
 							What's really happening:
 						</span>{" "}
-						MiniLM does often put the expected word at #1 — but with a top-1
-						cosine of ~0.58, not ~0.99. The runner-ups (mother, actress,
-						princess) sit only 0.05–0.15 below. On word2vec, the geometry was
-						sharp and the gap was huge; on contextual sentence-embeddings, the
-						signal is real but blurry.
+						MiniLM{" "}
+						{hit
+							? "puts the expected word at #1 here"
+							: "misses the expected word at #1 here"}{" "}
+						— top-1 cosine {top1.score.toFixed(2)}, {gap.toFixed(2)} ahead of #2
+						({top2.word}). On word2vec, the original demonstration looked
+						sharper; on contextual sentence-embeddings, the signal is real but
+						blurry.
 					</p>
 					<p>
 						<span className="text-violet-300 font-medium">

@@ -91,7 +91,7 @@ export function RetrievalComparisonDemo() {
 	const ranked = useMemo(() => {
 		const fixed = rank(fixedSizeChunks(SAMPLE_DOC, 200), queryTerms);
 		const recursive = rank(recursiveChunks(SAMPLE_DOC, 200), queryTerms);
-		const semantic = rank(semanticChunks(SAMPLE_DOC, 0.08), queryTerms);
+		const semantic = rank(semanticChunks(SAMPLE_DOC, 0.06), queryTerms);
 		return { fixed, recursive, semantic };
 	}, [queryTerms]);
 

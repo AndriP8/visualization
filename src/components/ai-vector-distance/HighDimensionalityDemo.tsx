@@ -161,9 +161,11 @@ export function HighDimensionalityDemo() {
 							Why that matters in production
 						</p>
 						<p className="mt-1 text-zinc-400">
-							A score of 0.3 is a strong match in a 2D sketch and a weak one in
-							a 1536-dimensional model. Thresholds do not transfer between
-							models, dimension counts, or normalized vs raw vectors. Calibrate
+							The histogram shows chance similarity narrowing with dimension —
+							not what a score means "relevant" for a real model. Real
+							embeddings are anisotropic, so a score like 0.3 may be meaningful
+							even at high dimensions. Thresholds do not transfer between
+							models, dimension counts, or normalized vs raw vectors; calibrate
 							them on your own data.
 						</p>
 					</div>

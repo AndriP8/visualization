@@ -6,26 +6,46 @@ import { ShikiCode } from "../shared/ShikiCode";
 
 type PromptMode = "zero-shot" | "few-shot";
 
-const PROMPT = `Extract entities from the text and return JSON.
-
-Text: Apple unveiled the new M4 iPad Pro today.`;
+const DEMONSTRATIONS = [
+	{
+		input: "Microsoft released the Surface Pro 10 today.",
+		output: '{"org": "Microsoft", "product": "Surface Pro 10"}',
+	},
+	{
+		input: "Sony launched the WH-1000XM6 headphones.",
+		output: '{"org": "Sony", "product": "WH-1000XM6"}',
+	},
+] as const;
 
 export function ZeroShotDemo() {
 	const [mode, setMode] = useState<PromptMode>("zero-shot");
 
+	const prompt = [
+		"Extract entities from the text and return JSON.",
+		...(mode === "few-shot"
+			? DEMONSTRATIONS.map(
+					(example) => `Input: ${example.input}\nOutput: ${example.output}`,
+				)
+			: []),
+		"Text: Apple unveiled the new M4 iPad Pro today.",
+	].join("\n\n");
+
 	const result = match(mode)
 		.with("zero-shot", () => ({
-			output: `Sure! I found two entities in your text. The organization is Apple, and the product is the M4 iPad Pro.`,
-			format: "Narrative",
+			output: `{
+  "organization": "Apple",
+  "product": "M4 iPad Pro"
+}`,
+			format: "JSON (guessed keys)",
 			formatScore: 42,
-			instructions: "The model must infer the desired response shape.",
+			instructions: "The model must infer the desired fields and shape.",
 		}))
 		.with("few-shot", () => ({
 			output: `{
   "org": "Apple",
   "product": "M4 iPad Pro"
 }`,
-			format: "JSON",
+			format: "JSON (exact keys)",
 			formatScore: 96,
 			instructions: "Examples demonstrate both the fields and the exact shape.",
 		}))
@@ -71,11 +91,11 @@ export function ZeroShotDemo() {
 								<div className="mb-1 text-[10px] uppercase tracking-wider text-cyan-400">
 									2 demonstrations added
 								</div>
-								Input → structured JSON output. The model copies the pattern at
-								inference time.
+								Two input → output pairs now sit before the text. The model
+								copies the pattern at inference time.
 							</div>
 						)}
-						<ShikiCode code={PROMPT} language="text" showLineNumbers={false} />
+						<ShikiCode code={prompt} language="text" showLineNumbers={false} />
 					</div>
 
 					<div className="rounded-lg border border-zinc-800 bg-zinc-900 p-4">
@@ -100,7 +120,7 @@ export function ZeroShotDemo() {
 				<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
 					<Metric label="Output shape" value={result.format} />
 					<Metric
-						label="Format score"
+						label="Schema match"
 						value={`${result.formatScore}%`}
 						tone={result.formatScore > 80 ? "good" : "warn"}
 					/>

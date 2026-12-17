@@ -54,7 +54,6 @@ function Scatter({
 			<svg
 				viewBox={`0 0 ${VIEWBOX.w} ${VIEWBOX.h}`}
 				className="w-full h-auto"
-				role="img"
 				aria-label={`${title} scatter`}
 			>
 				{selected !== null &&
@@ -90,7 +89,7 @@ function Scatter({
 							tabIndex={0}
 							aria-label={sentence}
 							aria-pressed={isSel}
-							className="cursor-pointer focus:outline-none"
+							className="group cursor-pointer focus:outline-none"
 							opacity={dim}
 						>
 							<motion.circle
@@ -108,6 +107,7 @@ function Scatter({
 								}
 								stroke={accent}
 								strokeWidth={isSel ? 2 : 1}
+								className="group-focus-visible:stroke-white group-focus-visible:stroke-2"
 							/>
 						</g>
 					);

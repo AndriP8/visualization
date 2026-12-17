@@ -29,6 +29,16 @@ export function RankingInvarianceDemo() {
 	const order = cosineOrder
 		.map((document) => document.id.toUpperCase())
 		.join(" → ");
+	const topDocument = cosineOrder[0];
+	const topVector = preparedDocuments.find(
+		(document) => document.id === topDocument.id,
+	)?.vector;
+	const topCosine = topVector
+		? scoreDocument(preparedQuery, topVector, "cosine")
+		: null;
+	const topCosineDistance = topVector
+		? scoreDocument(preparedQuery, topVector, "cosine-distance")
+		: null;
 
 	for (const metric of METRICS) {
 		const ranking = rankDocuments({
@@ -46,7 +56,7 @@ export function RankingInvarianceDemo() {
 	return (
 		<DemoSection
 			title="Demo 3: Similarity vs distance, and why the order stays the same"
-			description="These five columns all point at the same documents in the same order. Only the numbers differ. When every metric is a monotonic transform of another, the ranking cannot change — so a distance is just a similarity with the sign flipped."
+			description="These five columns all point at the same documents in the same order. Only the numbers differ. On unit vectors these metrics are monotonic transforms of cosine similarity, so the ranking cannot change — cosine distance is 1 − cosine, and Euclidean distance is sqrt(2 − 2·cosine)."
 		>
 			<div className="space-y-5">
 				<div className="flex items-center justify-between gap-3 text-[10px] uppercase tracking-wider text-zinc-500">
@@ -151,10 +161,10 @@ export function RankingInvarianceDemo() {
 							Never compare scores across columns
 						</p>
 						<p className="mt-1 text-zinc-400">
-							The same document scores 0.9997 by cosine and 0.0099 by cosine
-							distance. Neither number is "the match quality" on its own.
-							Thresholds belong to one metric, one model, and one dimension
-							count.
+							The same document scores {topCosine?.toFixed(4) ?? "—"} by cosine
+							and {topCosineDistance?.toFixed(4) ?? "—"} by cosine distance.
+							Neither number is "the match quality" on its own. Thresholds
+							belong to one metric, one model, and one dimension count.
 						</p>
 						<p className="mt-2 text-zinc-400">
 							What survives the transform is the order: {order}.

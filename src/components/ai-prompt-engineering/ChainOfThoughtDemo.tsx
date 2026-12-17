@@ -7,31 +7,42 @@ import { ShikiCode } from "../shared/ShikiCode";
 export function ChainOfThoughtDemo() {
 	const [useReasoning, setUseReasoning] = useState(false);
 	const [isGenerating, setIsGenerating] = useState(false);
+	const [hasRun, setHasRun] = useState(false);
 	const timerRef = useRef<number | undefined>(undefined);
 
 	useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
 	const generate = () => {
 		window.clearTimeout(timerRef.current);
+		setHasRun(true);
 		setIsGenerating(true);
 		timerRef.current = window.setTimeout(() => setIsGenerating(false), 650);
 	};
 
-	const result = match({ useReasoning, isGenerating })
+	const result = match({ hasRun, isGenerating, useReasoning })
 		.with({ isGenerating: true }, () => ({
 			answer: "Generating…",
 			score: "—",
 			tone: "text-zinc-400",
+			extraTokens: "—",
+		}))
+		.with({ hasRun: false }, () => ({
+			answer: "Not run yet",
+			score: "—",
+			tone: "text-zinc-500",
+			extraTokens: "—",
 		}))
 		.with({ useReasoning: true }, () => ({
 			answer: "10 apples",
 			score: "Correct",
 			tone: "text-emerald-300",
+			extraTokens: "~18",
 		}))
 		.otherwise(() => ({
 			answer: "11 apples",
 			score: "Incorrect",
 			tone: "text-rose-300",
+			extraTokens: "0",
 		}));
 
 	return (
@@ -45,7 +56,12 @@ export function ChainOfThoughtDemo() {
 						<input
 							type="checkbox"
 							checked={useReasoning}
-							onChange={(event) => setUseReasoning(event.target.checked)}
+							onChange={(event) => {
+								window.clearTimeout(timerRef.current);
+								setIsGenerating(false);
+								setHasRun(false);
+								setUseReasoning(event.target.checked);
+							}}
 							className="accent-cyan-500"
 						/>
 						Use a step-by-step scaffold
@@ -87,7 +103,7 @@ export function ChainOfThoughtDemo() {
 							animate={{ opacity: 1 }}
 							className="min-h-28 rounded-lg border border-zinc-800 bg-zinc-950 p-4"
 						>
-							{useReasoning && !isGenerating && (
+							{useReasoning && hasRun && !isGenerating && (
 								<div className="mb-3 space-y-1 border-l-2 border-cyan-500/60 pl-3 font-mono text-xs text-zinc-400">
 									<div>12 ÷ 2 = 6</div>
 									<div>6 + 3 − 1 + 2 = 10</div>
@@ -102,7 +118,7 @@ export function ChainOfThoughtDemo() {
 
 				<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
 					<Metric label="Accuracy" value={result.score} />
-					<Metric label="Extra tokens" value={useReasoning ? "+18" : "0"} />
+					<Metric label="Extra tokens" value={result.extraTokens} />
 					<Metric
 						label="Strategy"
 						value={useReasoning ? "Scaffolded" : "Direct"}

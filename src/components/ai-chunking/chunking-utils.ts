@@ -101,8 +101,9 @@ export function recursiveChunks(text: string, chunkChars: number): Chunk[] {
 
 // ---------- Strategy 3: Sentence-similarity ("semantic") chunking ----------
 // Real semantic chunkers embed each sentence and break when cosine similarity
-// drops below a threshold. We don't ship an embedding model in the browser,
-// so we approximate with Jaccard overlap of content-word sets — same shape
+// to the current chunk drops below a threshold. We don't ship an embedding
+// model in the browser, so we approximate with overlap of stemmed content-word
+// sets against the words accumulated in the current chunk — same shape
 // (similarity drops at topic shifts), no embedding dependency. The UI labels
 // this as a lexical proxy, not embeddings.
 const STOPWORDS = new Set([
@@ -171,15 +172,21 @@ const STOPWORDS = new Set([
 
 function contentWords(sentence: string): Set<string> {
 	const words = sentence.toLowerCase().match(/[a-z][a-z'-]+/g) ?? [];
-	return new Set(words.filter((w) => w.length > 2 && !STOPWORDS.has(w)));
+	return new Set(
+		words
+			.flatMap((word) => word.split("-"))
+			.filter((word) => word.length > 2 && !STOPWORDS.has(word))
+			// 4-char prefixes approximate variants like cache/caching and token/tokens
+			.map((word) => word.slice(0, 4)),
+	);
 }
 
-function jaccard(a: Set<string>, b: Set<string>): number {
+function overlapCoefficient(a: Set<string>, b: Set<string>): number {
 	if (a.size === 0 && b.size === 0) return 1;
 	let intersection = 0;
 	for (const x of a) if (b.has(x)) intersection++;
-	const union = a.size + b.size - intersection;
-	return union === 0 ? 0 : intersection / union;
+	const smaller = Math.min(a.size, b.size);
+	return smaller === 0 ? 0 : intersection / smaller;
 }
 
 export function splitSentences(
@@ -219,10 +226,11 @@ export function semanticChunks(
 	const chunks: Chunk[] = [];
 	let bufStart = sentences[0].start;
 	let bufEnd = sentences[0].start + sentences[0].text.length;
+	let chunkWords = new Set(wordSets[0]);
 	let id = 0;
 
 	for (let i = 1; i < sentences.length; i++) {
-		const sim = jaccard(wordSets[i - 1], wordSets[i]);
+		const sim = overlapCoefficient(chunkWords, wordSets[i]);
 		if (sim < similarityThreshold) {
 			const slice = text.slice(bufStart, bufEnd);
 			chunks.push({
@@ -233,6 +241,9 @@ export function semanticChunks(
 				tokens: estimateTokens(slice),
 			});
 			bufStart = sentences[i].start;
+			chunkWords = new Set(wordSets[i]);
+		} else {
+			for (const word of wordSets[i]) chunkWords.add(word);
 		}
 		bufEnd = sentences[i].start + sentences[i].text.length;
 	}
@@ -270,4 +281,4 @@ export const SAMPLE_DOC = `B-Trees are the workhorse data structure of relationa
 
 HTTP caching is governed by response headers that tell intermediaries how to store and reuse a response. Cache-Control is the modern directive, with values like max-age, no-store, and stale-while-revalidate. ETag and Last-Modified enable conditional requests so the client can revalidate a cached copy without re-downloading the body. A correct caching policy can cut origin load by an order of magnitude and dramatically improve perceived performance.
 
-OAuth 2.0 is an authorization framework, not an authentication protocol — a distinction that catches teams off guard. The authorization code flow with PKCE is the standard for public clients like mobile and single-page apps. The access token grants API access; the refresh token mints new access tokens without re-prompting the user. Scopes constrain what the token can do, but enforcement happens at the resource server, not the authorization server.`;
+OAuth 2.0 is an authorization framework, not an authentication protocol — a distinction that catches teams off guard. The authorization code flow with PKCE is the standard for public clients like mobile and single-page apps. The authorization server issues an access token for API access, and a refresh token mints new access tokens without re-prompting the user. Scopes constrain what the token can do, but enforcement happens at the resource server, not the authorization server.`;

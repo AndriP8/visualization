@@ -52,7 +52,7 @@ export function NormalizationDemo() {
 	return (
 		<DemoSection
 			title="Demo 2: What normalization changes"
-			description="Length is noise in text search. A long document naturally produces a longer vector, and the dot product rewards that size even when the meaning is a poorer match. Switch the vectors to unit length and watch the ranking snap to meaning."
+			description="Length is noise in text search. Raw embedding norms can vary across inputs and models, and the dot product rewards a larger vector even when the meaning is a poorer match. Switch the vectors to unit length and watch the ranking snap to meaning."
 		>
 			<div className="space-y-5">
 				<div className="flex flex-wrap items-center gap-2">
@@ -188,8 +188,8 @@ export function NormalizationDemo() {
 					Normalizing is what makes{" "}
 					<strong className="text-zinc-200">dot product</strong> and{" "}
 					<strong className="text-zinc-200">Euclidean</strong> behave like
-					cosine. Most embedding APIs return unit vectors for exactly this
-					reason.
+					cosine. Many hosted embedding APIs normalize to unit vectors for this
+					reason; if your model doesn't, normalize explicitly.
 				</div>
 			</div>
 		</DemoSection>

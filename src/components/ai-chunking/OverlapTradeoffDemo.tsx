@@ -56,7 +56,7 @@ export function OverlapTradeoffDemo() {
 	return (
 		<DemoSection
 			title="Demo 2: How Much Should Chunks Overlap?"
-			description={`Cut a document at fixed intervals, and every cut risks slicing through a key phrase. Overlap means each chunk starts a few words before the previous one ended — duplicating those words so no phrase gets cut. You pay for that duplication in storage and embedding cost.`}
+			description={`Cut a document at fixed intervals, and every cut risks slicing through a key phrase. Overlap means each chunk starts a few words before the previous one ended — duplicating those words so phrases shorter than the overlap survive the boundary. You pay for that duplication in storage and embedding cost.`}
 		>
 			<div className="space-y-5">
 				<div className="space-y-2">
@@ -151,7 +151,7 @@ export function OverlapTradeoffDemo() {
 						</div>
 						<p className="text-[11px] text-zinc-500">
 							{boundaryCtx.hasOverlap
-								? "The highlighted text lives in both chunks. A phrase that crosses the boundary survives intact in one of them."
+								? "The highlighted text lives in both chunks. Phrases shorter than the overlap survive intact in one of them."
 								: "The ╎ is a boundary. A phrase that straddles it is split across two chunks — neither chunk contains the whole thing."}
 						</p>
 					</div>
@@ -235,9 +235,9 @@ export function OverlapTradeoffDemo() {
 					</p>
 					<p>
 						<span className="text-rose-300 font-medium">Heavy (50%+):</span>{" "}
-						Chunk count nearly doubles. You pay 2× embedding cost, 2× vector DB
-						storage, and the same content appears in retrieval results twice —
-						which can starve the context window.
+						Chunk count and embedding/storage cost rise fast — roughly 1.8×
+						storage at 50% and ~4× at 80%. The same content also appears in
+						multiple retrieval results, which can crowd the context window.
 					</p>
 				</div>
 			</div>

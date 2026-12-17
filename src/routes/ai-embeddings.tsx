@@ -41,17 +41,17 @@ function EmbeddingsPage() {
 								structure.
 							</p>
 							<p>
-								Once you have vectors, similarity becomes geometry. Production
-								APIs return{" "}
+								Once you have vectors, similarity becomes geometry. Many hosted
+								embedding APIs, like OpenAI's, return{" "}
 								<span className="text-violet-300 font-medium">
 									L2-normalized
 								</span>{" "}
-								vectors — every output sits on the surface of the unit sphere.
+								vectors, though local models may need explicit normalization.
 								For unit vectors, cosine similarity and Euclidean distance rank
 								points identically, so you can treat the choice as a convention
 								rather than a correctness question. Cosine is preferred in
-								practice because it's bounded to [−1, 1] and remains meaningful
-								even when magnitudes drift.
+								practice because it's bounded to [−1, 1] and ignores magnitude
+								when vectors aren't normalized.
 							</p>
 							<p className="text-zinc-400">
 								The demos below project a real 384-d MiniLM space to 2D, let you

@@ -37,9 +37,9 @@ export function CommonDistanceMetricsDemo() {
 	const cosineSim =
 		magA > 0 && magB > 0
 			? Math.max(-1, Math.min(1, dotProduct / (magA * magB)))
-			: 0;
-	const angleRad = Math.acos(cosineSim);
-	const angleDeg = (angleRad * 180) / Math.PI;
+			: null;
+	const angleDeg =
+		cosineSim === null ? null : (Math.acos(cosineSim) * 180) / Math.PI;
 
 	const dx = vecA.x - vecB.x;
 	const dy = vecA.y - vecB.y;
@@ -51,7 +51,7 @@ export function CommonDistanceMetricsDemo() {
 	return (
 		<DemoSection
 			title="Demo 1: The Common Metrics"
-			description="Each vector stands for a piece of text. Drag the endpoints and watch all three metrics react to the same change: cosine reads only the angle θ, the dot product also grows with vector length, and Euclidean reads only the straight-line gap between the arrow tips."
+			description="Each vector stands for a piece of text. Move the sliders and watch all three metrics react to the same change: cosine reads only the angle θ, the dot product also grows with vector length, and Euclidean reads only the straight-line gap between the arrow tips."
 		>
 			<div className="space-y-6">
 				{/* Presets */}
@@ -196,7 +196,8 @@ export function CommonDistanceMetricsDemo() {
 									fontSize={11}
 									fontWeight={500}
 								>
-									θ = {angleDeg.toFixed(1)}°
+									θ ={" "}
+									{angleDeg === null ? "undefined" : `${angleDeg.toFixed(1)}°`}
 								</text>
 							</svg>
 						</div>
@@ -289,7 +290,7 @@ export function CommonDistanceMetricsDemo() {
 										Similarity
 									</span>
 									<span className="text-xl font-bold font-mono text-violet-300">
-										{cosineSim.toFixed(4)}
+										{cosineSim === null ? "—" : cosineSim.toFixed(4)}
 									</span>
 								</div>
 								<div className="bg-zinc-950 p-2.5 rounded-lg border border-zinc-800">
@@ -297,7 +298,7 @@ export function CommonDistanceMetricsDemo() {
 										Distance (1 − sim)
 									</span>
 									<span className="text-xl font-bold font-mono text-zinc-400">
-										{(1 - cosineSim).toFixed(4)}
+										{cosineSim === null ? "—" : (1 - cosineSim).toFixed(4)}
 									</span>
 								</div>
 							</div>

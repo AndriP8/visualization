@@ -42,9 +42,11 @@ function VectorDistancePage() {
 								wrong direction quietly returns the worst matches first.
 							</p>
 							<p>
-								Vector length is the other trap. Most models return vectors of
-								length 1, and then dot product, cosine, and Euclidean all rank
-								identically. On raw vectors, a long document can win on size
+								Vector length is the other trap. Many hosted embedding APIs
+								normalize vectors to length 1; local models may not. For unit
+								vectors, dot product, cosine, and Euclidean all rank
+								identically. On raw vectors, differences in magnitude (not
+								necessarily document length) can let a weak match win on size
 								alone. Normalize to compare meaning.
 							</p>
 							<p className="text-zinc-400">

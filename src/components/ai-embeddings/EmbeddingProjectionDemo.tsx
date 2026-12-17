@@ -99,7 +99,6 @@ export function EmbeddingProjectionDemo() {
 					<svg
 						viewBox={`0 0 ${VIEWBOX.w} ${VIEWBOX.h}`}
 						className="w-full h-auto"
-						role="img"
 						aria-label="2D PCA projection of concept embeddings"
 					>
 						{/* Neighbor lines from the selected point */}
@@ -139,7 +138,7 @@ export function EmbeddingProjectionDemo() {
 									tabIndex={0}
 									aria-label={`${concept.text} (${concept.category})`}
 									aria-pressed={isSelected}
-									className="cursor-pointer focus:outline-none"
+									className="group cursor-pointer focus:outline-none"
 									opacity={dim}
 								>
 									<motion.circle
@@ -151,6 +150,7 @@ export function EmbeddingProjectionDemo() {
 										fill={color.fill}
 										stroke={isSelected ? "#fff" : "rgba(255,255,255,0.4)"}
 										strokeWidth={isSelected ? 2 : 1}
+										className="group-focus-visible:stroke-white group-focus-visible:stroke-2"
 									/>
 									<text
 										x={p.cx + 10}

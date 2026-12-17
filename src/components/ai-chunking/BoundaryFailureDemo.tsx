@@ -6,14 +6,9 @@ import { fixedSizeChunks, recursiveChunks } from "./chunking-utils";
 // A short, deliberately constructed sentence where the key technical phrase
 // sits near a likely fixed-size boundary. The phrase a user would search for
 // — "stale-while-revalidate" — is what gets cut in half.
-const SAMPLE = `Browsers and CDNs honor a Cache-Control directive named stale-while-revalidate that lets a stale response be served immediately while a background request refreshes the cache. This eliminates user-visible latency on cache misses without giving up freshness guarantees. Combined with a short max-age and a generous stale-while-revalidate window, an API can feel instant even when its origin is slow.`;
+const SAMPLE = `Modern browsers and content delivery networks honor a Cache-Control response directive commonly named stale-while-revalidate that lets a stale response be served immediately while a background request refreshes the cache. This eliminates user-visible latency on cache misses without giving up freshness guarantees. Combined with a short max-age and a generous revalidation window, an API can feel instant even when its origin is slow.`;
 
 const KEY_PHRASE = "stale-while-revalidate";
-
-function phraseSpansBoundary(text: string, phrase: string): boolean {
-	// True if the phrase does NOT appear intact in the text (some chunk lost it).
-	return !text.includes(phrase);
-}
 
 function highlightPhrase(text: string, phrase: string): React.ReactNode {
 	if (!text.includes(phrase)) {
@@ -77,11 +72,13 @@ export function BoundaryFailureDemo() {
 		[chunkSize],
 	);
 
-	const fixedBroken = fixed.filter((c) =>
-		phraseSpansBoundary(c.text, KEY_PHRASE),
-	).length;
 	const fixedHasIntact = fixed.some((c) => c.text.includes(KEY_PHRASE));
 	const recursiveHasIntact = recursive.some((c) => c.text.includes(KEY_PHRASE));
+	const fixedSplitChunks = fixed.filter(
+		(c) =>
+			!c.text.includes(KEY_PHRASE) &&
+			findEdgeFragment(c.text, KEY_PHRASE) !== null,
+	).length;
 
 	return (
 		<DemoSection
@@ -104,7 +101,8 @@ export function BoundaryFailureDemo() {
 						className="w-full accent-violet-500"
 					/>
 					<p className="text-[11px] text-zinc-600">
-						Shrink chunks to make boundary collisions more frequent.
+						Boundary collisions depend on where the cut points land; try
+						different sizes.
 					</p>
 				</div>
 
@@ -138,8 +136,9 @@ export function BoundaryFailureDemo() {
 							</span>
 						) : (
 							<span className="text-rose-300">
-								phrase split across {fixedBroken > 0 ? fixedBroken : 2} chunks —
-								retrieval misses it
+								phrase split across{" "}
+								{fixedSplitChunks > 0 ? fixedSplitChunks : 2} chunks — retrieval
+								misses it
 							</span>
 						)}
 						.

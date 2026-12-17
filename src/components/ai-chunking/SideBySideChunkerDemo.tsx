@@ -57,7 +57,7 @@ const CHUNK_TEXT_COLORS = [
 export function SideBySideChunkerDemo() {
 	const [strategy, setStrategy] = useState<Strategy>("fixed");
 	const [chunkSize, setChunkSize] = useState(400);
-	const [threshold, setThreshold] = useState(0.1);
+	const [threshold, setThreshold] = useState(0.06);
 
 	const chunks: Chunk[] = useMemo(
 		() =>
@@ -210,8 +210,8 @@ export function SideBySideChunkerDemo() {
 							<p>
 								<span className="text-amber-300 font-medium">Semantic:</span>{" "}
 								Breaks align with topic shifts in the document. Lower the
-								threshold and you'll see B-Trees, HTTP caching, and OAuth merge
-								into one chunk; raise it and chunks fragment.{" "}
+								threshold and topics merge together; raise it and chunks
+								fragment into individual sentences.{" "}
 								<span className="text-zinc-500">
 									(This demo uses lexical Jaccard overlap as a similarity proxy;
 									production semantic chunkers use sentence embeddings — same
