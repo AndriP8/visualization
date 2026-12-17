@@ -260,20 +260,20 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["B-Tree", "Full Scan", "Clustered", "Non-Clustered"],
 			},
 			{
-				to: "/sql-execution-order",
-				title: "SQL Execution Order",
-				icon: "📋",
-				description:
-					"How SQL engines actually process queries — FROM before SELECT, WHERE before HAVING, and why execution order differs from written order.",
-				tags: ["FROM", "WHERE", "GROUP BY", "SELECT"],
-			},
-			{
 				to: "/database-transactions",
 				title: "Database Transactions & Isolation",
 				icon: "🔒",
 				description:
 					"ACID properties, concurrency anomalies, isolation levels, and how MVCC prevents data corruption without blocking readers.",
 				tags: ["ACID", "MVCC", "Isolation Levels", "Concurrency"],
+			},
+			{
+				to: "/sql-execution-order",
+				title: "SQL Execution Order",
+				icon: "📋",
+				description:
+					"How SQL engines actually process queries — FROM before SELECT, WHERE before HAVING, and why execution order differs from written order.",
+				tags: ["FROM", "WHERE", "GROUP BY", "SELECT"],
 			},
 			{
 				to: "/database-query-flow",
@@ -377,6 +377,62 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 		],
 	},
 	{
+		title: "Data Structures",
+		description: "Core data structures visualized from first principles",
+		hoverBorder: "hover:border-purple-500/40",
+		hoverText: "group-hover:text-purple-300",
+		items: [
+			{
+				to: "/stacks-queues",
+				title: "Stacks & Queues",
+				icon: "📚",
+				description:
+					"Compare last-in, first-out stacks with first-in, first-out queues through interactive push, pop, enqueue, and dequeue operations.",
+				tags: ["LIFO", "FIFO", "Push / Pop", "Enqueue / Dequeue"],
+			},
+			{
+				to: "/trees",
+				title: "Trees",
+				icon: "🌳",
+				description:
+					"Explore binary search trees, lookup paths, and sorted in-order traversal.",
+				tags: ["BST", "Traversal", "Search", "Balancing"],
+			},
+			{
+				to: "/heaps",
+				title: "Heaps & Priority Queues",
+				icon: "⛰️",
+				description:
+					"Watch a min-heap preserve priority as values are inserted and removed.",
+				tags: ["Min-Heap", "Heapify", "Priority Queue", "O(log n)"],
+			},
+			{
+				to: "/graphs",
+				title: "Graphs",
+				icon: "🕸️",
+				description:
+					"Compare breadth-first and depth-first search over a graph and its adjacency list.",
+				tags: ["BFS", "DFS", "Adjacency List", "Shortest Path"],
+			},
+			{
+				to: "/hash-tables",
+				title: "Hash Tables",
+				icon: "#️⃣",
+				description:
+					"How hash functions, buckets, and collision resolution turn O(n) lookups into amortized O(1) — and what breaks that guarantee.",
+				tags: ["Hashing", "Collision", "Chaining", "Open Addressing"],
+			},
+			{
+				to: "/linked-lists",
+				title: "Linked Lists",
+				icon: "🔗",
+				description:
+					"O(1) insert/delete at a known position at the cost of O(n) traversal — singly, doubly, and circular variants compared.",
+				tags: ["Singly", "Doubly", "Circular", "Pointer"],
+			},
+		],
+	},
+	{
 		title: "Network",
 		description: "How browsers and servers communicate over the wire",
 		hoverBorder: "hover:border-teal-500/40",
@@ -449,62 +505,6 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 		],
 	},
 	{
-		title: "Data Structures",
-		description: "Core data structures visualized from first principles",
-		hoverBorder: "hover:border-purple-500/40",
-		hoverText: "group-hover:text-purple-300",
-		items: [
-			{
-				to: "/stacks-queues",
-				title: "Stacks & Queues",
-				icon: "📚",
-				description:
-					"Compare last-in, first-out stacks with first-in, first-out queues through interactive push, pop, enqueue, and dequeue operations.",
-				tags: ["LIFO", "FIFO", "Push / Pop", "Enqueue / Dequeue"],
-			},
-			{
-				to: "/trees",
-				title: "Trees",
-				icon: "🌳",
-				description:
-					"Explore binary search trees, lookup paths, and sorted in-order traversal.",
-				tags: ["BST", "Traversal", "Search", "Balancing"],
-			},
-			{
-				to: "/heaps",
-				title: "Heaps & Priority Queues",
-				icon: "⛰️",
-				description:
-					"Watch a min-heap preserve priority as values are inserted and removed.",
-				tags: ["Min-Heap", "Heapify", "Priority Queue", "O(log n)"],
-			},
-			{
-				to: "/graphs",
-				title: "Graphs",
-				icon: "🕸️",
-				description:
-					"Compare breadth-first and depth-first search over a graph and its adjacency list.",
-				tags: ["BFS", "DFS", "Adjacency List", "Shortest Path"],
-			},
-			{
-				to: "/hash-tables",
-				title: "Hash Tables",
-				icon: "#️⃣",
-				description:
-					"How hash functions, buckets, and collision resolution turn O(n) lookups into amortized O(1) — and what breaks that guarantee.",
-				tags: ["Hashing", "Collision", "Chaining", "Open Addressing"],
-			},
-			{
-				to: "/linked-lists",
-				title: "Linked Lists",
-				icon: "🔗",
-				description:
-					"O(1) insert/delete at a known position at the cost of O(n) traversal — singly, doubly, and circular variants compared.",
-				tags: ["Singly", "Doubly", "Circular", "Pointer"],
-			},
-		],
-	},
-	{
 		title: "AI Engineering",
 		description: "Building production systems with LLMs",
 		hoverBorder: "hover:border-violet-500/40",
@@ -517,6 +517,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				description:
 					"Prompt structure changes how a model interprets instructions, examples, and output constraints.",
 				tags: ["Few-Shot", "Hierarchy", "Reasoning"],
+			},
+			{
+				to: "/ai-chunking",
+				title: "Chunking Strategies",
+				icon: "✂️",
+				description:
+					"The same document chunked differently produces drastically different retrieval quality. Chunk size and boundary strategy decide if context is coherent or garbage.",
+				tags: ["Fixed", "Recursive", "Semantic", "Overlap"],
 			},
 			{
 				to: "/ai-embeddings",
@@ -551,20 +559,12 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["Retrieval", "Reranking", "Grounding"],
 			},
 			{
-				to: "/ai-chunking",
-				title: "Chunking Strategies",
-				icon: "✂️",
+				to: "/ai-fine-tuning",
+				title: "Fine-Tuning vs. RAG",
+				icon: "⚖️",
 				description:
-					"The same document chunked differently produces drastically different retrieval quality. Chunk size and boundary strategy decide if context is coherent or garbage.",
-				tags: ["Fixed", "Recursive", "Semantic", "Overlap"],
-			},
-			{
-				to: "/ai-streaming",
-				title: "Streaming & SSE",
-				icon: "🌊",
-				description:
-					"LLM APIs stream tokens over SSE so the UI renders progressively. Handling streams means managing backpressure, partial JSON, and clean cancellation.",
-				tags: ["SSE", "Backpressure", "Abort", "Partial JSON"],
+					"Choose whether to teach the model how to behave, retrieve what it should know, or combine both.",
+				tags: ["Weights", "Retrieval", "Hybrid"],
 			},
 			{
 				to: "/ai-tool-calling",
@@ -575,6 +575,14 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["Schema", "Loop", "Parallel", "Failures"],
 			},
 			{
+				to: "/ai-agent-loops",
+				title: "Agent Loops",
+				icon: "🔄",
+				description:
+					"Agents alternate between reasoning, tool actions, and observations until they complete or hit a safety limit.",
+				tags: ["ReAct", "Recovery", "Planning"],
+			},
+			{
 				to: "/ai-structured-output",
 				title: "Structured Output",
 				icon: "📐",
@@ -583,28 +591,20 @@ const CONCEPT_GROUPS: ConceptGroup[] = [
 				tags: ["JSON Mode", "Grammar", "FSM", "Constrained"],
 			},
 			{
+				to: "/ai-streaming",
+				title: "Streaming & SSE",
+				icon: "🌊",
+				description:
+					"LLM APIs stream tokens over SSE so the UI renders progressively. Handling streams means managing backpressure, partial JSON, and clean cancellation.",
+				tags: ["SSE", "Backpressure", "Abort", "Partial JSON"],
+			},
+			{
 				to: "/ai-prompt-injection",
 				title: "Prompt Injection",
 				icon: "🛡️",
 				description:
 					"Prompt injection exploits the model's inability to distinguish instructions from data. Attacker-controlled content in the context window can hijack behavior.",
 				tags: ["Jailbreak", "Indirect", "Exfiltration", "Guardrails"],
-			},
-			{
-				to: "/ai-fine-tuning",
-				title: "Fine-Tuning vs. RAG",
-				icon: "⚖️",
-				description:
-					"Choose whether to teach the model how to behave, retrieve what it should know, or combine both.",
-				tags: ["Weights", "Retrieval", "Hybrid"],
-			},
-			{
-				to: "/ai-agent-loops",
-				title: "Agent Loops",
-				icon: "🔄",
-				description:
-					"Agents alternate between reasoning, tool actions, and observations until they complete or hit a safety limit.",
-				tags: ["ReAct", "Recovery", "Planning"],
 			},
 			{
 				to: "/ai-evals-observability",
