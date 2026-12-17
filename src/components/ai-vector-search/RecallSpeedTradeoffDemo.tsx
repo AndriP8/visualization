@@ -4,42 +4,53 @@ import {
 	bruteForceTopK,
 	buildHnsw,
 	generatePoints,
+	HEIGHT,
+	mulberry32,
 	N,
 	searchHnsw,
+	WIDTH,
 } from "./hnsw";
 
-const EF_VALUES = [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+const EF_VALUES = [10, 12, 16, 24, 32, 48, 64, 96, 128];
 const K = 10;
-const QUERY = { x: 480, y: 90 };
+const QUERIES = (() => {
+	const rng = mulberry32(123);
+	return Array.from({ length: 40 }, () => ({
+		x: 30 + rng() * (WIDTH - 60),
+		y: 30 + rng() * (HEIGHT - 60),
+	}));
+})();
 
 export function RecallSpeedTradeoffDemo() {
 	const points = useMemo(generatePoints, []);
 	const { nodes, maxLevel, entry } = useMemo(() => buildHnsw(points), [points]);
-	const truth = useMemo(
-		() => new Set(bruteForceTopK(points, QUERY, K)),
-		[points],
-	);
 
 	const curve = useMemo(() => {
 		return EF_VALUES.map((ef) => {
-			const { results, visited } = searchHnsw(
-				nodes,
-				entry,
-				maxLevel,
-				QUERY,
-				ef,
-				K,
-			);
-			const found = results.filter((r) => truth.has(r)).length;
+			let recallSum = 0;
+			let costSum = 0;
+			for (const query of QUERIES) {
+				const truth = new Set(bruteForceTopK(points, query, K));
+				const { results, visited } = searchHnsw(
+					nodes,
+					entry,
+					maxLevel,
+					query,
+					ef,
+					K,
+				);
+				recallSum += results.filter((r) => truth.has(r)).length / K;
+				costSum += visited.size;
+			}
 			return {
 				ef,
-				recall: (found / K) * 100,
-				cost: visited.size,
+				recall: (recallSum / QUERIES.length) * 100,
+				cost: costSum / QUERIES.length,
 			};
 		});
-	}, [nodes, entry, maxLevel, truth]);
+	}, [nodes, entry, maxLevel, points]);
 
-	const [efIdx, setEfIdx] = useState(EF_VALUES.length - 4);
+	const [efIdx, setEfIdx] = useState(EF_VALUES.indexOf(16));
 	const current = curve[efIdx];
 
 	const chartW = 280;
@@ -71,7 +82,7 @@ export function RecallSpeedTradeoffDemo() {
 	return (
 		<DemoSection
 			title="Demo 4: Recall vs Speed Trade-off"
-			description="ef (Exploration Factor) is the size of the dynamic candidate list kept while refining on Layer 0 — a query-time knob (unlike build-time M). Left chart: Recall @10 vs ef (accuracy). Right chart: Cost (nodes visited) vs ef (search effort)."
+			description="ef (Exploration Factor) is the size of the dynamic candidate list kept while refining on Layer 0 — a query-time knob (unlike build-time M). Left chart: Recall @10 vs ef (accuracy). Right chart: average Cost (nodes visited) vs ef (search effort), averaged over 40 queries."
 		>
 			<div className="space-y-4">
 				<div>
@@ -160,7 +171,7 @@ export function RecallSpeedTradeoffDemo() {
 								fontSize={9}
 								fill="var(--color-zinc-500)"
 							>
-								ef=1
+								{`ef=${EF_VALUES[0]}`}
 							</text>
 							<text
 								x={chartW - 28}
@@ -168,7 +179,7 @@ export function RecallSpeedTradeoffDemo() {
 								fontSize={9}
 								fill="var(--color-zinc-500)"
 							>
-								ef=128
+								{`ef=${EF_VALUES[EF_VALUES.length - 1]}`}
 							</text>
 						</svg>
 						<p className="text-2xl font-bold text-cyan-300 mt-2">
@@ -178,7 +189,7 @@ export function RecallSpeedTradeoffDemo() {
 
 					<div className="bg-zinc-950 border border-zinc-800 rounded-lg p-4">
 						<p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">
-							Cost (nodes visited)
+							Cost (avg nodes visited)
 						</p>
 						<svg
 							viewBox={`0 0 ${chartW} ${chartH}`}
@@ -234,7 +245,7 @@ export function RecallSpeedTradeoffDemo() {
 							/>
 						</svg>
 						<p className="text-2xl font-bold text-violet-300 mt-2">
-							{current.cost}{" "}
+							{current.cost.toFixed(1)}{" "}
 							<span className="text-sm text-zinc-500">nodes</span>
 						</p>
 					</div>
@@ -247,9 +258,9 @@ export function RecallSpeedTradeoffDemo() {
 					nodes). <span className="font-mono">ef</span> is set per query at
 					search time; <span className="font-mono">M</span> (graph density) is
 					set at build time. Production typically targets 95–99% recall — past
-					that, cost climbs fast for diminishing returns. The curve here is for
-					one representative query on n={N} synthetic 2D points; real workloads
-					vary, but the shape is the same.
+					that, cost climbs fast for diminishing returns. The curve here
+					averages recall and nodes visited across 40 queries on n={N} synthetic
+					2D points; real workloads vary, but the shape is the same.
 				</div>
 			</div>
 		</DemoSection>

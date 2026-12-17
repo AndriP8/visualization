@@ -22,7 +22,7 @@ const K = 5;
 export function HnswSearchDemo() {
 	const points = useMemo(generatePoints, []);
 	const { nodes, maxLevel, entry } = useMemo(() => buildHnsw(points), [points]);
-	const [query, setQuery] = useState({ x: 480, y: 90 });
+	const [query, setQuery] = useState({ x: 300, y: 240 });
 	const [stepIdx, setStepIdx] = useState(0);
 
 	const { steps, results } = useMemo(
@@ -41,14 +41,10 @@ export function HnswSearchDemo() {
 	}, [trueTopK, results]);
 
 	useEffect(() => {
-		setStepIdx(0);
-	}, []);
-
-	useEffect(() => {
 		if (stepIdx >= steps.length) return;
 		const id = setTimeout(() => setStepIdx((s) => s + 1), 700);
 		return () => clearTimeout(id);
-	}, [stepIdx, steps.length]);
+	}, [stepIdx, steps]);
 
 	const visitedSoFar = useMemo(() => {
 		const set = new Set<number>();
@@ -63,11 +59,29 @@ export function HnswSearchDemo() {
 		stepIdx >= steps.length ? new Set(results) : new Set<number>();
 	const truthSet = new Set(trueTopK);
 
-	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
+	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+		if (e.detail === 0) return;
 		const rect = e.currentTarget.getBoundingClientRect();
 		const x = ((e.clientX - rect.left) / rect.width) * WIDTH;
 		const y = ((e.clientY - rect.top) / rect.height) * HEIGHT;
 		setQuery({ x, y });
+		setStepIdx(0);
+	}
+
+	function handleKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
+		const delta = e.shiftKey ? 40 : 10;
+		let dx = 0;
+		let dy = 0;
+		if (e.key === "ArrowLeft") dx = -delta;
+		else if (e.key === "ArrowRight") dx = delta;
+		else if (e.key === "ArrowUp") dy = -delta;
+		else if (e.key === "ArrowDown") dy = delta;
+		else return;
+		e.preventDefault();
+		setQuery({
+			x: Math.max(0, Math.min(WIDTH, query.x + dx)),
+			y: Math.max(0, Math.min(HEIGHT, query.y + dy)),
+		});
 		setStepIdx(0);
 	}
 
@@ -90,102 +104,108 @@ export function HnswSearchDemo() {
 						▶ Replay
 					</button>
 					<span className="text-xs text-zinc-500">
-						Click to move query. Currently on{" "}
+						Click the canvas, or focus it and use arrow keys, to move the query.
+						Currently on{" "}
 						<span className="text-cyan-300 font-mono">
 							Layer {currentLayerInfo?.layer ?? 0}
 						</span>
 					</span>
 				</div>
 
-				{/* biome-ignore lint/a11y/useKeyWithClickEvents: clickable canvas for query placement */}
-				<svg
-					viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+				<button
+					type="button"
 					onClick={handleClick}
-					className="w-full bg-zinc-950 border border-zinc-800 rounded-lg cursor-crosshair"
-					role="img"
-					aria-label="HNSW search traversal — click to set query"
+					onKeyDown={handleKeyDown}
+					className="block w-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50"
+					aria-label="HNSW search traversal — click or use arrow keys to move query"
 				>
-					{nodes.flatMap((node) =>
-						(node.neighbors[0] ?? [])
-							.filter((nid) => nid > node.id)
-							.map((nid) => (
-								<line
-									key={`bg-${node.id}-${nid}`}
-									x1={node.point.x}
-									y1={node.point.y}
-									x2={nodes[nid].point.x}
-									y2={nodes[nid].point.y}
-									stroke="var(--color-zinc-700)"
-									strokeOpacity={0.4}
-									strokeWidth={0.5}
+					<svg
+						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+						className="block w-full bg-zinc-950 border border-zinc-800 rounded-lg cursor-crosshair"
+						aria-hidden="true"
+					>
+						{nodes.flatMap((node) =>
+							(node.neighbors[0] ?? [])
+								.filter((nid) => nid > node.id)
+								.map((nid) => (
+									<line
+										key={`bg-${node.id}-${nid}`}
+										x1={node.point.x}
+										y1={node.point.y}
+										x2={nodes[nid].point.x}
+										y2={nodes[nid].point.y}
+										stroke="var(--color-zinc-700)"
+										strokeOpacity={0.4}
+										strokeWidth={0.5}
+									/>
+								)),
+						)}
+
+						{nodes.map((node) => {
+							const isVisited = visitedSoFar.has(node.id);
+							const isResult = resultsSet.has(node.id);
+							const isTruth = truthSet.has(node.id);
+							const isHit = isResult && isTruth;
+							const isMiss = isTruth && !isResult && stepIdx >= steps.length;
+							const fill = isHit
+								? "var(--color-cyan-400)"
+								: isMiss
+									? "var(--color-rose-500)"
+									: isResult
+										? "var(--color-cyan-300)"
+										: isVisited
+											? "var(--color-slate-500)"
+											: "var(--color-zinc-800)";
+							const r = isResult || isMiss ? 6 : isVisited ? 4 : 3;
+							return (
+								<motion.circle
+									key={node.id}
+									cx={node.point.x}
+									cy={node.point.y}
+									r={r}
+									fill={fill}
+									stroke={
+										isHit
+											? "var(--color-cyan-200)"
+											: isMiss
+												? "var(--color-rose-300)"
+												: "transparent"
+									}
+									strokeWidth={isHit || isMiss ? 2 : 0}
+									animate={{ r }}
+									transition={{ duration: 0.2 }}
 								/>
-							)),
-					)}
+							);
+						})}
 
-					{nodes.map((node) => {
-						const isVisited = visitedSoFar.has(node.id);
-						const isResult = resultsSet.has(node.id);
-						const isTruth = truthSet.has(node.id);
-						const isHit = isResult && isTruth;
-						const isMiss = isTruth && !isResult && stepIdx >= steps.length;
-						const fill = isHit
-							? "var(--color-cyan-400)"
-							: isMiss
-								? "var(--color-rose-500)"
-								: isResult
-									? "var(--color-cyan-300)"
-									: isVisited
-										? "var(--color-slate-500)"
-										: "var(--color-zinc-800)";
-						const r = isResult || isMiss ? 6 : isVisited ? 4 : 3;
-						return (
-							<motion.circle
-								key={node.id}
-								cx={node.point.x}
-								cy={node.point.y}
-								r={r}
-								fill={fill}
-								stroke={
-									isHit
-										? "var(--color-cyan-200)"
-										: isMiss
-											? "var(--color-rose-300)"
-											: "transparent"
-								}
-								strokeWidth={isHit || isMiss ? 2 : 0}
-								animate={{ r }}
-								transition={{ duration: 0.2 }}
+						{currentLayerInfo && stepIdx < steps.length && (
+							<circle
+								cx={nodes[currentLayerInfo.current].point.x}
+								cy={nodes[currentLayerInfo.current].point.y}
+								r={10}
+								fill="none"
+								stroke={LAYER_COLORS[currentLayerInfo.layer]}
+								strokeWidth={2}
 							/>
-						);
-					})}
+						)}
 
-					{currentLayerInfo && stepIdx < steps.length && (
 						<circle
-							cx={nodes[currentLayerInfo.current].point.x}
-							cy={nodes[currentLayerInfo.current].point.y}
+							cx={query.x}
+							cy={query.y}
 							r={10}
+							fill="var(--color-amber-500)"
+						/>
+						<circle
+							cx={query.x}
+							cy={query.y}
+							r={16}
 							fill="none"
-							stroke={LAYER_COLORS[currentLayerInfo.layer]}
+							stroke="var(--color-amber-500)"
+							strokeOpacity={0.4}
 							strokeWidth={2}
 						/>
-					)}
-
-					<circle
-						cx={query.x}
-						cy={query.y}
-						r={10}
-						fill="var(--color-amber-500)"
-					/>
-					<circle
-						cx={query.x}
-						cy={query.y}
-						r={16}
-						fill="none"
-						stroke="var(--color-amber-500)"
-						strokeOpacity={0.4}
-						strokeWidth={2}
-					/>
-				</svg>
+					</svg>
+				</button>
 
 				<div className="grid grid-cols-4 gap-3">
 					{[

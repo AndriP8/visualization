@@ -43,8 +43,8 @@ export function HnswGraphBuildDemo() {
 
 	return (
 		<DemoSection
-			title="Demo 2: HNSW Graph Construction"
-			description="Goal: build shortcuts so queries reach any point in ~log n hops instead of scanning all n. Upper layers are sparse long-range highways; the bottom layer (Layer 0) holds every node with dense local edges."
+			title="Demo 2: HNSW Graph Structure (simplified build)"
+			description="Goal: build shortcuts so queries reach any point in ~log n hops instead of scanning all n. Upper layers are sparse long-range highways; the bottom layer (Layer 0) holds every node with denser local edges."
 		>
 			<div className="space-y-4">
 				<div className="flex flex-wrap gap-2 items-center">
@@ -162,7 +162,10 @@ export function HnswGraphBuildDemo() {
 					<span className="font-mono">level = floor(-ln(U) / ln(M))</span>).
 					Most nodes land at Layer 0; exponentially fewer reach higher layers.{" "}
 					<span className="font-mono">M={4}</span> caps neighbors per node per
-					layer — this is set at build time.
+					layer in this simplified demo (real HNSW allows{" "}
+					<span className="font-mono">2M=8</span> at Layer 0). It connects each
+					node to its nearest earlier neighbors rather than using HNSW's greedy
+					candidate search, so build time is O(n²).
 				</div>
 			</div>
 		</DemoSection>

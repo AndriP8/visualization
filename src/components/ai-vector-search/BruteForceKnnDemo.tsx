@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 
 const WIDTH = 600;
@@ -39,6 +39,14 @@ export function BruteForceKnnDemo() {
 		y: 180,
 	});
 	const [step, setStep] = useState(N);
+	const scanRef = useRef<number | undefined>(undefined);
+
+	useEffect(
+		() => () => {
+			if (scanRef.current !== undefined) window.clearInterval(scanRef.current);
+		},
+		[],
+	);
 
 	const ranked = useMemo(() => {
 		if (!query) return [];
@@ -53,22 +61,54 @@ export function BruteForceKnnDemo() {
 		return new Set(ranked.slice(0, K).map((r) => r.i));
 	}, [ranked, query, visitedCount]);
 
-	function handleSvgClick(e: React.MouseEvent<SVGSVGElement>) {
-		const rect = e.currentTarget.getBoundingClientRect();
-		const x = ((e.clientX - rect.left) / rect.width) * WIDTH;
-		const y = ((e.clientY - rect.top) / rect.height) * HEIGHT;
-		setQuery({ x, y });
+	function stopScan() {
+		if (scanRef.current !== undefined) {
+			window.clearInterval(scanRef.current);
+			scanRef.current = undefined;
+		}
+	}
+
+	function moveQuery(x: number, y: number) {
+		stopScan();
+		setQuery({
+			x: Math.max(0, Math.min(WIDTH, x)),
+			y: Math.max(0, Math.min(HEIGHT, y)),
+		});
 		setStep(0);
 	}
 
+	function handleSvgClick(e: React.MouseEvent<HTMLButtonElement>) {
+		if (e.detail === 0) return;
+		const rect = e.currentTarget.getBoundingClientRect();
+		moveQuery(
+			((e.clientX - rect.left) / rect.width) * WIDTH,
+			((e.clientY - rect.top) / rect.height) * HEIGHT,
+		);
+	}
+
+	function handleSvgKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
+		if (!query) return;
+		const delta = e.shiftKey ? 40 : 10;
+		let dx = 0;
+		let dy = 0;
+		if (e.key === "ArrowLeft") dx = -delta;
+		else if (e.key === "ArrowRight") dx = delta;
+		else if (e.key === "ArrowUp") dy = -delta;
+		else if (e.key === "ArrowDown") dy = delta;
+		else return;
+		e.preventDefault();
+		moveQuery(query.x + dx, query.y + dy);
+	}
+
 	function play() {
+		stopScan();
 		setStep(0);
 		let i = 0;
-		const id = setInterval(() => {
+		scanRef.current = window.setInterval(() => {
 			i += 2;
 			if (i >= N) {
 				setStep(N);
-				clearInterval(id);
+				stopScan();
 			} else {
 				setStep(i);
 			}
@@ -91,75 +131,81 @@ export function BruteForceKnnDemo() {
 						▶ Animate scan
 					</button>
 					<span className="text-xs text-zinc-500 self-center">
-						Click anywhere on the canvas to move the query point.
+						Click the canvas, or focus it and use arrow keys, to move the query
+						point.
 					</span>
 				</div>
 
-				{/* biome-ignore lint/a11y/useKeyWithClickEvents: clickable canvas for query placement */}
-				<svg
-					viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+				<button
+					type="button"
 					onClick={handleSvgClick}
-					className="w-full bg-zinc-950 border border-zinc-800 rounded-lg cursor-crosshair"
-					role="img"
-					aria-label="2D vector space — click to set query"
+					onKeyDown={handleSvgKeyDown}
+					className="block w-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50"
+					aria-label="2D vector space — click or use arrow keys to move query"
 				>
-					{query &&
-						points
-							.slice(0, visitedCount)
-							.map((p) => (
-								<line
-									key={`line-${p.x}-${p.y}`}
-									x1={query.x}
-									y1={query.y}
-									x2={p.x}
-									y2={p.y}
-									stroke="var(--color-cyan-400)"
-									strokeOpacity={0.15}
-									strokeWidth={1}
+					<svg
+						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+						className="block w-full bg-zinc-950 border border-zinc-800 rounded-lg cursor-crosshair"
+						aria-hidden="true"
+					>
+						{query &&
+							points
+								.slice(0, visitedCount)
+								.map((p) => (
+									<line
+										key={`line-${p.x}-${p.y}`}
+										x1={query.x}
+										y1={query.y}
+										x2={p.x}
+										y2={p.y}
+										stroke="var(--color-cyan-400)"
+										strokeOpacity={0.15}
+										strokeWidth={1}
+									/>
+								))}
+						{points.map((p, i) => {
+							const isVisited = i < visitedCount;
+							const isTopK = topK.has(i);
+							const fill = isTopK
+								? "var(--color-cyan-400)"
+								: isVisited
+									? "var(--color-slate-600)"
+									: "var(--color-zinc-800)";
+							const r = isTopK ? 6 : 4;
+							return (
+								<motion.circle
+									key={`p-${p.x}-${p.y}`}
+									cx={p.x}
+									cy={p.y}
+									r={r}
+									fill={fill}
+									stroke={isTopK ? "var(--color-cyan-300)" : "transparent"}
+									strokeWidth={isTopK ? 2 : 0}
+									animate={{ r }}
 								/>
-							))}
-					{points.map((p, i) => {
-						const isVisited = i < visitedCount;
-						const isTopK = topK.has(i);
-						const fill = isTopK
-							? "var(--color-cyan-400)"
-							: isVisited
-								? "var(--color-slate-600)"
-								: "var(--color-zinc-800)";
-						const r = isTopK ? 6 : 4;
-						return (
-							<motion.circle
-								key={`p-${p.x}-${p.y}`}
-								cx={p.x}
-								cy={p.y}
-								r={r}
-								fill={fill}
-								stroke={isTopK ? "var(--color-cyan-300)" : "transparent"}
-								strokeWidth={isTopK ? 2 : 0}
-								animate={{ r }}
-							/>
-						);
-					})}
-					{query && (
-						<>
-							<circle
-								cx={query.x}
-								cy={query.y}
-								r={10}
-								fill="var(--color-amber-500)"
-							/>
-							<circle
-								cx={query.x}
-								cy={query.y}
-								r={16}
-								fill="none"
-								stroke="var(--color-amber-500)"
-								strokeOpacity={0.4}
-								strokeWidth={2}
-							/>
-						</>
-					)}
-				</svg>
+							);
+						})}
+						{query && (
+							<>
+								<circle
+									cx={query.x}
+									cy={query.y}
+									r={10}
+									fill="var(--color-amber-500)"
+								/>
+								<circle
+									cx={query.x}
+									cy={query.y}
+									r={16}
+									fill="none"
+									stroke="var(--color-amber-500)"
+									strokeOpacity={0.4}
+									strokeWidth={2}
+								/>
+							</>
+						)}
+					</svg>
+				</button>
 
 				<div className="grid grid-cols-3 gap-3">
 					{[
@@ -183,8 +229,8 @@ export function BruteForceKnnDemo() {
 					</span>{" "}
 					Each comparison is a dot product over{" "}
 					<span className="font-mono">d</span> dimensions. At n=10M and d=1536,
-					that's ~30B multiply-adds per query. Production embedding sets need
-					sub-linear search — which is why ANN exists.
+					that's ~15B multiply-adds (~30B FLOPs) per query. Production embedding
+					sets need sub-linear search — which is why ANN exists.
 				</div>
 			</div>
 		</DemoSection>

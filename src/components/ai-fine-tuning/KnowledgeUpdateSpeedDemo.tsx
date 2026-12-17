@@ -9,22 +9,37 @@ type UpdateState = "idle" | "processing" | "complete";
 export function KnowledgeUpdateSpeedDemo() {
 	const [method, setMethod] = useState<Method>("rag");
 	const [status, setStatus] = useState<UpdateState>("idle");
-	const timerRef = useRef<number | undefined>(undefined);
+	const [activeStep, setActiveStep] = useState(0);
+	const timers = useRef<number[]>([]);
 
-	useEffect(() => () => window.clearTimeout(timerRef.current), []);
+	useEffect(
+		() => () => {
+			timers.current.forEach(window.clearTimeout);
+		},
+		[],
+	);
+
+	const clearTimers = () => {
+		timers.current.forEach(window.clearTimeout);
+		timers.current = [];
+	};
 
 	const reset = (nextMethod: Method) => {
-		window.clearTimeout(timerRef.current);
+		clearTimers();
 		setMethod(nextMethod);
 		setStatus("idle");
+		setActiveStep(0);
 	};
 
 	const update = () => {
-		window.clearTimeout(timerRef.current);
+		clearTimers();
 		setStatus("processing");
-		timerRef.current = window.setTimeout(
-			() => setStatus("complete"),
-			method === "rag" ? 650 : 1800,
+		setActiveStep(0);
+		const duration = method === "rag" ? 650 : 1800;
+		timers.current.push(
+			window.setTimeout(() => setActiveStep(1), duration / 3),
+			window.setTimeout(() => setActiveStep(2), (duration * 2) / 3),
+			window.setTimeout(() => setStatus("complete"), duration),
 		);
 	};
 
@@ -40,9 +55,9 @@ export function KnowledgeUpdateSpeedDemo() {
 			"Publish model version",
 		])
 		.with({ status: "complete" }, () => [
-			"Knowledge is available",
+			"Update finished",
 			"Query the updated system",
-			"No further work",
+			"Validate with a test query",
 		])
 		.otherwise(() => [
 			"New fact is not indexed",
@@ -53,7 +68,7 @@ export function KnowledgeUpdateSpeedDemo() {
 	return (
 		<DemoSection
 			title="Demo 1: Knowledge Update Speed"
-			description="RAG changes the retrieval index at runtime; fine-tuning changes model parameters through a training pipeline. The time-to-update difference is the key trade-off for changing facts."
+			description="RAG changes the retrieval index at runtime; fine-tuning trains, evaluates, and rolls out a new model version. The time-to-update difference is the key trade-off for changing facts. Animation timings are compressed — the metrics below show realistic order-of-magnitude ranges."
 		>
 			<div className="space-y-5">
 				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -109,14 +124,24 @@ export function KnowledgeUpdateSpeedDemo() {
 									initial={{ opacity: 0.35 }}
 									animate={{
 										opacity:
-											status === "processing" || status === "complete"
+											status === "complete"
 												? 1
-												: 0.45,
+												: status === "processing"
+													? index <= activeStep
+														? 1
+														: 0.45
+													: 0.45,
 									}}
 									className="flex items-center gap-2 text-xs text-zinc-400"
 								>
 									<span
-										className={`h-1.5 w-1.5 rounded-full ${index === 0 && status === "processing" ? "bg-cyan-400 animate-pulse text-on-accent" : status === "complete" ? "bg-emerald-400 text-on-accent" : "bg-zinc-700"}`}
+										className={`h-1.5 w-1.5 rounded-full ${
+											status === "complete"
+												? "bg-emerald-400 text-on-accent"
+												: status === "processing" && index === activeStep
+													? "bg-cyan-400 animate-pulse text-on-accent"
+													: "bg-zinc-700"
+										}`}
 									/>
 									{detail}
 								</motion.div>
@@ -151,8 +176,8 @@ export function KnowledgeUpdateSpeedDemo() {
 						value={status === "complete" ? "Current" : "Stale"}
 					/>
 					<Metric
-						label="Update time"
-						value={method === "rag" ? "~0.6s" : "~1.8s"}
+						label="Typical update time"
+						value={method === "rag" ? "Seconds–minutes" : "Hours–days"}
 					/>
 					<Metric
 						label="Runtime context"
@@ -163,7 +188,10 @@ export function KnowledgeUpdateSpeedDemo() {
 				<div className="rounded-lg border border-zinc-700/50 bg-zinc-800/30 p-3 text-xs text-zinc-400">
 					<span className="font-medium text-cyan-300">Read the result:</span>{" "}
 					RAG is naturally suited to facts that change. Fine-tuning is better
-					suited to stable behavior, style, or task-specific patterns.
+					suited to stable behavior, style, or task-specific patterns — and is
+					not a reliable way to update a single fact, so the weights path above
+					only illustrates the retraining pipeline. Real fine-tuning also needs
+					evaluation and rollout.
 				</div>
 			</div>
 		</DemoSection>

@@ -15,7 +15,7 @@ function FineTuningPage() {
 			<PageHeader
 				topic={{ label: "AI Engineering", color: "violet" }}
 				title="Fine-Tuning vs. RAG"
-				subtitle="When to bake knowledge into the model's weights versus when to provide it in the context window."
+				subtitle="When to change the model's behavior or output format versus when to supply facts at runtime."
 				gradient={{ from: "violet-400", to: "indigo-400" }}
 				explanation={{
 					content: (

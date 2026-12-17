@@ -35,7 +35,7 @@ const OUTPUTS: Record<PromptStyle, { text: string; verdict: string }> = {
 			"The 30-day claim is grounded. The fee claim is invented — nothing in the context mentions fees. The model filled the gap with plausible-sounding training-data knowledge. This is hallucination, even though retrieval was perfect.",
 	},
 	grounded: {
-		text: "You have 30 days from your purchase date to request a refund. I don't know what the fee is based on the provided context.",
+		text: "You have 30 days from your purchase date to request a refund. I don't know based on the provided context.",
 		verdict:
 			"Model answered what the context supports and explicitly refused the rest. Same retrieval, same model — only the prompt enforces the refusal behavior.",
 	},

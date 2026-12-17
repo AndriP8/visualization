@@ -25,7 +25,7 @@ const CANDIDATES: Chunk[] = [
 		id: "c2",
 		text: "Refunds are issued to the original payment method within 5 business days.",
 		annScore: 0.91,
-		rerankScore: 0.62,
+		rerankScore: 0.34,
 	},
 	{
 		id: "c4",
@@ -57,11 +57,11 @@ type Stage =
 	| "done";
 
 const STAGES: { key: Stage; label: string }[] = [
-	{ key: "embedding", label: "1. Embed query" },
-	{ key: "searching", label: "2. ANN search" },
-	{ key: "reranking", label: "3. Rerank" },
-	{ key: "assembling", label: "4. Assemble prompt" },
-	{ key: "generating", label: "5. LLM generates" },
+	{ key: "embedding", label: "Embed query" },
+	{ key: "searching", label: "ANN search" },
+	{ key: "reranking", label: "Rerank" },
+	{ key: "assembling", label: "Assemble prompt" },
+	{ key: "generating", label: "LLM generates" },
 ];
 
 export function OnlineQueryDemo() {
@@ -130,7 +130,7 @@ export function OnlineQueryDemo() {
 				{/* Stages */}
 				<div className="flex flex-wrap gap-2">
 					{STAGES.filter((s) => useReranker || s.key !== "reranking").map(
-						(s) => {
+						(s, visibleIdx) => {
 							const order: Stage[] = useReranker
 								? [
 										"embedding",
@@ -162,7 +162,7 @@ export function OnlineQueryDemo() {
 												: "border-zinc-800 bg-zinc-900 text-zinc-500"
 									}`}
 								>
-									{s.label}
+									{visibleIdx + 1}. {s.label}
 								</div>
 							);
 						},

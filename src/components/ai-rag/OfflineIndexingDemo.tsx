@@ -236,10 +236,10 @@ export function OfflineIndexingDemo() {
 
 				<div className="bg-zinc-800/30 border border-zinc-700/50 rounded-lg p-3 text-xs text-zinc-400">
 					<span className="text-violet-300 font-medium">Why offline:</span>{" "}
-					Embedding is the expensive step (one model call per chunk). Doing it
-					at query time would add seconds of latency per request. Indexing
-					trades upfront compute for fast lookup later — and only re-runs when
-					documents change.
+					Embedding the whole corpus at query time would repeat expensive work
+					on every request. Offline indexing pays that cost once (typically
+					batched) and only re-runs when documents change, so queries need just
+					one query embedding plus an ANN lookup.
 				</div>
 			</div>
 		</DemoSection>

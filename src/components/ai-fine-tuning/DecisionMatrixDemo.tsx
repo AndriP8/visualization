@@ -5,25 +5,53 @@ import { DemoSection } from "../shared/DemoSection";
 
 export function DecisionMatrixDemo() {
 	const [dataChanges, setDataChanges] = useState(false);
-	const [needsFormat, setNeedsFormat] = useState(false);
+	const [privateData, setPrivateData] = useState(false);
+	const [needsBehavior, setNeedsBehavior] = useState(false);
+	const [costPressure, setCostPressure] = useState(false);
 
-	const recommendation = match({ dataChanges, needsFormat })
-		.with({ dataChanges: true, needsFormat: true }, () => ({
+	const retrievalNeeded = dataChanges || privateData;
+	const trainingCandidate = needsBehavior || costPressure;
+
+	const recommendation = match({
+		retrievalNeeded,
+		needsBehavior,
+		costPressure,
+	})
+		.with({ retrievalNeeded: true, needsBehavior: true }, () => ({
 			name: "Hybrid",
 			color: "text-emerald-300",
 			reason:
-				"Fine-tune the behavior and retrieve the latest facts at runtime.",
+				"Retrieve fresh or permissioned facts at runtime and adapt behavior around them.",
 		}))
-		.with({ dataChanges: true, needsFormat: false }, () => ({
+		.with({ retrievalNeeded: true, costPressure: true }, () => ({
+			name: "Hybrid",
+			color: "text-emerald-300",
+			reason:
+				"Keep facts and access control in retrieval; use fine-tuning or distillation for cost/latency.",
+		}))
+		.with({ retrievalNeeded: true }, () => ({
 			name: "RAG",
 			color: "text-cyan-300",
 			reason:
 				"Retrieve current, permissioned facts without retraining the model.",
 		}))
-		.with({ dataChanges: false, needsFormat: true }, () => ({
+		.with({ needsBehavior: true, costPressure: true }, () => ({
 			name: "Fine-tuning",
 			color: "text-violet-300",
-			reason: "Teach a stable response pattern, style, or specialized task.",
+			reason:
+				"Teach stable behavior and reduce per-request cost or latency after evals justify it.",
+		}))
+		.with({ needsBehavior: true }, () => ({
+			name: "Prompting first",
+			color: "text-amber-300",
+			reason:
+				"Use prompting and structured outputs; fine-tune only if evals show a repeatable gap.",
+		}))
+		.with({ costPressure: true }, () => ({
+			name: "Fine-tune or distill",
+			color: "text-violet-300",
+			reason:
+				"Use distillation or fine-tuning to cut cost or latency only after evals show the gain.",
 		}))
 		.otherwise(() => ({
 			name: "Base model",
@@ -35,7 +63,7 @@ export function DecisionMatrixDemo() {
 	return (
 		<DemoSection
 			title="Demo 3: Choose the Right Adaptation"
-			description="Answer two product questions and see whether the problem is primarily about changing knowledge, learned behavior, or both."
+			description="Answer four product questions and see whether the problem is about changing knowledge, access control, learned behavior, or cost/latency."
 		>
 			<div className="space-y-5">
 				<div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -47,10 +75,24 @@ export function DecisionMatrixDemo() {
 						accent="cyan"
 					/>
 					<ChoiceCard
-						active={needsFormat}
-						label="Do you need stable style or format?"
-						detail="Brand voice, JSON shape, domain workflow"
-						onClick={() => setNeedsFormat((value) => !value)}
+						active={privateData}
+						label="Is the data private or permission-scoped?"
+						detail="Per-user records, access-controlled documents"
+						onClick={() => setPrivateData((value) => !value)}
+						accent="cyan"
+					/>
+					<ChoiceCard
+						active={needsBehavior}
+						label="Do you need stable style, format, or a specialized task?"
+						detail="Brand voice, complex output shape, domain workflow"
+						onClick={() => setNeedsBehavior((value) => !value)}
+						accent="violet"
+					/>
+					<ChoiceCard
+						active={costPressure}
+						label="Are latency or token cost the bottleneck at high volume?"
+						detail="High QPS, strict p95 latency, tight budget"
+						onClick={() => setCostPressure((value) => !value)}
 						accent="violet"
 					/>
 				</div>
@@ -74,20 +116,30 @@ export function DecisionMatrixDemo() {
 					</p>
 				</motion.div>
 
-				<div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+				<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
 					<Metric label="Changing facts" value={dataChanges ? "Yes" : "No"} />
-					<Metric label="Stable behavior" value={needsFormat ? "Yes" : "No"} />
-					<Metric label="Index needed" value={dataChanges ? "Yes" : "No"} />
+					<Metric label="Private / scoped" value={privateData ? "Yes" : "No"} />
+					<Metric
+						label="Stable behavior"
+						value={needsBehavior ? "Yes" : "No"}
+					/>
+					<Metric
+						label="Cost / latency pressure"
+						value={costPressure ? "Yes" : "No"}
+					/>
+					<Metric label="Index needed" value={retrievalNeeded ? "Yes" : "No"} />
 					<Metric
 						label="Training needed"
-						value={needsFormat ? "Maybe" : "No"}
+						value={trainingCandidate ? "Maybe" : "No"}
 					/>
 				</div>
 
 				<div className="rounded-lg border border-zinc-700/50 bg-zinc-800/30 p-3 text-xs text-zinc-400">
 					<span className="font-medium text-emerald-300">Rule of thumb:</span>{" "}
-					use RAG for what the model should know now, fine-tuning for how it
-					should behave, and both when the application needs both properties.
+					use RAG for fresh or access-controlled facts, fine-tuning for stable
+					behavior where evals justify it, and both when the application needs
+					both properties. For a JSON shape alone, try structured outputs or
+					constrained decoding before fine-tuning.
 				</div>
 			</div>
 		</DemoSection>
