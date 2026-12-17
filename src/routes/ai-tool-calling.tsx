@@ -41,9 +41,10 @@ function ToolCallingPage() {
 								<span className="font-medium">application</span> runs the tool,
 								appends a{" "}
 								<span className="font-mono text-indigo-200">tool_result</span>{" "}
-								to the conversation as a user-role message, and re-invokes the
-								model with the full history. This repeats until the model
-								returns a response with no{" "}
+								to the conversation (Anthropic uses a user-role message; OpenAI
+								uses <span className="font-mono">role: "tool"</span>), and
+								re-invokes the model with the full history. This repeats until
+								the model returns a response with no{" "}
 								<span className="font-mono text-indigo-200">tool_use</span>{" "}
 								block.{" "}
 								<span className="font-medium">

@@ -108,6 +108,32 @@ const STEPS: Step[] = [
 			"Unconstrained model would close the object with '}' (highest raw logit), omitting the required 'age' property. Grammar mask enforces ',' to continue parsing.",
 	},
 	{
+		emittedAfter: `{"name":"Ada","age"`,
+		logits: {
+			'"age"': 2.8,
+			"}": 1.6,
+			"```": 1.2,
+		},
+		allowed: [`"age"`],
+		naivePick: `"age"`,
+		constrainedPick: `"age"`,
+		stateNote:
+			"After the comma, 'age' is the only remaining required key. additionalProperties: false masks any undeclared key, and a closing brace is illegal until 'age' is present.",
+	},
+	{
+		emittedAfter: `{"name":"Ada","age":`,
+		logits: {
+			":": 3.8,
+			",": 1.2,
+			"}": 0.6,
+		},
+		allowed: [":"],
+		naivePick: ":",
+		constrainedPick: ":",
+		stateNote:
+			"Immediately after an object key, only ':' is syntactically legal in JSON.",
+	},
+	{
 		emittedAfter: `{"name":"Ada","age":36`,
 		logits: {
 			"36": 2.7,
@@ -301,12 +327,16 @@ export function ConstrainedMaskingDemo() {
 
 				<div>
 					<div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">
-						Prefix Generated (After Step #{stepIdx + 1} Selection)
+						Prefix Before Step #{stepIdx + 1} Selection (shared input state)
 					</div>
 					<div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 font-mono text-sm">
-						<span className="text-emerald-200 font-semibold">
-							{step.emittedAfter}
-						</span>
+						{stepIdx === 0 ? (
+							<span className="text-zinc-600">(empty buffer)</span>
+						) : (
+							<span className="text-emerald-200 font-semibold">
+								{STEPS[stepIdx - 1].emittedAfter}
+							</span>
+						)}
 					</div>
 				</div>
 
@@ -469,13 +499,14 @@ export function ConstrainedMaskingDemo() {
 				</div>
 
 				<div className="rounded-md border border-zinc-800 bg-zinc-950/70 p-3 text-xs text-zinc-400 leading-relaxed">
-					<span className="text-zinc-300 font-medium">
-						Mathematical Guarantee:
-					</span>{" "}
+					<span className="text-zinc-300 font-medium">Grammar Guarantee:</span>{" "}
 					Because illegal transitions have masked logits set to -infinity, their
 					exponential term equals zero (exp(-inf) = 0), making their probability
 					strictly 0.0%. The model cannot emit malformed JSON or violate the
-					schema, regardless of temperature or random sampling.
+					grammar-encoded constraints (types, required fields, enums),
+					regardless of temperature. Keywords not compiled into the grammar
+					(e.g. some <span className="font-mono">format</span> or semantic
+					constraints) still need validation after parsing.
 				</div>
 			</div>
 		</DemoSection>

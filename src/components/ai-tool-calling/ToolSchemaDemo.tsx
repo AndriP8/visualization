@@ -40,7 +40,38 @@ const SCENARIOS: Scenario[] = [
   }
 }`,
 		annotation:
-			'Model correctly names "get_weather" and provides "city" (required). Schema compliance is very high in practice but not token-level guaranteed — Anthropic does not constrain tool inputs the way OpenAI\'s structured-output strict mode does. Treat schemas as strong hints, not contracts.',
+			'Model correctly names "get_weather" and provides "city" (required). By default, schema compliance is very high in practice but not token-level guaranteed — treat the schema as a strong hint. Anthropic also supports `strict: true` on tool definitions (structured-outputs beta), which guarantees schema validation on tool names and inputs.',
+	},
+	{
+		id: "strict",
+		label: "Strict mode enabled",
+		description: "strict: true guarantees schema validation on name and input",
+		schema: `{
+  "name": "get_weather",
+  "description": "Get current weather for a city.",
+  "strict": true,
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "City name, e.g. 'Tokyo'"
+      }
+    },
+    "required": ["city"],
+    "additionalProperties": false
+  }
+}`,
+		modelOutput: `{
+  "type": "tool_use",
+  "id": "tu_01ST",
+  "name": "get_weather",
+  "input": {
+    "city": "Tokyo"
+  }
+}`,
+		annotation:
+			"With strict: true, the tool name and input are constrained to the schema — missing required fields and extra keys become impossible, not just unlikely. Without strict mode the schema is only a prompt-level hint.",
 	},
 	{
 		id: "vague-desc",
@@ -224,14 +255,16 @@ export function ToolSchemaDemo() {
 					<span className="text-orange-300 font-medium">
 						Schema compliance vs. guarantee:
 					</span>{" "}
-					The schema is a strong prompt signal — compliance is very high in
-					practice but not mathematically guaranteed. Anthropic's{" "}
-					<span className="font-mono text-zinc-300">tool_choice</span> field
-					lets you force the model to call <em>some</em> tool (
+					By default the schema is a strong prompt signal — compliance is very
+					high in practice but not mathematically guaranteed.{" "}
+					<span className="font-mono text-zinc-300">tool_choice</span> forces
+					the model to call <em>some</em> tool (
 					<span className="font-mono text-zinc-300">any</span>) or a specific
-					tool by name, but the <em>structure</em> of the input is still
-					model-generated and can drift. For hard structural guarantees, use
-					constrained decoding (see Structured Output topic).
+					tool by name, but doesn't constrain input structure. Set{" "}
+					<span className="font-mono text-zinc-300">strict: true</span> on the
+					tool definition (structured-outputs beta) to constrain tool names and
+					inputs to the schema (see Structured Output topic for how the mask
+					works).
 				</div>
 			</div>
 		</DemoSection>

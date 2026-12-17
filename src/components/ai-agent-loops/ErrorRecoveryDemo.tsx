@@ -11,6 +11,8 @@ type RecoveryStep =
 	| "observation"
 	| "final";
 
+const MAX_RETRIES = 3;
+
 const TRACE: { id: RecoveryStep; type: string; text: string; color: string }[] =
 	[
 		{
@@ -57,25 +59,30 @@ export function ErrorRecoveryDemo() {
 
 	useEffect(() => {
 		if (!playing) return;
-		const timer = window.setInterval(() => {
-			setStep((current) => {
-				if (current >= TRACE.length) {
-					setPlaying(false);
-					return current;
-				}
-				return current + 1;
-			});
-		}, 650);
-		return () => window.clearInterval(timer);
-	}, [playing]);
+		if (step >= TRACE.length) {
+			setPlaying(false);
+			return;
+		}
+		const timer = window.setTimeout(
+			() => setStep((current) => Math.min(TRACE.length, current + 1)),
+			650,
+		);
+		return () => window.clearTimeout(timer);
+	}, [playing, step]);
 
 	const start = () => {
 		setStep(0);
 		setPlaying(true);
 	};
+	const attempts = TRACE.slice(0, step).filter((item) =>
+		item.id.startsWith("action"),
+	).length;
+	const errors = TRACE.slice(0, step).filter(
+		(item) => item.id === "error",
+	).length;
 	const status = match({ step, playing })
-		.with({ playing: true }, () => "Running")
 		.with({ step: TRACE.length }, () => "Recovered")
+		.with({ playing: true }, () => "Running")
 		.otherwise(() => "Ready");
 
 	return (
@@ -116,22 +123,12 @@ export function ErrorRecoveryDemo() {
 					</div>
 				</div>
 				<div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+					<Metric label="Attempts" value={attempts.toString()} />
+					<Metric label="Errors" value={errors.toString()} />
 					<Metric
-						label="Attempts"
-						value={Math.min(
-							2,
-							TRACE.slice(0, step).filter((item) =>
-								item.id.startsWith("action"),
-							).length,
-						).toString()}
+						label="Retries left"
+						value={Math.max(0, MAX_RETRIES - errors).toString()}
 					/>
-					<Metric
-						label="Errors"
-						value={TRACE.slice(0, step)
-							.filter((item) => item.id === "error")
-							.length.toString()}
-					/>
-					<Metric label="Retry budget" value="3" />
 					<Metric
 						label="Terminated"
 						value={step === TRACE.length ? "Yes" : "No"}

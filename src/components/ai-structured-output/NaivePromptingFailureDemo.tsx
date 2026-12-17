@@ -107,7 +107,8 @@ export function NaivePromptingFailureDemo() {
 	const caughtByLabel = match(active.caughtBy)
 		.with(
 			"strict-parse",
-			() => "Caught by JSON.parse — JSON mode would also reject.",
+			() =>
+				"Caught by JSON.parse — JSON mode prevents syntax errors like this.",
 		)
 		.with(
 			"schema-check",

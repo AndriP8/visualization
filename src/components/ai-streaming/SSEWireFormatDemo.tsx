@@ -47,13 +47,13 @@ export function SSEWireFormatDemo() {
 				const delta = TOKENS[idx];
 				setEvents((prev) => [
 					...prev,
-					{ id: idx, raw: buildEvent(delta, idx), delta },
+					{ id: idx, raw: `${buildEvent(delta, idx)}\n\n`, delta },
 				]);
 				idx++;
 			} else {
 				setEvents((prev) => [
 					...prev,
-					{ id: idx, raw: "data: [DONE]", delta: "", done: true },
+					{ id: idx, raw: "data: [DONE]\n\n", delta: "", done: true },
 				]);
 				if (intervalRef.current) clearInterval(intervalRef.current);
 				setRunning(false);
@@ -84,7 +84,7 @@ export function SSEWireFormatDemo() {
 	return (
 		<DemoSection
 			title="Demo 1: SSE Wire Format"
-			description="An LLM streaming response is a sequence of newline-delimited `data:` lines over a single long-lived HTTP response. Each line carries a JSON delta with the next token(s); the stream terminates with `data: [DONE]`."
+			description="OpenAI Chat Completions streaming format: `data:` lines carrying JSON deltas, separated into frames by blank lines and terminated with `data: [DONE]`. Other providers differ — Anthropic sends named `event:` frames (e.g. content_block_delta, message_stop) with no [DONE] sentinel."
 		>
 			<div className="space-y-5">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -124,7 +124,7 @@ export function SSEWireFormatDemo() {
 										initial={{ opacity: 0, x: -8 }}
 										animate={{ opacity: 1, x: 0 }}
 										transition={{ duration: 0.2 }}
-										className={`break-all ${
+										className={`break-all whitespace-pre-wrap ${
 											ev.done ? "text-rose-400" : "text-zinc-300"
 										}`}
 									>
@@ -135,7 +135,7 @@ export function SSEWireFormatDemo() {
 							</AnimatePresence>
 							{events.length === 0 && (
 								<p className="text-zinc-600 italic">
-									Press start — events will appear here.
+									Press "Start stream" — events will appear here.
 								</p>
 							)}
 						</div>
@@ -206,21 +206,26 @@ let buffer = "";
 
 while (true) {
   const { value, done } = await reader.read();
-  if (done) break;
-  buffer += decoder.decode(value, { stream: true });
+  buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
 
-  // SSE frames are separated by a blank line — split, keep the tail.
-  const lines = buffer.split("\\n");
-  buffer = lines.pop() ?? "";
+  // SSE frames are separated by a blank line — keep the trailing partial frame.
+  const frames = buffer.split(/\\r?\\n\\r?\\n/);
+  buffer = done ? "" : (frames.pop() ?? "");
 
-  for (const line of lines) {
-    if (!line.startsWith("data:")) continue;
-    // Strip the "data:" prefix (5 chars) to extract the event payload
-    const payload = line.slice(5).trim();
+  for (const frame of frames) {
+    // One event's data can span multiple data: lines — join them first.
+    const payload = frame
+      .split(/\\r?\\n/)
+      .filter((line) => line.startsWith("data:"))
+      .map((line) => line.slice(5).trimStart())
+      .join("\\n");
+    if (!payload) continue;
     if (payload === "[DONE]") return;
     const { choices } = JSON.parse(payload);
     onDelta(choices[0].delta.content ?? "");
   }
+
+  if (done) break;
 }`}
 					/>
 				</div>
@@ -229,9 +234,12 @@ while (true) {
 					<span className="text-violet-300 font-medium">
 						Why SSE, not WebSocket:
 					</span>{" "}
-					Generation is unidirectional (server → client). SSE runs over plain
-					HTTP, traverses proxies cleanly, and gets automatic compression and
-					auth headers for free. WebSocket is over-engineered for one-way token
+					Generation is unidirectional (server → client). SSE over fetch runs on
+					plain HTTP and can send normal auth headers (the browser{" "}
+					<span className="font-mono">EventSource</span> API cannot send custom
+					headers). Disable proxy/compression buffering (e.g.{" "}
+					<span className="font-mono">X-Accel-Buffering: no</span>) so events
+					flush immediately. WebSocket is over-engineered for one-way token
 					push.
 				</div>
 			</div>

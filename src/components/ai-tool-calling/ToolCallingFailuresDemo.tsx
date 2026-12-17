@@ -76,13 +76,14 @@ async function executeTool(name: string, input: unknown) {
 		id: "hallucinated-name",
 		label: "Hallucinated tool name",
 		symptom:
-			'Model emits tool_use with name "fetch_temperature" but only "get_weather" is in the tool list. App silently ignores the unknown name — model never gets feedback and retries the same bad call forever.',
-		bug: "App doesn't validate tool names. Unknown calls are silently dropped, leaving the model in a dead state with no feedback.",
-		fix: "Whitelist tool names. If the model calls an unknown tool, return is_error: true with the list of valid names. The model can then self-correct.",
+			'Model emits tool_use with name "fetch_temperature" but only "get_weather" is in the tool list. App silently ignores the unknown name — either the next request fails validation for a missing tool_result, or an empty result gives the model no signal and it retries the same bad call forever.',
+		bug: "App doesn't validate tool names. Unknown calls are silently dropped, leaving the model with an API error or an empty result and no actionable feedback.",
+		fix: "Whitelist tool names. If the model calls an unknown tool, return is_error: true with the list of valid names. The model can then self-correct. Every tool_use still needs a matching tool_result.",
 		bugCode: `// Bug: unknown tool name silently ignored
 const result = toolHandlers[block.name]?.(block.input);
 // If block.name === "fetch_temperature" and it's not in toolHandlers:
-// result is undefined → sent back as empty/missing tool_result → model retries the same bad call`,
+// result is undefined → empty tool_result or an omitted block
+// (omitting it entirely is rejected by the API for missing tool_result)`,
 		fixCode: `// Fix: explicit whitelist with helpful error
 if (!(block.name in toolHandlers)) {
   return {
@@ -167,7 +168,7 @@ function InfiniteLoopViz() {
 		timer.current = setInterval(() => {
 			setRows((prev) => [
 				...prev,
-				{ n, toolName: "get_weather", result: n <= MAX ? "unknown" : "" },
+				{ n, toolName: "get_weather", result: "unknown" },
 			]);
 			if (n >= MAX) {
 				if (timer.current) clearInterval(timer.current);
@@ -208,7 +209,9 @@ function InfiniteLoopViz() {
 								<span className="text-amber-300">get_weather("Tokyo")</span>
 								<span className="text-zinc-500">→</span>
 								<span className="text-red-400">"{r.result}"</span>
-								<span className="text-zinc-600 italic">model tries again…</span>
+								<span className="text-zinc-600 italic">
+									{r.n >= MAX ? "cap reached — aborted" : "model tries again…"}
+								</span>
 							</motion.div>
 						))}
 					</AnimatePresence>

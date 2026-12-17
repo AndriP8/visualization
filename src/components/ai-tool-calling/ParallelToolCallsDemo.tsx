@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 import { ShikiCode } from "../shared/ShikiCode";
 
@@ -52,9 +52,16 @@ const PHASE_DELAYS: Partial<Record<Phase, number>> = {
 export function ParallelToolCallsDemo() {
 	const [phase, setPhase] = useState<Phase>("idle");
 	const [running, setRunning] = useState(false);
+	const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	function clearTimer() {
+		if (timerRef.current) clearTimeout(timerRef.current);
+		timerRef.current = null;
+	}
 
 	function run() {
 		if (running) return;
+		clearTimer();
 		setPhase("idle");
 		setRunning(true);
 
@@ -64,18 +71,26 @@ export function ParallelToolCallsDemo() {
 			setPhase(p);
 			i++;
 			if (i < PHASE_ORDER.length) {
-				setTimeout(next, PHASE_DELAYS[p] ?? 700);
+				timerRef.current = setTimeout(next, PHASE_DELAYS[p] ?? 700);
 			} else {
+				clearTimer();
 				setRunning(false);
 			}
 		}
-		setTimeout(next, 300);
+		timerRef.current = setTimeout(next, 300);
 	}
 
 	function reset() {
+		clearTimer();
 		setPhase("idle");
 		setRunning(false);
 	}
+
+	useEffect(() => {
+		return () => {
+			if (timerRef.current) clearTimeout(timerRef.current);
+		};
+	}, []);
 
 	const atLeast = (p: Phase) =>
 		PHASE_ORDER.indexOf(phase) >= PHASE_ORDER.indexOf(p);
@@ -84,7 +99,7 @@ export function ParallelToolCallsDemo() {
 	return (
 		<DemoSection
 			title="Demo 3: Parallel Tool Calls"
-			description="When the model emits multiple tool_use blocks in a single assistant turn, the application can run them concurrently (Promise.all). All results must come back as a single user-role message containing one tool_result per tool_use_id — not as separate turns."
+			description="When the model emits multiple tool_use blocks in a single assistant turn, the application can run them concurrently (Promise.all). In the Anthropic Messages API, all results must come back in one user-role message containing a tool_result per tool_use_id — OpenAI instead uses one role: tool message per call."
 		>
 			<div className="space-y-5">
 				{/* Diagram */}
@@ -251,7 +266,7 @@ export function ParallelToolCallsDemo() {
 					>
 						{running ? "Animating…" : done ? "Replay" : "Animate"}
 					</button>
-					{phase !== "idle" && !running && (
+					{phase !== "idle" && (
 						<button
 							type="button"
 							onClick={reset}
@@ -277,10 +292,12 @@ export function ParallelToolCallsDemo() {
 						<span className="text-sky-300 font-medium">
 							One message, all results:
 						</span>{" "}
-						All <span className="font-mono text-zinc-300">tool_result</span>{" "}
-						blocks for a given turn must be bundled into a single user-role
-						message. Splitting them into multiple turns violates the API
-						contract and causes an error.
+						In Anthropic's API, all{" "}
+						<span className="font-mono text-zinc-300">tool_result</span> blocks
+						for a given turn must be bundled into one user-role message;
+						splitting them causes an API error. OpenAI expects one{" "}
+						<span className="font-mono">role: "tool"</span> message per
+						<span className="font-mono"> tool_call_id</span>.
 					</div>
 				</div>
 
@@ -302,9 +319,10 @@ const toolResults = await Promise.all(
   })
 );
 
-// Send ALL results back as a SINGLE user-role message
+// Anthropic: send ALL results as a SINGLE user-role message
 messages.push({ role: "user", content: toolResults });
-// ↑ Not two separate messages — that's an API error`}
+// ↑ Not two separate messages — that's an API error
+// (OpenAI: append one { role: "tool", tool_call_id, content } per call)`}
 					/>
 				</div>
 			</div>

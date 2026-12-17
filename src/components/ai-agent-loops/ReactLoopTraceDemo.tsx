@@ -44,6 +44,9 @@ const TRACE: TraceStep[] = [
 export function ReactLoopTraceDemo() {
 	const [step, setStep] = useState(0);
 	const visibleTrace = TRACE.slice(0, step);
+	const modelTurns = visibleTrace.filter(
+		(item) => item.type === "thought" || item.type === "final",
+	).length;
 	const context = visibleTrace
 		.map((item) => `${item.type}: ${item.text}`)
 		.join("\n");
@@ -106,7 +109,7 @@ export function ReactLoopTraceDemo() {
 				</div>
 
 				<div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-					<Metric label="Model turns" value={Math.ceil(step / 2).toString()} />
+					<Metric label="Model turns" value={modelTurns.toString()} />
 					<Metric
 						label="Tool calls"
 						value={TRACE.slice(0, step)

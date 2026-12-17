@@ -16,7 +16,7 @@ function StructuredOutputPage() {
 			<PageHeader
 				topic={{ label: "AI Engineering", color: "violet" }}
 				title="Structured Output"
-				subtitle="Asking a model for JSON in the prompt fails in predictable ways — missing braces, hallucinated keys, wrong types. Constrained decoding eliminates these failures by restricting which tokens are legal at each decode step."
+				subtitle="Asking a model for JSON in the prompt fails in predictable ways — missing braces, hallucinated keys, wrong types. Constrained decoding eliminates these structural failures by restricting which tokens are legal at each decode step."
 				gradient={{ from: "violet-400", to: "indigo-400" }}
 				explanation={{
 					content: (
@@ -31,19 +31,24 @@ function StructuredOutputPage() {
 								failures are silent and unbounded.{" "}
 								<span className="text-violet-300 font-medium">JSON mode</span>{" "}
 								(OpenAI <code>response_format: json_object</code>, similar on
-								other providers) guarantees the output is parseable JSON, but
-								says nothing about field names, types, or required keys.
+								other providers) guarantees parseable JSON on normal completion,
+								but says nothing about field names, types, or required keys —
+								and truncation or refusals can still yield invalid or empty
+								output.
 							</p>
 							<p>
 								<span className="text-indigo-300 font-medium">
 									Constrained decoding
 								</span>{" "}
-								is the only level that mathematically guarantees the output
-								matches a schema. A JSON Schema is compiled to a grammar; a
-								parser walks the grammar in lockstep with the decoder; at every
-								step, tokens that cannot continue a valid parse have their
-								probabilities set to zero before sampling. Implementations
-								differ —{" "}
+								guarantees the output matches the grammar-encoded subset of a
+								schema (syntax, types, required fields, enums) — keywords not
+								compiled into the grammar, such as some{" "}
+								<span className="font-mono text-zinc-200">format</span>{" "}
+								constraints, still need validation. A JSON Schema is compiled to
+								a grammar; a parser walks the grammar in lockstep with the
+								decoder; at every step, tokens that cannot continue a valid
+								parse have their probabilities set to zero before sampling.
+								Implementations differ —{" "}
 								<span className="font-mono text-zinc-200">llama.cpp GBNF</span>,{" "}
 								<span className="font-mono text-zinc-200">Outlines</span>,{" "}
 								<span className="font-mono text-zinc-200">XGrammar</span>, and

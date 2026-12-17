@@ -33,9 +33,8 @@ function StreamingPage() {
 								<span className="text-indigo-300 font-medium">
 									ReadableStream
 								</span>{" "}
-								and renders incrementally — that's why the first word appears
-								~33ms after generation starts instead of after the full response
-								completes.
+								and renders incrementally — that's why the first token appears
+								at TTFT instead of after the full response completes.
 							</p>
 							<p>
 								Three failure modes catch every team once. (1) TCP chunks{" "}

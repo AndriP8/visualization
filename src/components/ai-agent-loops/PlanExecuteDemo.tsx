@@ -454,12 +454,14 @@ export function PlanExecuteDemo() {
 							<span className="flex items-center gap-1.5">
 								<Zap className="h-3.5 w-3.5 text-emerald-400" />
 								{pattern === "plan"
-									? "Branches 2a & 2b execute concurrently in a single roundtrip phase"
-									: "ReAct forces 5 roundtrips sequentially, accumulating context on every turn"}
+									? "Branches 2a & 2b execute concurrently in a single parallel phase"
+									: "ReAct runs 5 serial steps (3 LLM turns + 2 tool calls), accumulating context on every turn"}
 							</span>
-							<span className="text-[11px] text-zinc-600">
-								Click any node to inspect payload
-							</span>
+							{pattern === "plan" && (
+								<span className="text-[11px] text-zinc-600">
+									Click any node to inspect payload
+								</span>
+							)}
 						</div>
 					</div>
 
@@ -513,15 +515,22 @@ export function PlanExecuteDemo() {
 											</div>
 										</div>
 										<div className="max-h-[190px] overflow-auto rounded-lg border border-zinc-800">
-											<ShikiCode
-												code={REACT_STEPS.slice(0, Math.max(1, step))
-													.map(
-														(s) => `[${s.type}] (${s.latency}ms)\n${s.detail}`,
-													)
-													.join("\n\n")}
-												language="text"
-												showLineNumbers={false}
-											/>
+											{step === 0 ? (
+												<div className="p-3 text-xs text-zinc-600 italic">
+													No turns yet — press Simulate or Step.
+												</div>
+											) : (
+												<ShikiCode
+													code={REACT_STEPS.slice(0, step)
+														.map(
+															(s) =>
+																`[${s.type}] (${s.latency}ms)\n${s.detail}`,
+														)
+														.join("\n\n")}
+													language="text"
+													showLineNumbers={false}
+												/>
+											)}
 										</div>
 									</div>
 								)}

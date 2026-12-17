@@ -189,8 +189,9 @@ export function TokenStreamRenderDemo() {
 						Why streaming changes UX:
 					</span>{" "}
 					Without streaming, a 200-token answer at 30 TPS forces the user to
-					wait 6.6s seeing nothing. With streaming, the first token arrives in{" "}
-					~33ms after TTFT. Perceived latency drops from{" "}
+					wait ~6.7s seeing nothing. With streaming, the first token appears at{" "}
+					<span className="font-mono">TTFT</span> (network + prefill), then
+					tokens arrive every ~33ms at 30 TPS. Perceived latency drops from{" "}
 					<span className="font-mono">total time</span> to{" "}
 					<span className="font-mono">TTFT</span>.
 				</div>

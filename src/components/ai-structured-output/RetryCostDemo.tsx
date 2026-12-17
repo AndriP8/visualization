@@ -13,15 +13,37 @@ interface ModelPreset {
 }
 
 const MODEL_PRESETS: ModelPreset[] = [
-	{ id: "gpt-4o", name: "GPT-4o", costPerMillionTokens: 6.25 },
-	{ id: "claude-sonnet", name: "Claude 3.5 Sonnet", costPerMillionTokens: 9.0 },
 	{
-		id: "llama-70b",
-		name: "Llama 3.3 70B (Hosted)",
+		id: "frontier",
+		name: "Frontier model (illustrative)",
+		costPerMillionTokens: 6.25,
+	},
+	{
+		id: "mid-tier",
+		name: "Mid-tier model (illustrative)",
+		costPerMillionTokens: 3.0,
+	},
+	{
+		id: "open-weight",
+		name: "Hosted open-weight 70B (illustrative)",
 		costPerMillionTokens: 0.6,
 	},
-	{ id: "self-hosted", name: "Self-Hosted GPU", costPerMillionTokens: 0.2 },
+	{
+		id: "self-hosted",
+		name: "Self-Hosted GPU (illustrative)",
+		costPerMillionTokens: 0.2,
+	},
 ];
+
+function mulberry32(seed: number) {
+	let t = seed >>> 0;
+	return () => {
+		t += 0x6d2b79f5;
+		let r = Math.imul(t ^ (t >>> 15), 1 | t);
+		r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+		return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+	};
+}
 
 interface SimulationResult {
 	naive: {
@@ -45,11 +67,13 @@ interface SimulationResult {
 	};
 }
 
-function simulate(
+export function simulate(
 	failureRate: number,
 	totalRequests: number,
 	costPerMillion: number,
+	seed: number,
 ): SimulationResult {
+	const rand = mulberry32(seed);
 	const latencies: number[] = [];
 	let naiveRequests = 0;
 	let naiveTokens = 0;
@@ -65,7 +89,7 @@ function simulate(
 			attempt++;
 			naiveRequests++;
 			naiveTokens += BASE_TOKENS_PER_REQUEST;
-			const fail = Math.random() < failureRate;
+			const fail = rand() < failureRate;
 			if (!fail) {
 				succeeded = true;
 				break;
@@ -138,11 +162,11 @@ export function RetryCostDemo() {
 		MODEL_PRESETS.find((m) => m.id === selectedModelId) ?? MODEL_PRESETS[0];
 
 	const results = useMemo(() => {
-		void seed;
 		return simulate(
 			failureRate,
 			totalRequests,
 			selectedModel.costPerMillionTokens,
+			seed,
 		);
 	}, [failureRate, totalRequests, selectedModel.costPerMillionTokens, seed]);
 
@@ -203,7 +227,7 @@ export function RetryCostDemo() {
 						</div>
 						<div className="flex justify-between text-[10px] text-zinc-500">
 							<span>0% (Perfect)</span>
-							<span>15% (Typical)</span>
+							<span>15% (Moderate)</span>
 							<span>35% (Complex)</span>
 						</div>
 					</div>
@@ -234,9 +258,7 @@ export function RetryCostDemo() {
 								<option value={100000}>100,000 tasks (monthly service)</option>
 							</select>
 						</div>
-						<div className="text-[10px] text-zinc-500">
-							Tasks to be successfully completed
-						</div>
+						<div className="text-[10px] text-zinc-500">Tasks attempted</div>
 					</div>
 
 					{/* Control 3: Pricing & Seed */}
@@ -276,7 +298,7 @@ export function RetryCostDemo() {
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					<MetricBars
 						title="Total API Calls"
-						subtitle={`to finish ${totalRequests.toLocaleString()} tasks`}
+						subtitle={`for ${totalRequests.toLocaleString()} tasks`}
 						unit="calls"
 						naive={results.naive.requestsSent}
 						constrained={results.constrained.requestsSent}
@@ -464,17 +486,21 @@ export function RetryCostDemo() {
 					<span className="text-zinc-300 font-medium">
 						Understanding the Comparison:
 					</span>{" "}
-					Both methods aim to complete the exact same{" "}
+					Both methods process the same{" "}
 					<span className="text-cyan-300 font-medium">
-						{totalRequests.toLocaleString()} target tasks
+						{totalRequests.toLocaleString()} tasks
 					</span>
-					. While{" "}
+					.{" "}
 					<span className="text-emerald-300 font-medium">Enforced Schema</span>{" "}
-					accomplishes this in exactly {totalRequests.toLocaleString()} calls,{" "}
+					handles every task in {totalRequests.toLocaleString()} calls, while{" "}
 					<span className="text-rose-300 font-medium">Prompt &amp; Retry</span>{" "}
-					requires {results.naive.requestsSent.toLocaleString()} calls because{" "}
+					needs {results.naive.requestsSent.toLocaleString()} calls because{" "}
 					{extraCalls.toLocaleString()} calls failed JSON validation and had to
-					be re-run.
+					be re-run
+					{results.naive.unrecoverable > 0
+						? `, and ${results.naive.unrecoverable.toLocaleString()} tasks still failed after ${MAX_RETRIES} retries`
+						: ""}
+					.
 				</div>
 			</div>
 		</DemoSection>

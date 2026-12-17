@@ -76,7 +76,7 @@ export function AbortCleanupDemo() {
 			if (intervalRef.current) clearInterval(intervalRef.current);
 			setServerState("aborted");
 		} else {
-			// "Just hide the UI" — client stops rendering, but the fetch keeps running.
+			// "Stop rendering" — client stops painting, but the fetch keeps running.
 			// Server keeps producing tokens until the response naturally finishes.
 			abortedRef.current = true; // stop painting on client
 			// Note: do NOT clear interval — server is still going.
@@ -112,7 +112,7 @@ export function AbortCleanupDemo() {
 				<div className="flex gap-2 p-1 rounded-lg border border-zinc-800 bg-zinc-900 w-fit">
 					{[
 						{ value: true, label: "With AbortController" },
-						{ value: false, label: "Just hide the UI" },
+						{ value: false, label: "Stop rendering" },
 					].map((opt) => (
 						<button
 							key={String(opt.value)}
@@ -227,7 +227,7 @@ export function AbortCleanupDemo() {
 						disabled={serverState !== "generating"}
 						className="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 disabled:opacity-30 text-on-accent text-sm font-medium transition-colors"
 					>
-						{withAbort ? "Abort fetch" : "Hide UI"}
+						{withAbort ? "Abort fetch" : "Stop rendering"}
 					</button>
 					{(serverState === "aborted" || serverState === "done") && (
 						<button

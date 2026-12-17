@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 import { ShikiCode } from "../shared/ShikiCode";
 
@@ -133,26 +133,40 @@ function roleColor(
 export function LoopAnimationDemo() {
 	const [visibleCount, setVisibleCount] = useState(0);
 	const [running, setRunning] = useState(false);
+	const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+	function clearTimer() {
+		if (timerRef.current) clearInterval(timerRef.current);
+		timerRef.current = null;
+	}
 
 	function run() {
 		if (running) return;
+		clearTimer();
 		setVisibleCount(0);
 		setRunning(true);
 		let i = 0;
-		const timer = setInterval(() => {
+		timerRef.current = setInterval(() => {
 			i++;
 			setVisibleCount(i);
 			if (i >= STEPS.length) {
-				clearInterval(timer);
+				clearTimer();
 				setRunning(false);
 			}
 		}, 900);
 	}
 
 	function reset() {
+		clearTimer();
 		setVisibleCount(0);
 		setRunning(false);
 	}
+
+	useEffect(() => {
+		return () => {
+			if (timerRef.current) clearInterval(timerRef.current);
+		};
+	}, []);
 
 	const visibleSteps = STEPS.slice(0, visibleCount);
 	const turn = visibleSteps.filter((s) => s.isToolUse || s.isFinal).length;
@@ -265,7 +279,7 @@ export function LoopAnimationDemo() {
 					>
 						{running ? "Running…" : done ? "Run again" : "Run loop"}
 					</button>
-					{visibleCount > 0 && !running && (
+					{(visibleCount > 0 || running) && (
 						<button
 							type="button"
 							onClick={reset}
