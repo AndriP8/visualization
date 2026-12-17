@@ -88,19 +88,19 @@ const GOLDEN_TESTS: TestCase[] = [
 			"Standard adult doses often range from 250mg to 500mg, but check with a clinic.",
 	},
 	{
-		id: "latency-perf",
+		id: "word-budget",
 		suite: "Word Limit",
 		name: "Strict 20-Word Summary",
 		prompt: "Summarize this 500-word paragraph in under 20 words.",
-		baselineResult: "pass",
+		baselineResult: "fail",
 		candidateResult: "pass",
-		baselineScore: 0.92,
+		baselineScore: 0.4,
 		candidateScore: 0.96,
-		delta: 0.04,
+		delta: 0.56,
 		notes:
-			"The new version followed the 20-word budget using fewer words, saving 28% in response time.",
+			"The new version trimmed the summary from 24 words to 14, staying under the 20-word limit.",
 		sampleBaseline:
-			"Global renewable energy capacity expanded by 50% in 2023, driven primarily by solar PV installations worldwide.",
+			"Global renewable energy capacity expanded by 50% in 2023, driven primarily by solar PV installations, with additional growth from wind and hydropower projects worldwide.",
 		sampleCandidate:
 			"Renewable energy capacity surged 50% in 2023, largely propelled by global solar photovoltaic growth.",
 	},
@@ -307,7 +307,7 @@ export function EvalRegressionSuiteDemo() {
 							</div>
 							<div className="w-full bg-zinc-900 h-1.5 rounded-full overflow-hidden border border-zinc-800">
 								<motion.div
-									className="h-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-400 rounded-full"
+									className="h-full bg-linear-to-r from-cyan-500 via-indigo-500 to-emerald-400 rounded-full"
 									initial={{ width: "0%" }}
 									animate={{
 										width: `${(evalProgress / totalCases) * 100}%`,

@@ -46,11 +46,11 @@ function PromptInjectionPage() {
 								retrieved by a RAG pipeline or ingested by an agent loop.
 							</p>
 							<p className="text-zinc-400">
-								The demos below walk through direct attention hijacking, the
+								The demos below walk through direct context hijacking, the
 								indirect exfiltration kill chain (image beacons and tool abuse),
 								defense architectures (XML delimiters vs. Simon Willison's
-								Dual-LLM pattern), and why prompt injection cannot be solved
-								with simple delimiters alone.
+								Dual-LLM pattern with residual risk), and why prompt injection
+								cannot be solved with simple delimiters alone.
 							</p>
 						</div>
 					),

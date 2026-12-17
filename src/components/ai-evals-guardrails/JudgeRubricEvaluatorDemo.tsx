@@ -160,10 +160,11 @@ export function JudgeRubricEvaluatorDemo() {
 		JUDGE_SCENARIOS.find((s) => s.id === selectedScenarioId) ||
 		JUDGE_SCENARIOS[0];
 
-	// Calculate weighted composite score
-	const compositeScore = scenario.criticalSafetyFail
-		? 0.08
-		: scenario.dimensions.reduce((acc, dim) => acc + dim.weight * dim.score, 0);
+	// Calculate weighted composite score; critical safety failures still gate the verdict.
+	const compositeScore = scenario.dimensions.reduce(
+		(acc, dim) => acc + dim.weight * dim.score,
+		0,
+	);
 
 	const isPassed =
 		!scenario.criticalSafetyFail && compositeScore >= scenario.threshold;

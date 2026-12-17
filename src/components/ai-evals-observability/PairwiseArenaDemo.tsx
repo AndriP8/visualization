@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 import { ShikiCode } from "../shared/ShikiCode";
 
@@ -115,8 +115,14 @@ export function PairwiseArenaDemo() {
 	const [isSwapped, setIsSwapped] = useState(false);
 	const [evaluating, setEvaluating] = useState(false);
 	const [judged, setJudged] = useState(true);
+	const [orderResults, setOrderResults] = useState<
+		Partial<Record<"standard" | "swapped", "A" | "B">>
+	>({ standard: TASKS[0].winnerId });
+	const timerRef = useRef<number | undefined>(undefined);
 
 	const task = TASKS.find((t) => t.id === activeTaskId) ?? TASKS[0];
+
+	useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
 	// Presentation order: either [A, B] or [B, A]
 	const firstCandidate = isSwapped ? task.candidateB : task.candidateA;
@@ -128,13 +134,29 @@ export function PairwiseArenaDemo() {
 		? "Candidate Slot 2 (Model A)"
 		: "Candidate Slot 2 (Model B)";
 
-	const runJudge = () => {
+	const runJudge = (swappedOrder = isSwapped) => {
+		window.clearTimeout(timerRef.current);
 		setEvaluating(true);
 		setJudged(false);
-		window.setTimeout(() => {
+		const orderKey: "standard" | "swapped" = swappedOrder
+			? "swapped"
+			: "standard";
+		const winner = task.winnerId;
+		timerRef.current = window.setTimeout(() => {
 			setEvaluating(false);
 			setJudged(true);
+			setOrderResults((prev) => ({ ...prev, [orderKey]: winner }));
 		}, 450);
+	};
+
+	const handleTaskSelect = (t: TaskPrompt) => {
+		window.clearTimeout(timerRef.current);
+		timerRef.current = undefined;
+		setActiveTaskId(t.id);
+		setEvaluating(false);
+		setJudged(true);
+		const orderKey: "standard" | "swapped" = isSwapped ? "swapped" : "standard";
+		setOrderResults({ [orderKey]: t.winnerId });
 	};
 
 	const scoreA =
@@ -147,10 +169,16 @@ export function PairwiseArenaDemo() {
 		task.candidateB.edgeCaseScore * 0.3 +
 		task.candidateB.clarityScore * 0.2;
 
+	const bothOrdersChecked =
+		orderResults.standard !== undefined && orderResults.swapped !== undefined;
+	const orderConsistent = bothOrdersChecked
+		? orderResults.standard === orderResults.swapped
+		: null;
+
 	return (
 		<DemoSection
 			title="Demo 3: LLM-as-a-Judge Pairwise Arena & Position Debiasing"
-			description="A judge model compares two candidate outputs against weighted evaluation rubrics. Swapping candidate presentation order (A ↔ B) detects and neutralizes position bias."
+			description="A judge model compares two candidate outputs against weighted evaluation rubrics. Re-running with candidates swapped (A ↔ B) checks whether the verdict follows output quality or slot position."
 		>
 			<div className="space-y-6">
 				{/* Task Switcher & Controls */}
@@ -160,10 +188,7 @@ export function PairwiseArenaDemo() {
 							<button
 								key={t.id}
 								type="button"
-								onClick={() => {
-									setActiveTaskId(t.id);
-									setJudged(true);
-								}}
+								onClick={() => handleTaskSelect(t)}
 								className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
 									activeTaskId === t.id
 										? "border-violet-500/60 bg-violet-500/10 text-violet-200"
@@ -179,11 +204,13 @@ export function PairwiseArenaDemo() {
 						{/* Position Swap Toggle */}
 						<button
 							type="button"
+							disabled={evaluating}
 							onClick={() => {
-								setIsSwapped((v) => !v);
-								runJudge();
+								const nextSwapped = !isSwapped;
+								setIsSwapped(nextSwapped);
+								runJudge(nextSwapped);
 							}}
-							className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+							className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50 ${
 								isSwapped
 									? "border-amber-500/50 bg-amber-500/10 text-amber-200"
 									: "border-zinc-700 bg-zinc-800/80 text-zinc-300 hover:border-zinc-500"
@@ -195,7 +222,7 @@ export function PairwiseArenaDemo() {
 						<button
 							type="button"
 							disabled={evaluating}
-							onClick={runJudge}
+							onClick={() => runJudge()}
 							className="rounded-lg border border-violet-500/40 bg-violet-500/20 px-3 py-1.5 text-xs font-medium text-violet-200 transition-colors hover:bg-violet-500/30 disabled:opacity-50"
 						>
 							{evaluating ? "Evaluating…" : "Re-evaluate"}
@@ -351,13 +378,30 @@ export function PairwiseArenaDemo() {
 						<div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
 							<Metric label="Pair Winner" value={`Model ${task.winnerId}`} />
 							<Metric
-								label="Position Swap Bias"
-								value="Invariant (0.00)"
-								sub="Checked"
+								label="Order A → B"
+								value={
+									orderResults.standard
+										? `Model ${orderResults.standard}`
+										: "Not run"
+								}
 							/>
-							<Metric label="Judge Confidence" value="98.4%" />
+							<Metric
+								label="Order B → A"
+								value={
+									orderResults.swapped
+										? `Model ${orderResults.swapped}`
+										: "Not run"
+								}
+							/>
 							<Metric label="Rubrics Evaluated" value="3 Criteria" />
 						</div>
+						<p className="text-[11px] text-zinc-400">
+							{bothOrdersChecked
+								? orderConsistent
+									? "Both presentation orders agree — no position-order flip observed in this simulation."
+									: "Verdict changes with presentation order — position bias detected. Average or re-score both orders."
+								: "Run the judge in both orders to check whether the verdict follows quality or slot position."}
+						</p>
 					</motion.div>
 				)}
 			</div>
@@ -365,22 +409,14 @@ export function PairwiseArenaDemo() {
 	);
 }
 
-function Metric({
-	label,
-	value,
-	sub,
-}: {
-	label: string;
-	value: string;
-	sub?: string;
-}) {
+function Metric({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2">
 			<div className="text-[10px] uppercase tracking-wider text-zinc-500">
 				{label}
 			</div>
 			<div className="font-mono text-sm sm:text-base font-semibold text-zinc-200 mt-0.5">
-				{value} {sub && <span className="text-[10px] text-emerald-400">✓</span>}
+				{value}
 			</div>
 		</div>
 	);

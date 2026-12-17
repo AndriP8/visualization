@@ -196,19 +196,22 @@ export function PromptRegressionCiDemo() {
 	const activeVersion =
 		PROMPT_VERSIONS.find((v) => v.id === activeVersionId) ?? PROMPT_VERSIONS[0];
 
-	useEffect(() => () => window.clearTimeout(timerRef.current), []);
+	useEffect(() => () => window.clearInterval(timerRef.current), []);
 
-	const runEvalSuite = (_versionId = activeVersionId) => {
+	const runEvalSuite = (versionId = activeVersionId) => {
+		const target =
+			PROMPT_VERSIONS.find((v) => v.id === versionId) ?? PROMPT_VERSIONS[0];
+		window.clearInterval(timerRef.current);
 		setRunning(true);
 		setCompletedCount(0);
-		window.clearTimeout(timerRef.current);
 
 		let step = 0;
-		const interval = window.setInterval(() => {
+		timerRef.current = window.setInterval(() => {
 			step += 1;
 			setCompletedCount(step);
-			if (step >= activeVersion.tests.length) {
-				window.clearInterval(interval);
+			if (step >= target.tests.length) {
+				window.clearInterval(timerRef.current);
+				timerRef.current = undefined;
 				setRunning(false);
 			}
 		}, 180);
@@ -455,11 +458,7 @@ export function PromptRegressionCiDemo() {
 					<Metric label="Golden Fixtures" value={totalTests.toString()} />
 					<Metric
 						label="Passed Cases"
-						value={
-							isDone
-								? `${passedCount}/${totalTests}`
-								: `${passedCount}/${totalTests}`
-						}
+						value={`${passedCount}/${totalTests}`}
 						tone={isBlocked && isDone ? "bad" : isDone ? "good" : "neutral"}
 					/>
 					<Metric

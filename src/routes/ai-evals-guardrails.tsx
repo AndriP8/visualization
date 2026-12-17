@@ -32,9 +32,10 @@ function EvalsGuardrailsPage() {
 							</p>
 							<p>
 								Simple rules (like pattern matching) can instantly hide
-								sensitive information like credit cards and passwords. Faster AI
-								filters catch attack attempts in milliseconds, while a second AI
-								model can act as a judge to grade truthfulness and tone.
+								patterned sensitive information like credit cards and account
+								numbers. Faster AI filters catch attack attempts in
+								milliseconds, while a second AI model can act as a judge to
+								grade truthfulness and tone.
 							</p>
 							<p className="text-zinc-400">
 								The 4 interactive demos below walk through safety filter

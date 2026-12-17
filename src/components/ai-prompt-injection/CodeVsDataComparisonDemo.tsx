@@ -9,7 +9,7 @@ export function CodeVsDataComparisonDemo() {
 	return (
 		<DemoSection
 			title="4. Code vs Data: Why Prompt Injection is Fundamentally Hard"
-			description="SQL injection was solved by separating syntax from parameters at the compiler level. LLMs operate on a flat token stream where instructions and data are processed identically."
+			description="SQL injection is largely contained by binding values as parameters instead of splicing them into query text. LLMs operate on a flat token stream where instructions and data are processed identically."
 		>
 			<div className="space-y-6">
 				{/* Tab Selector */}
@@ -23,7 +23,7 @@ export function CodeVsDataComparisonDemo() {
 								: "text-zinc-400 hover:text-zinc-200"
 						}`}
 					>
-						SQL: Prepared Statements (Solved)
+						SQL: Bound Parameters (Values)
 					</button>
 					<button
 						type="button"
@@ -34,7 +34,7 @@ export function CodeVsDataComparisonDemo() {
 								: "text-zinc-400 hover:text-zinc-200"
 						}`}
 					>
-						LLM: Unified Attention Field (Unsolved)
+						LLM: Unified Context (No Boundary)
 					</button>
 				</div>
 
@@ -92,11 +92,13 @@ export function CodeVsDataComparisonDemo() {
 									<span className="text-zinc-200 font-medium">before</span>{" "}
 									evaluating parameter values. The quote marks and boolean logic
 									inside the payload can never escape the leaf node into the
-									syntax tree.
+									syntax tree. Prepared statements only bind values — never
+									interpolate table/column names or ORDER BY fragments; those
+									need allowlists.
 								</div>
 
 								<ShikiCode
-									code={`-- Parameterized Query\nPREPARE getUserPlan AS\n  SELECT plan FROM users WHERE username = $1;\n\n-- Executed with raw malicious string\nEXECUTE getUserPlan("' OR '1'='1 --");`}
+									code={`-- Parameterized query: structure is parsed before values exist\nSELECT plan FROM users WHERE username = $1;\n\n-- Bound parameter $1 (never parsed as SQL syntax):\n-- "' OR '1'='1 --"`}
 									language="sql"
 									showLineNumbers={false}
 								/>
@@ -192,13 +194,13 @@ export function CodeVsDataComparisonDemo() {
 								</div>
 
 								<div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800 flex justify-between items-center">
-									<span className="text-zinc-400">100% Defense Possible?</span>
+									<span className="text-zinc-400">Injection Defense Scope</span>
 									<span
 										className={`font-mono font-bold ${activeTab === "sql" ? "text-emerald-400" : "text-rose-400"}`}
 									>
 										{activeTab === "sql"
-											? "YES (Prepared Stmt)"
-											: "NO (In single context)"}
+											? "Bound values only"
+											: "No formal boundary"}
 									</span>
 								</div>
 							</div>

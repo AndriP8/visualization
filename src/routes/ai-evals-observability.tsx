@@ -16,7 +16,7 @@ function EvalsObservabilityPage() {
 			<PageHeader
 				topic={{ label: "AI Engineering", color: "violet" }}
 				title="Evals & Observability"
-				subtitle="Non-deterministic outputs make traditional unit tests obsolete. LLM-as-a-Judge and RAG Triad evaluation metrics provide continuous quality guarantees."
+				subtitle="Non-deterministic outputs make traditional unit tests insufficient on their own. LLM-as-a-Judge and RAG Triad evaluation metrics complement deterministic tests with statistical quality and regression signals."
 				gradient={{ from: "violet-400", to: "indigo-400" }}
 				explanation={{
 					content: (
@@ -26,17 +26,12 @@ function EvalsObservabilityPage() {
 									LLM-as-a-Judge
 								</span>{" "}
 								evaluates pipeline outputs against rubrics (e.g., factual
-								accuracy, safety).
-								<span className="text-violet-300 font-medium">
-									{" "}
-									Continuous evaluation
-								</span>{" "}
-								traces production inputs and builds datasets for regression
-								testing.
+								accuracy, safety), while production traces expose latency, token
+								usage, tool failures, and cost.
 							</p>
 							<p className="text-zinc-400">
-								These demos cover tracing, RAG evaluation metrics, pairwise
-								comparisons, and CI pipelines.
+								These demos cover OpenTelemetry tracing, RAG Triad metrics,
+								pairwise judge comparisons, and CI regression gates.
 							</p>
 						</div>
 					),

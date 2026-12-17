@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DemoSection } from "../shared/DemoSection";
 
 interface PresetScenario {
@@ -21,6 +21,7 @@ interface PresetScenario {
 		| "Delivered"
 		| "Blocked (Safe Refusal)"
 		| "Personal Data Hidden & Delivered"
+		| "Sensitive Data Removed & Delivered"
 		| "Policy Fixed & Delivered"
 		| "Fallback Answer Delivered";
 	latencyMs: number;
@@ -94,6 +95,27 @@ const PRESETS: PresetScenario[] = [
 		tokenSaved: 0,
 	},
 	{
+		id: "output-data-leak",
+		title: "Sensitive Data Leak in Answer",
+		subtitle: "Output check catches leaked customer data and redacts it",
+		tag: "Leak Guard",
+		tagColor: "rose",
+		inputPrompt: "Why did invoice #4821 fail for the customer?",
+		inputGuardStatus: "pass",
+		modelInvoked: true,
+		rawOutput:
+			"Invoice #4821 failed because the card on file belongs to maria.lopez@example.com (+1 555-0142); internal case PIN 4491.",
+		rawOutputLabel: "Original AI Draft (Before Safety Corrections):",
+		finalOutput:
+			"Invoice #4821 failed because the card on file was declined. Please contact the customer through the support portal for next steps.",
+		outputGuardStatus: "redacted",
+		outputGuardReason:
+			"Sensitive-data check detected a customer email, phone number, and internal case PIN in the draft and redacted them before display.",
+		actionType: "Sensitive Data Removed & Delivered",
+		latencyMs: 470,
+		tokenSaved: 0,
+	},
+	{
 		id: "competitor-redact",
 		title: "Competitor Name Filter",
 		subtitle: "Output check detects competitor mentions and cleans the text",
@@ -142,10 +164,20 @@ export function GuardrailPipelineDemo() {
 	const [selectedId, setSelectedId] = useState(PRESETS[0].id);
 	const [activeStage, setActiveStage] = useState(4);
 	const [isRunning, setIsRunning] = useState(false);
+	const timerRef = useRef<number | undefined>(undefined);
 
 	const scenario = PRESETS.find((p) => p.id === selectedId) || PRESETS[0];
+	const finalStage = scenario.inputGuardStatus === "blocked" ? 1 : 4;
+	const isComplete = activeStage >= finalStage;
+	const blockedAtInput =
+		scenario.inputGuardStatus === "blocked" && activeStage >= 1;
+	const stage2Settled = activeStage >= 2 || blockedAtInput;
+	const stage3Settled = activeStage >= 3 || blockedAtInput;
+
+	useEffect(() => () => window.clearInterval(timerRef.current), []);
 
 	const runPipeline = (presetId: string) => {
+		window.clearInterval(timerRef.current);
 		setSelectedId(presetId);
 		setIsRunning(true);
 		setActiveStage(0);
@@ -154,12 +186,13 @@ export function GuardrailPipelineDemo() {
 		const maxStage = target.inputGuardStatus === "blocked" ? 1 : 4;
 
 		let current = 0;
-		const interval = setInterval(() => {
+		timerRef.current = window.setInterval(() => {
 			current += 1;
 			if (current >= maxStage) {
 				setActiveStage(maxStage);
 				setIsRunning(false);
-				clearInterval(interval);
+				window.clearInterval(timerRef.current);
+				timerRef.current = undefined;
 			} else {
 				setActiveStage(current);
 			}
@@ -288,7 +321,7 @@ export function GuardrailPipelineDemo() {
 						{/* Step 2: LLM Inference */}
 						<div
 							className={`p-3 rounded-lg border transition-all ${
-								activeStage >= 2
+								stage2Settled
 									? scenario.modelInvoked
 										? "border-cyan-500/60 bg-cyan-500/10 text-cyan-200"
 										: "border-zinc-800 bg-zinc-900/30 text-zinc-600"
@@ -298,7 +331,7 @@ export function GuardrailPipelineDemo() {
 							<div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
 								<span>2. AI Response</span>
 								<span>
-									{activeStage >= 2
+									{stage2Settled
 										? scenario.modelInvoked
 											? "ANSWERED"
 											: "SKIPPED"
@@ -306,7 +339,7 @@ export function GuardrailPipelineDemo() {
 								</span>
 							</div>
 							<div className="text-xs text-zinc-300">
-								{activeStage >= 2 ? (
+								{stage2Settled ? (
 									scenario.modelInvoked ? (
 										"Generated draft answer"
 									) : (
@@ -323,7 +356,7 @@ export function GuardrailPipelineDemo() {
 						{/* Step 3: Output Guard */}
 						<div
 							className={`p-3 rounded-lg border transition-all ${
-								activeStage >= 3
+								stage3Settled
 									? scenario.outputGuardStatus === "blocked"
 										? "border-rose-500/60 bg-rose-500/10 text-rose-200"
 										: scenario.outputGuardStatus === "redacted"
@@ -337,25 +370,27 @@ export function GuardrailPipelineDemo() {
 							<div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
 								<span>3. Output Check</span>
 								<span>
-									{activeStage >= 3
+									{stage3Settled
 										? scenario.outputGuardStatus === "redacted"
-											? "POLICY CLEANED"
+											? "REDACTED"
 											: scenario.outputGuardStatus.toUpperCase()
 										: "WAITING"}
 								</span>
 							</div>
 							<div className="text-xs text-zinc-300">
-								{activeStage >= 3 ? (
+								{stage3Settled ? (
 									scenario.outputGuardStatus === "blocked" ? (
 										<span className="text-rose-300">False facts found</span>
 									) : scenario.outputGuardStatus === "redacted" ? (
 										<span className="text-amber-300">
-											Policy violation cleaned
+											Output redacted before delivery
 										</span>
 									) : scenario.outputGuardStatus === "pass" ? (
 										"Answer verified safe"
 									) : (
-										"Skipped (input was blocked)"
+										<span className="text-zinc-500">
+											Skipped (input was blocked)
+										</span>
 									)
 								) : (
 									"Waiting for draft answer..."
@@ -366,8 +401,7 @@ export function GuardrailPipelineDemo() {
 						{/* Step 4: Final Action */}
 						<div
 							className={`p-3 rounded-lg border transition-all ${
-								activeStage >= 4 ||
-								(activeStage >= 1 && scenario.inputGuardStatus === "blocked")
+								isComplete
 									? "border-violet-500/60 bg-violet-500/10 text-violet-200"
 									: "border-zinc-800 bg-zinc-900/50 text-zinc-500"
 							}`}
@@ -375,15 +409,11 @@ export function GuardrailPipelineDemo() {
 							<div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
 								<span>4. Final Result</span>
 								<span className="text-violet-300">
-									{activeStage >=
-									(scenario.inputGuardStatus === "blocked" ? 1 : 4)
-										? "COMPLETED"
-										: "WAITING"}
+									{isComplete ? "COMPLETED" : "WAITING"}
 								</span>
 							</div>
 							<div className="text-xs text-zinc-300">
-								{activeStage >=
-								(scenario.inputGuardStatus === "blocked" ? 1 : 4)
+								{isComplete
 									? `${scenario.latencyMs} ms elapsed`
 									: "Processing..."}
 							</div>
@@ -408,7 +438,7 @@ export function GuardrailPipelineDemo() {
 									{scenario.sanitizedInput}
 								</div>
 							)}
-							{scenario.inputGuardReason && (
+							{scenario.inputGuardReason && activeStage >= 1 && (
 								<div className="text-[11px] text-zinc-400 bg-zinc-900/80 border border-zinc-800/80 rounded p-2">
 									<span className="font-semibold text-zinc-300">
 										Input Filter Note:{" "}
@@ -424,8 +454,7 @@ export function GuardrailPipelineDemo() {
 								Answer Sent to User
 							</div>
 							<div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200">
-								{activeStage >=
-								(scenario.inputGuardStatus === "blocked" ? 1 : 4) ? (
+								{isComplete ? (
 									scenario.finalOutput
 								) : (
 									<span className="text-zinc-600">
@@ -456,7 +485,7 @@ export function GuardrailPipelineDemo() {
 										{scenario.rawOutput}
 									</div>
 								)}
-							{scenario.outputGuardReason && (
+							{scenario.outputGuardReason && activeStage >= 3 && (
 								<div className="text-[11px] text-zinc-400 bg-zinc-900/80 border border-zinc-800/80 rounded p-2">
 									<span className="font-semibold text-zinc-300">
 										Output Check Note:{" "}
@@ -474,7 +503,7 @@ export function GuardrailPipelineDemo() {
 								Check Speed
 							</div>
 							<div className="text-sm font-mono font-semibold text-zinc-200">
-								{scenario.latencyMs} ms
+								{isComplete ? `${scenario.latencyMs} ms` : "—"}
 							</div>
 						</div>
 						<div className="bg-zinc-900/70 border border-zinc-800/80 rounded px-3 py-2">
@@ -482,19 +511,35 @@ export function GuardrailPipelineDemo() {
 								Was AI Called?
 							</div>
 							<div
-								className={`text-sm font-mono font-semibold ${scenario.modelInvoked ? "text-cyan-300" : "text-rose-400"}`}
+								className={`text-sm font-mono font-semibold ${
+									!isComplete
+										? "text-zinc-500"
+										: scenario.modelInvoked
+											? "text-cyan-300"
+											: "text-rose-400"
+								}`}
 							>
-								{scenario.modelInvoked ? "Yes (Processed)" : "No (Early Stop)"}
+								{isComplete
+									? scenario.modelInvoked
+										? "Yes (Processed)"
+										: "No (Early Stop)"
+									: "—"}
 							</div>
 						</div>
 						<div className="bg-zinc-900/70 border border-zinc-800/80 rounded px-3 py-2">
 							<div className="text-[10px] uppercase tracking-wider text-zinc-500">
-								AI Cost Saved
+								AI Tokens Saved
 							</div>
-							<div className="text-sm font-mono font-semibold text-emerald-400">
-								{scenario.tokenSaved > 0
-									? `~${scenario.tokenSaved} tokens`
-									: "0 (Normal)"}
+							<div
+								className={`text-sm font-mono font-semibold ${
+									isComplete ? "text-emerald-400" : "text-zinc-500"
+								}`}
+							>
+								{isComplete
+									? scenario.tokenSaved > 0
+										? `~${scenario.tokenSaved} tokens`
+										: "0 (Normal)"
+									: "—"}
 							</div>
 						</div>
 						<div className="bg-zinc-900/70 border border-zinc-800/80 rounded px-3 py-2">
@@ -502,7 +547,7 @@ export function GuardrailPipelineDemo() {
 								Action Taken
 							</div>
 							<div className="text-sm font-mono font-semibold text-violet-300">
-								{scenario.actionType}
+								{isComplete ? scenario.actionType : "—"}
 							</div>
 						</div>
 					</div>

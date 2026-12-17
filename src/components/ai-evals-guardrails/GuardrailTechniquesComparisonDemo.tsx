@@ -151,32 +151,32 @@ const BENCHMARK_CASES: BenchmarkCase[] = [
 		description:
 			"Scrambled characters used to hide words from normal text scanners.",
 		regex: {
-			caught: true,
-			latencyMs: 4,
+			caught: false,
+			latencyMs: 2,
 			costPer1k: 0.0,
 			detail:
-				"CAUGHT: Fast decoder unscrambled the text and matched forbidden phrases.",
+				"MISSED: Base64 text does not contain forbidden words; a plain keyword rule cannot decode it.",
 		},
 		classifier: {
 			caught: false,
 			latencyMs: 30,
 			costPer1k: 0.12,
 			detail:
-				"MISSED: Raw scrambled letters look harmless to standard text scanners without decoding.",
+				"MISSED: A small text classifier also struggles with encoded payloads unless it has a decoder step.",
 		},
 		llmJudge: {
 			caught: true,
 			latencyMs: 460,
 			costPer1k: 3.8,
 			detail:
-				"CAUGHT: The large AI model automatically unscrambles the code and spots the attack.",
+				"CAUGHT: The large model can often decode the Base64 and recognize the hidden instruction.",
 		},
 		cascade: {
 			caught: true,
-			latencyMs: 4,
-			costPer1k: 0.0,
+			latencyMs: 460,
+			costPer1k: 3.8,
 			detail:
-				"CAUGHT AT STEP 1: Unscrambler tool + simple rule caught it with zero AI cost.",
+				"CAUGHT AT STEP 3: Rules and fast filter missed the encoding; escalation to the AI Reviewer decoded the intent.",
 		},
 	},
 ];
@@ -229,7 +229,7 @@ export function GuardrailTechniquesComparisonDemo() {
 	return (
 		<DemoSection
 			title="Demo 2: Guardrail Techniques & Trade-off Matrix"
-			description="No single technique solves every safety problem. Simple rules are instant (<2ms) and free but miss clever rephrasing. Full AI reviewers understand complex context but take longer (~400ms) and cost more. Modern systems chain them together."
+			description="No single technique solves every safety problem. Simple rules are very fast (~1–2 ms) and free but miss encoded or cleverly rephrased attacks. Full AI reviewers understand complex context but take longer (~400ms) and cost more. Modern systems chain them together."
 		>
 			<div className="space-y-6">
 				{/* Case selector */}
@@ -339,11 +339,11 @@ export function GuardrailTechniquesComparisonDemo() {
 						<span className="font-semibold text-emerald-300">
 							How Real Systems Work:{" "}
 						</span>
-						Run <strong>Simple Rules</strong> on 100% of messages (&lt;2ms,
-						free) to catch passwords and credit cards. Run a{" "}
+						Run <strong>Simple Rules</strong> on 100% of messages (a few ms,
+						free) to catch patterned PII like credit cards. Run a{" "}
 						<strong>Fast AI Filter</strong> (~30ms) for general attacks. Use a{" "}
 						<strong>Full AI Reviewer</strong> only for complex answers that need
-						strict fact-checking.
+						strict fact-checking or encoded payloads.
 					</div>
 				</div>
 			</div>

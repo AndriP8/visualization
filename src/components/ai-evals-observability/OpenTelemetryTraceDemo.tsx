@@ -29,7 +29,6 @@ interface Scenario {
 	name: string;
 	description: string;
 	totalDurationMs: number;
-	totalTokens: number;
 	totalCostUsd: number;
 	spans: TraceSpan[];
 }
@@ -41,7 +40,6 @@ const SCENARIOS: Scenario[] = [
 		description:
 			"Standard agent execution with tool calling, reasoning hops, and final synthesis.",
 		totalDurationMs: 1620,
-		totalTokens: 680,
 		totalCostUsd: 0.0034,
 		spans: [
 			{
@@ -55,7 +53,7 @@ const SCENARIOS: Scenario[] = [
 				output:
 					'{"response": "Paris is 22°C (Sunny) and Tokyo is 18°C (Light Rain)."}',
 				attributes: [
-					{ key: "gen_ai.system", value: "anthropic" },
+					{ key: "gen_ai.provider.name", value: "anthropic" },
 					{ key: "agent.session_id", value: "sess_889a2b" },
 					{ key: "agent.max_iterations", value: 5 },
 				],
@@ -77,8 +75,8 @@ const SCENARIOS: Scenario[] = [
 				attributes: [
 					{ key: "gen_ai.request.model", value: "claude-3-5-sonnet-20241022" },
 					{ key: "gen_ai.request.temperature", value: 0.2 },
-					{ key: "gen_ai.usage.prompt_tokens", value: 240 },
-					{ key: "gen_ai.usage.completion_tokens", value: 65 },
+					{ key: "gen_ai.usage.input_tokens", value: 240 },
+					{ key: "gen_ai.usage.output_tokens", value: 65 },
 					{ key: "gen_ai.response.finish_reasons", value: '["tool_use"]' },
 				],
 			},
@@ -93,8 +91,8 @@ const SCENARIOS: Scenario[] = [
 				output: '{"temp_c": 22, "condition": "Sunny", "humidity": 48}',
 				attributes: [
 					{ key: "tool.name", value: "get_weather" },
-					{ key: "http.status_code", value: 200 },
-					{ key: "net.peer.name", value: "api.weatherapi.com" },
+					{ key: "http.response.status_code", value: 200 },
+					{ key: "server.address", value: "api.weatherapi.com" },
 				],
 			},
 			{
@@ -112,8 +110,8 @@ const SCENARIOS: Scenario[] = [
 				output: 'tool_call: get_weather({"city": "Tokyo", "units": "metric"})',
 				attributes: [
 					{ key: "gen_ai.request.model", value: "claude-3-5-sonnet-20241022" },
-					{ key: "gen_ai.usage.prompt_tokens", value: 330 },
-					{ key: "gen_ai.usage.completion_tokens", value: 45 },
+					{ key: "gen_ai.usage.input_tokens", value: 330 },
+					{ key: "gen_ai.usage.output_tokens", value: 45 },
 				],
 			},
 			{
@@ -127,7 +125,7 @@ const SCENARIOS: Scenario[] = [
 				output: '{"temp_c": 18, "condition": "Light Rain", "humidity": 82}',
 				attributes: [
 					{ key: "tool.name", value: "get_weather" },
-					{ key: "http.status_code", value: 200 },
+					{ key: "http.response.status_code", value: 200 },
 				],
 			},
 			{
@@ -145,8 +143,8 @@ const SCENARIOS: Scenario[] = [
 				output: "Paris is 22°C (Sunny) and Tokyo is 18°C (Light Rain).",
 				attributes: [
 					{ key: "gen_ai.request.model", value: "claude-3-5-sonnet-20241022" },
-					{ key: "gen_ai.usage.prompt_tokens", value: 410 },
-					{ key: "gen_ai.usage.completion_tokens", value: 38 },
+					{ key: "gen_ai.usage.input_tokens", value: 410 },
+					{ key: "gen_ai.usage.output_tokens", value: 38 },
 					{ key: "gen_ai.response.finish_reasons", value: '["stop"]' },
 				],
 			},
@@ -158,7 +156,6 @@ const SCENARIOS: Scenario[] = [
 		description:
 			"Trace exhibiting downstream HTTP 504 timeout, exception span tagging, and prompt self-correction.",
 		totalDurationMs: 2840,
-		totalTokens: 1120,
 		totalCostUsd: 0.0056,
 		spans: [
 			{
@@ -172,7 +169,7 @@ const SCENARIOS: Scenario[] = [
 				output:
 					'{"response": "Primary DB timed out. Recovered from replica cluster with Q3 metrics."}',
 				attributes: [
-					{ key: "gen_ai.system", value: "openai" },
+					{ key: "gen_ai.provider.name", value: "openai" },
 					{ key: "agent.retries_allowed", value: 2 },
 				],
 			},
@@ -191,7 +188,7 @@ const SCENARIOS: Scenario[] = [
 				output: 'tool_call: sql_query({"cluster": "primary", "db": "metrics"})',
 				attributes: [
 					{ key: "gen_ai.request.model", value: "gpt-4o" },
-					{ key: "gen_ai.usage.prompt_tokens", value: 290 },
+					{ key: "gen_ai.usage.input_tokens", value: 290 },
 				],
 			},
 			{
@@ -205,9 +202,9 @@ const SCENARIOS: Scenario[] = [
 				output:
 					'{"error": "GatewayTimeout", "message": "Connection to primary database timed out after 1200ms"}',
 				attributes: [
-					{ key: "error.type", value: "GatewayTimeout" },
-					{ key: "otel.status_code", value: "ERROR" },
-					{ key: "exception.message", value: "Connection timed out" },
+					{ key: "error.type", value: "504" },
+					{ key: "http.response.status_code", value: 504 },
+					{ key: "tool.name", value: "sql_query" },
 				],
 			},
 			{
@@ -225,7 +222,7 @@ const SCENARIOS: Scenario[] = [
 				output: 'tool_call: sql_query({"cluster": "replica", "db": "metrics"})',
 				attributes: [
 					{ key: "gen_ai.request.model", value: "gpt-4o" },
-					{ key: "gen_ai.usage.prompt_tokens", value: 420 },
+					{ key: "gen_ai.usage.input_tokens", value: 420 },
 				],
 			},
 			{
@@ -239,7 +236,7 @@ const SCENARIOS: Scenario[] = [
 				output: '{"rows": 4820, "revenue": "$1.42M", "status": "completed"}',
 				attributes: [
 					{ key: "tool.name", value: "sql_query" },
-					{ key: "http.status_code", value: 200 },
+					{ key: "http.response.status_code", value: 200 },
 				],
 			},
 			{
@@ -258,7 +255,7 @@ const SCENARIOS: Scenario[] = [
 					"Primary DB timed out. Recovered from replica cluster with Q3 metrics ($1.42M).",
 				attributes: [
 					{ key: "gen_ai.request.model", value: "gpt-4o" },
-					{ key: "gen_ai.usage.completion_tokens", value: 42 },
+					{ key: "gen_ai.usage.output_tokens", value: 42 },
 				],
 			},
 		],
@@ -269,7 +266,6 @@ const SCENARIOS: Scenario[] = [
 		description:
 			"Prompt embedding matches cached vector in Redis/KV, avoiding expensive LLM generation.",
 		totalDurationMs: 45,
-		totalTokens: 0,
 		totalCostUsd: 0.0,
 		spans: [
 			{
@@ -283,7 +279,7 @@ const SCENARIOS: Scenario[] = [
 				output:
 					'{"response": "Navigate to Settings > API Keys > Click \'Regenerate Secret\'."}',
 				attributes: [
-					{ key: "gen_ai.system", value: "semantic-cache" },
+					{ key: "gen_ai.provider.name", value: "semantic-cache" },
 					{ key: "cache.hit", value: true },
 				],
 			},
@@ -315,6 +311,11 @@ export function OpenTelemetryTraceDemo() {
 		SCENARIOS.find((s) => s.id === activeScenarioId) ?? SCENARIOS[0];
 	const selectedSpan =
 		scenario.spans.find((s) => s.id === selectedSpanId) ?? scenario.spans[0];
+	const totalTokens = scenario.spans.reduce(
+		(sum, span) =>
+			sum + (span.promptTokens ?? 0) + (span.completionTokens ?? 0),
+		0,
+	);
 
 	const handleScenarioChange = (id: string) => {
 		setActiveScenarioId(id);
@@ -551,10 +552,7 @@ export function OpenTelemetryTraceDemo() {
 						label="Total Latency"
 						value={`${scenario.totalDurationMs}ms`}
 					/>
-					<Metric
-						label="Total Tokens"
-						value={scenario.totalTokens.toString()}
-					/>
+					<Metric label="Total Tokens" value={totalTokens.toString()} />
 					<Metric
 						label="Trace Cost"
 						value={`$${scenario.totalCostUsd.toFixed(4)}`}

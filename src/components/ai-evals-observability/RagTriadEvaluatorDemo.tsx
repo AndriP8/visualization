@@ -17,8 +17,7 @@ interface RagPreset {
 	answer: string;
 	faithfulness: number;
 	answerRelevance: number;
-	contextPrecision: number;
-	verdict: "pass" | "fail-faithfulness" | "fail-relevance" | "fail-precision";
+	contextRelevance: number;
 	claims: ClaimItem[];
 }
 
@@ -34,8 +33,7 @@ const PRESETS: RagPreset[] = [
 			"The Eiffel Tower stands at 330 metres (1,083 ft) tall including its tip antenna.",
 		faithfulness: 1.0,
 		answerRelevance: 0.98,
-		contextPrecision: 0.95,
-		verdict: "pass",
+		contextRelevance: 0.95,
 		claims: [
 			{
 				statement: "The Eiffel Tower stands at 330 metres (1,083 ft) tall.",
@@ -62,8 +60,7 @@ const PRESETS: RagPreset[] = [
 			"Redis stores all records directly to magnetic tape storage by default and synchronizes live replica nodes over Bluetooth.",
 		faithfulness: 0.15,
 		answerRelevance: 0.88,
-		contextPrecision: 0.92,
-		verdict: "fail-faithfulness",
+		contextRelevance: 0.92,
 		claims: [
 			{
 				statement:
@@ -83,7 +80,7 @@ const PRESETS: RagPreset[] = [
 	{
 		id: "noise",
 		name: "Irrelevant Context Retrieval",
-		tag: "Context Precision Failure",
+		tag: "Context Relevance Failure",
 		query: "How do I create a composite index in PostgreSQL?",
 		context:
 			"PostgreSQL was created at UC Berkeley in 1986. Many database administrators enjoy artisan French roast coffee in the morning. PostgreSQL supports B-tree, Hash, GiST, GIN indexes. To create a composite index on multiple columns: CREATE INDEX idx_users ON users (last_name, first_name);",
@@ -91,8 +88,7 @@ const PRESETS: RagPreset[] = [
 			"To create a composite index in PostgreSQL across multiple columns, run: CREATE INDEX idx_users ON users (last_name, first_name);",
 		faithfulness: 1.0,
 		answerRelevance: 0.96,
-		contextPrecision: 0.38,
-		verdict: "fail-precision",
+		contextRelevance: 0.38,
 		claims: [
 			{
 				statement:
@@ -109,24 +105,24 @@ const PRESETS: RagPreset[] = [
 		tag: "Answer Relevance Failure",
 		query: "What are the 3 steps to migrate MySQL to AWS Aurora?",
 		context:
-			"To migrate MySQL to Aurora: 1. Create a DB snapshot with mysqldump. 2. Provision an AWS Aurora cluster. 3. Replicate changes using AWS DMS and perform cutover.",
+			"To migrate MySQL to Aurora: 1. Create a DB snapshot with mysqldump. 2. Provision an AWS Aurora cluster. 3. Replicate changes using AWS DMS and perform cutover. Background: MySQL was initially created in 1995 and has been adopted widely across web applications; relational databases are fundamental to modern cloud engineering.",
 		answer:
 			"Relational databases are fundamental to modern cloud engineering. MySQL was initially created in 1995 and has been adopted widely across web applications.",
-		faithfulness: 0.8,
+		faithfulness: 1.0,
 		answerRelevance: 0.28,
-		contextPrecision: 0.94,
-		verdict: "fail-relevance",
+		contextRelevance: 0.94,
 		claims: [
 			{
 				statement: "Relational databases are fundamental to cloud engineering.",
 				supported: true,
 				rationale:
-					"Broad claim, but does not answer the user's migration query.",
+					"Grounded in retrieved context, but does not answer the user's migration query.",
 			},
 			{
 				statement: "MySQL was initially created in 1995.",
 				supported: true,
-				rationale: "Historical trivia, failing to answer migration steps.",
+				rationale:
+					"Grounded in retrieved context, but irrelevant to the migration steps requested.",
 			},
 		],
 	},
@@ -153,35 +149,25 @@ export function RagTriadEvaluatorDemo() {
 		context !== activePreset.context ||
 		answer !== activePreset.answer;
 
-	// Calculate dynamic scores or fallback to preset calibrated scores
-	const faithfulness = isCustom
-		? answer.length > 0 &&
-			context.toLowerCase().includes(answer.slice(0, 15).toLowerCase())
-			? 0.9
-			: 0.4
-		: activePreset.faithfulness;
+	// Custom inputs have no evaluator backend; only preset examples are scored.
+	const metrics = isCustom
+		? null
+		: {
+				faithfulness: activePreset.faithfulness,
+				answerRelevance: activePreset.answerRelevance,
+				contextRelevance: activePreset.contextRelevance,
+			};
 
-	const answerRelevance = isCustom
-		? query.length > 0 &&
-			answer.toLowerCase().includes(query.slice(0, 10).toLowerCase())
-			? 0.85
-			: 0.5
-		: activePreset.answerRelevance;
-
-	const contextPrecision = isCustom
-		? context.length > 0 &&
-			query.toLowerCase().includes(context.slice(0, 10).toLowerCase())
-			? 0.8
-			: 0.6
-		: activePreset.contextPrecision;
-
-	const isPassed =
-		faithfulness >= 0.8 && answerRelevance >= 0.8 && contextPrecision >= 0.7;
+	const isPassed = metrics
+		? metrics.faithfulness >= 0.8 &&
+			metrics.answerRelevance >= 0.8 &&
+			metrics.contextRelevance >= 0.7
+		: null;
 
 	return (
 		<DemoSection
-			title="Demo 2: RAG Triad Evaluator (Ragas Metrics)"
-			description="Evaluates retrieval and generation quality along the three core Ragas axes: Faithfulness (factual grounding), Answer Relevance (query alignment), and Context Precision (retrieval signal-to-noise ratio)."
+			title="Demo 2: RAG Triad Evaluator"
+			description="Evaluates retrieval and generation quality along the three RAG Triad axes: Faithfulness (groundedness), Answer Relevance (query alignment), and Context Relevance (retrieval signal-to-noise ratio)."
 		>
 			<div className="space-y-6">
 				{/* Preset Selector */}
@@ -315,7 +301,7 @@ export function RagTriadEvaluatorDemo() {
 							{/* Faithfulness */}
 							<MetricBar
 								title="Faithfulness (Groundedness)"
-								score={faithfulness}
+								score={metrics?.faithfulness ?? null}
 								threshold={0.8}
 								color="emerald"
 								description="Is the answer logically entailed by the retrieved context without hallucination?"
@@ -324,39 +310,45 @@ export function RagTriadEvaluatorDemo() {
 							{/* Answer Relevance */}
 							<MetricBar
 								title="Answer Relevance"
-								score={answerRelevance}
+								score={metrics?.answerRelevance ?? null}
 								threshold={0.8}
 								color="blue"
 								description="Does the answer directly address all aspects of the user's prompt?"
 							/>
 
-							{/* Context Precision */}
+							{/* Context Relevance */}
 							<MetricBar
-								title="Context Precision"
-								score={contextPrecision}
+								title="Context Relevance"
+								score={metrics?.contextRelevance ?? null}
 								threshold={0.7}
 								color="violet"
-								description="Are the retrieved context chunks concentrated with relevant ground truth?"
+								description="Is the retrieved context relevant to the user's question, without noisy chunks?"
 							/>
 						</div>
 
 						{/* Verdict Banner */}
 						<div
 							className={`rounded-lg border p-3 text-xs ${
-								isPassed
-									? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-									: "border-rose-500/40 bg-rose-500/10 text-rose-200"
+								isPassed === null
+									? "border-zinc-700 bg-zinc-900 text-zinc-300"
+									: isPassed
+										? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+										: "border-rose-500/40 bg-rose-500/10 text-rose-200"
 							}`}
 						>
 							<div className="font-semibold uppercase tracking-wide text-[10px] mb-0.5">
-								{isPassed
-									? "✓ Production Gate: Passed"
-									: "✕ Production Gate: Quality Regression"}
+								{isPassed === null
+									? "— Not Evaluated (Static Demo)"
+									: isPassed
+										? "✓ Production Gate: Passed"
+										: "✕ Production Gate: Quality Regression"}
 							</div>
 							<div className="text-[11px] opacity-90">
-								{isPassed
-									? "All Triad metrics exceed production threshold limits (Faithfulness >= 0.80, Relevance >= 0.80, Precision >= 0.70)."
-									: "One or more metrics fell below acceptable thresholds. Inspect the decomposition breakdown to diagnose the failure."}
+								{isPassed === null
+									? "Custom inputs are not scored here. Connect a real RAG Triad evaluator or LLM judge to score Faithfulness, Answer Relevance, and Context Relevance."
+									: isPassed
+										? "All Triad metrics exceed production threshold limits (Faithfulness >= 0.80, Relevance >= 0.80, Context Relevance >= 0.70)."
+										: "One or more metrics fell below acceptable thresholds. Inspect the decomposition breakdown to diagnose the failure."}
 							</div>
 						</div>
 					</div>
@@ -374,30 +366,39 @@ function MetricBar({
 	description,
 }: {
 	title: string;
-	score: number;
+	score: number | null;
 	threshold: number;
 	color: "emerald" | "blue" | "violet";
 	description: string;
 }) {
-	const isPassing = score >= threshold;
+	const isPassing = score !== null && score >= threshold;
 	const colorClasses = {
 		emerald: {
 			text: "text-emerald-400",
-			bar: isPassing
-				? "bg-emerald-500 text-on-accent"
-				: "bg-rose-500 text-on-accent",
+			bar:
+				score === null
+					? "bg-zinc-700 text-on-accent"
+					: isPassing
+						? "bg-emerald-500 text-on-accent"
+						: "bg-rose-500 text-on-accent",
 		},
 		blue: {
 			text: "text-blue-400",
-			bar: isPassing
-				? "bg-blue-500 text-on-accent"
-				: "bg-rose-500 text-on-accent",
+			bar:
+				score === null
+					? "bg-zinc-700 text-on-accent"
+					: isPassing
+						? "bg-blue-500 text-on-accent"
+						: "bg-rose-500 text-on-accent",
 		},
 		violet: {
 			text: "text-violet-400",
-			bar: isPassing
-				? "bg-violet-500 text-on-accent"
-				: "bg-rose-500 text-on-accent",
+			bar:
+				score === null
+					? "bg-zinc-700 text-on-accent"
+					: isPassing
+						? "bg-violet-500 text-on-accent"
+						: "bg-rose-500 text-on-accent",
 		},
 	}[color];
 
@@ -408,12 +409,14 @@ function MetricBar({
 				<div className="flex items-center gap-2">
 					<span
 						className={`font-mono text-xs px-1.5 py-0.5 rounded ${
-							isPassing
-								? "bg-emerald-500/10 text-emerald-300"
-								: "bg-rose-500/10 text-rose-300"
+							score === null
+								? "bg-zinc-800 text-zinc-400"
+								: isPassing
+									? "bg-emerald-500/10 text-emerald-300"
+									: "bg-rose-500/10 text-rose-300"
 						}`}
 					>
-						{score.toFixed(2)}
+						{score !== null ? score.toFixed(2) : "—"}
 					</span>
 					<span className="text-[10px] text-zinc-500">
 						(min {threshold.toFixed(2)})
@@ -425,7 +428,9 @@ function MetricBar({
 				<motion.div
 					className={`h-full ${colorClasses.bar}`}
 					initial={{ width: 0 }}
-					animate={{ width: `${Math.min(score * 100, 100)}%` }}
+					animate={{
+						width: score !== null ? `${Math.min(score * 100, 100)}%` : "0%",
+					}}
 					transition={{ duration: 0.4 }}
 				/>
 			</div>
